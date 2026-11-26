@@ -246,7 +246,9 @@ We express our heartfelt gratitude to:
 - **The Management & Faculty of Creative Techno College, Anugola** for providing the academic infrastructure and computing laboratories.
 - **Utkal University, Bhubaneswar** for offering a progressive curriculum emphasizing practical, system-level software engineering.
 
----
+## 👥 Links
+https://github.com/microsoft/vcpkg
+https://github.com/yhirose/cpp-httplib
 
 ### 📄 License & Academic Integrity
 This repository is published as an academic project for evaluation and educational reference under the BCA curriculum. All rights reserved by **Asutosh Sahu** and **Creative Techno College** (2025–2026).
