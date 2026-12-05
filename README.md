@@ -123,15 +123,6 @@ Built on a **Dual-Engine Architecture**, it bridges low-level systems programmin
 ```text
 ChatBot/
 │
-├── Docs/                               # Official Academic Documentation
-│   ├── Project Report.pdf              # Complete formatted BCA Project Report
-│   └── Project Synopsis.pdf            # Initial Project Synopsis & Approval
-│
-├── Notice/                             # Institutional Notices & Requirements
-│   ├── C++ Project Description.pdf     # Academic Project Guidelines & Syllabus
-│   ├── Notice.pdf                      # Departmental Project Notice
-│   └── Student Groupping.pdf           # Batch & Team Allocation Record
-│
 ├── Source/                             # Complete Application Source Code
 │   ├── vendor/                         # Offline Frontend Vendor Dependencies
 │   │   ├── marked.min.js               # Markdown parser
@@ -153,7 +144,7 @@ ChatBot/
 │   ├── style.css                       # Apple (India) flat tonal design system
 │   │
 │   ├── knowledge.json                  # Local institutional FAQ knowledge base
-│   ├── chat_history.json               # Conversation session storage
+│   ├── chat_history.json               # Runtime conversation storage (gitignored)
 │   ├── README.md                       # Source directory documentation
 │   └── *.dll                           # Windows runtime libraries for libcurl
 │
@@ -235,7 +226,7 @@ Or double-click `run_updated.bat`. The script performs pre-flight checks, sets t
 ## 📝 What Changed (Recent Updates)
 
 - **Apple (India) Design System Overhaul ([DESIGN.md](DESIGN.md), [index.html](Source/index.html), [style.css](Source/style.css), [script.js](Source/script.js)):** Replaced legacy dark glassmorphism styling with a flat, light-first tonal palette (`#F5F5F7` Snow canvas, `#FAFAFC` sidebar, `#FFFFFF` surfaces, `#0071E3` / `#0066CC` accents, zero drop shadows), `9999px` pill interactive controls, dark mode toggle persistence across tabs, and accessible native `<dialog closedby="any">` modals.
-- **Dead Files & Dead Code Removed:** Deleted obsolete `Source/chatbot_updated_old.exe`, `Source/welcome-bg.jpg`, superseded `Docs/Project Report.docx` (replaced by `Docs/Project Report.pdf`), dead `/welcome-bg.jpg` and `/chat-bg.jpg` server routes, external CDN scripts/fonts (replaced by inline SVG icons and local assets), and unused saved-answer / decorative background UI modules.
+- **Dead Files & Git History Purged:** Removed `Docs/`, `Notice/`, `Source/welcome-bg.jpg`, `Source/chatbot_updated_old.exe`, and sample `chat_history.json` entries from Git history (keeping `Docs/` and `Notice/` ignored locally), removed dead `/welcome-bg.jpg` and `/chat-bg.jpg` server routes, replaced external CDN scripts/fonts with inline SVG icons and local assets, and removed unused saved-answer / decorative background UI modules.
 - **Retrieval, Fallback & Session Fixes ([chatbot.cpp](Source/chatbot.cpp), [knowledge.json](Source/knowledge.json)):** Fixed `"c++"` tokenization and `"where"`/`"address"` overlap rules, improved broad-query FAQ ranking (`"what is bca"`), restored automatic offline `knowledge_file` fallback even when `GROQ_API_KEY` is configured, added `POST /api/history/delete`, preserved `conversation_id` across `/api/refresh` and `/api/file-read`, and reconciled CTC institutional FAQ entries.
 - **Security & Persistence Hardening:** Tightened Content Security Policy (`script-src 'self'`, `font-src 'self'`), normalized IPv6 `[::1]:port` host validation, zero-padded 32-char hex session tokens with bounded active sessions, wrapped web search results in explicit untrusted-data framing, bounded remote download sizes, unified atomic file writes (`atomicWriteFile`), and upgraded `httplib.h` to `v0.69.0`.
 - **Scripts & Documentation Sync:** Updated [build_updated.bat](Source/build_updated.bat), [run_updated.bat](Source/run_updated.bat), [.gitignore](.gitignore), [Source/.gitignore](Source/.gitignore), [PRODUCT.md](PRODUCT.md), [Source/README.md](Source/README.md), and this README.

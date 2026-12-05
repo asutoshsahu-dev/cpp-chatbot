@@ -40,7 +40,6 @@ Runs locally on Windows workstations. The native C++ backend binary (`chatbot_up
 - [`Source/chatbot.cpp`](Source/chatbot.cpp): C++17 HTTP server and rule/AI dispatcher.
 - [`Source/index.html`](Source/index.html), [`Source/style.css`](Source/style.css), [`Source/script.js`](Source/script.js): Production frontend assets.
 - [`Source/knowledge.json`](Source/knowledge.json): Local fallback Q&A database.
-- [`Docs/Project Report.pdf`](Docs/Project%20Report.pdf): Formal academic documentation.
 
 ## Product Principles
 1. **Uninterrupted Availability:** Gracefully transition between cloud AI and local rules so the user always receives a coherent response.
