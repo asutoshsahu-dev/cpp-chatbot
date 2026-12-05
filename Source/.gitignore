@@ -2,6 +2,7 @@ chat_history.json
 .env
 .env.*
 *.old.exe
+*_old.exe
 *.bak
 *.tmp
 *.dll

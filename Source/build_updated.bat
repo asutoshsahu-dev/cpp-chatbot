@@ -3,7 +3,7 @@ setlocal
 cd /d "%~dp0"
 
 echo ===================================================
-echo   Building Chatbot with Updated vcpkg Libraries
+echo   Building Chatbot with MSYS2 UCRT64 Libraries
 echo ===================================================
 
 set PATH=C:\msys64\ucrt64\bin;%PATH%

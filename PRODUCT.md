@@ -20,13 +20,13 @@ Runs locally on Windows workstations. The native C++ backend binary (`chatbot_up
 
 ## Capabilities and Constraints
 - **Capabilities:**
-  - AI-driven conversational responses powered by Groq API (`openai/gpt-oss-20b` for text and `qwen/qwen3.8-27b` for vision/image inputs).
+  - AI-driven conversational responses powered by Groq API (`openai/gpt-oss-120b` for text and `qwen/qwen3.8-27b` for vision/image inputs).
   - Deterministic local pattern matching and synonym search against `knowledge.json`.
   - Multi-format file parsing (TXT, DOCX, and image payloads).
   - Session history persistence, viewing, and JSON export via `chat_history.json`.
   - Offline fallback when network is absent or API quota is exhausted.
 - **Constraints:**
-  - Strict preservation of the C++ HTTP server contracts and endpoints (`/chat`, `/history`, static asset delivery).
+  - Strict preservation of the C++ HTTP server contracts and endpoints (`/api/chat`, `/api/history`, static asset delivery).
   - Native Windows execution with minimal runtime prerequisites.
   - Zero crashes on network drops or invalid API keys.
 
@@ -40,7 +40,7 @@ Runs locally on Windows workstations. The native C++ backend binary (`chatbot_up
 - [`Source/chatbot.cpp`](Source/chatbot.cpp): C++17 HTTP server and rule/AI dispatcher.
 - [`Source/index.html`](Source/index.html), [`Source/style.css`](Source/style.css), [`Source/script.js`](Source/script.js): Production frontend assets.
 - [`Source/knowledge.json`](Source/knowledge.json): Local fallback Q&A database.
-- [`Docs/Project Report.docx`](Docs/Project%20Report.docx): Formal academic documentation.
+- [`Docs/Project Report.pdf`](Docs/Project%20Report.pdf): Formal academic documentation.
 
 ## Product Principles
 1. **Uninterrupted Availability:** Gracefully transition between cloud AI and local rules so the user always receives a coherent response.

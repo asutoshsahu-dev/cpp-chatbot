@@ -21,7 +21,7 @@ This folder contains the core source code, front-end assets, and runtime build t
 - **`chatbot_updated.exe`**: Precompiled 64-bit Windows executable.
 - **`httplib.h` & `json.hpp`**: Header-only C++ libraries for HTTP web server and JSON manipulation.
 - **`index.html`, `style.css`, `script.js`**: Responsive single-page application frontend with chat history, session management, and admin modal.
-- **`vendor/`**: Client libraries (`marked.min.js`, `highlight.min.js`, `purifymin.js`) for markdown parsing, code highlighting, and HTML sanitization.
+- **`vendor/`**: Client libraries (`marked.min.js`, `highlight.min.js`, `purify.min.js`) for markdown parsing, code highlighting, and HTML sanitization.
 - **`knowledge.json`**: Pre-loaded institutional and programming Q&A knowledge base.
 - **`chat_history.json`**: JSON storage for conversation dialogues.
 - **`build_updated.bat`**: Compilation script for MSYS2 UCRT64 toolchain.

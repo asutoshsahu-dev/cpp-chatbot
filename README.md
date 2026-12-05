@@ -63,14 +63,14 @@ Built on a **Dual-Engine Architecture**, it bridges low-level systems programmin
                     ▼                                ▼
        [Engine 1: Local Knowledge]       [Engine 2: Cloud Generative AI]
          Fast Deterministic Match              Groq REST API (libcurl)
-           (knowledge.json)                  (Llama-3.3-70B / Vision)
+           (knowledge.json)                  (GPT-OSS-120B / Vision)
                     │                                │
                     ▼                                ▼
      Instant Response (< 5ms latency)      Generative Answer + Streaming
 ```
 
 ### Key Highlights
-1. **Dual-Engine Architecture:** Local deterministic pattern matching (`knowledge.json`) executes in under 5 milliseconds. Complex or open-ended inquiries seamlessly route to the Groq Cloud AI Engine (`llama-3.3-70b-versatile` / `qwen/qwen3.8-27b`).
+1. **Dual-Engine Architecture:** Local deterministic pattern matching (`knowledge.json`) executes in under 5 milliseconds. Complex or open-ended inquiries seamlessly route to the Groq Cloud AI Engine (`openai/gpt-oss-120b` / `qwen/qwen3.8-27b`).
 2. **True Offline Resilience:** If the network is disconnected or the API key is not configured, the C++ server gracefully serves all local institutional FAQs without crashing or hanging.
 3. **Multimodal File Processing:** Upload `.txt` and `.docx` (Microsoft Word) documents for automated context extraction, or upload images for inspection using vision AI models.
 4. **Security & Data Integrity:**
@@ -89,7 +89,7 @@ Built on a **Dual-Engine Architecture**, it bridges low-level systems programmin
 - 👁️ **Vision & Image Understanding:** Multimodal image upload support with AI visual reasoning.
 - 💬 **Conversation Session Management:** Persistent multi-turn dialogues with sidebar session lists, prompt editing, response regeneration, and text/JSON export.
 - 🔐 **Secured Admin Control Panel:** Manage institutional Q&A records with password authentication, session tokens, and brute-force mitigation.
-- 🎨 **Modern Responsive UI:** Glassmorphism-inspired dark/light theme styling, syntax highlighting for code snippets, math/markdown rendering, and animated typing indicators.
+- 🎨 **Modern Responsive UI:** Apple (India) flat tonal light-first design system with dark theme toggle, syntax highlighting for code snippets, math/markdown rendering, and typing indicators.
 - 📦 **Self-Contained Portable Deployment:** Standalone native C++ executable (`chatbot_updated.exe`) bundled with all necessary runtime DLLs.
 
 ---
@@ -100,7 +100,7 @@ Built on a **Dual-Engine Architecture**, it bridges low-level systems programmin
 | Component | Technology | Description |
 | :--- | :--- | :--- |
 | **Core Language** | **C++17** | High-performance, multithreaded backend server |
-| **HTTP Engine** | **cpp-httplib (v0.65.0)** | Header-only cross-platform HTTP/HTTPS server |
+| **HTTP Engine** | **cpp-httplib (v0.69.0)** | Header-only cross-platform HTTP/HTTPS server |
 | **JSON Serialization** | **nlohmann/json (v3.12.0)** | Modern C++ JSON parsing, manipulation, and validation |
 | **Network Client** | **libcurl (v8.22.0)** | Dynamic SSL/TLS HTTP client for Groq API communications |
 | **Threading** | **POSIX Threads / winpthread** | Worker thread pooling and concurrent client connection handling |
@@ -114,7 +114,7 @@ Built on a **Dual-Engine Architecture**, it bridges low-level systems programmin
 | **Markdown Parser** | **Marked.js (v18.1.3)** | Safe Markdown-to-HTML rendering for AI responses |
 | **Syntax Highlighting** | **Highlight.js (v11.12.0)** | Auto-detected syntax colorizer for 50+ programming languages |
 | **Security Sanitizer** | **DOMPurify (v3.4.17)** | Client-side XSS prevention and HTML sanitization |
-| **Icons Library** | **Lucide Icons (v1.70.0)** | High-definition SVG icons via lightweight UMD script |
+| **Icons** | **Inline SVG Icons** | Zero-dependency offline vector icons |
 
 ---
 
@@ -124,7 +124,7 @@ Built on a **Dual-Engine Architecture**, it bridges low-level systems programmin
 ChatBot/
 │
 ├── Docs/                               # Official Academic Documentation
-│   ├── Project Report.docx             # Complete formatted BCA Project Report
+│   ├── Project Report.pdf              # Complete formatted BCA Project Report
 │   └── Project Synopsis.pdf            # Initial Project Synopsis & Approval
 │
 ├── Notice/                             # Institutional Notices & Requirements
@@ -150,8 +150,7 @@ ChatBot/
 │   │
 │   ├── index.html                      # Single Page Application (SPA) Web UI
 │   ├── script.js                       # Frontend UI controller & state management
-│   ├── style.css                       # Responsive design system & themes
-│   ├── welcome-bg.jpg                  # Application landing graphics
+│   ├── style.css                       # Apple (India) flat tonal design system
 │   │
 │   ├── knowledge.json                  # Local institutional FAQ knowledge base
 │   ├── chat_history.json               # Conversation session storage
@@ -221,19 +220,32 @@ Or double-click `run_updated.bat`. The script performs pre-flight checks, sets t
 | `POST` | `/api/refresh` | Public | Re-generates a specific response turn without re-uploading |
 | `GET` | `/api/history` | Public | Retrieves all active conversation sessions and messages |
 | `POST` | `/api/history/clear` | Admin / Token | Clears or resets stored conversation history |
-| `GET` | `/api/history/export` | Public | Exports dialogue history in formatted plain text or JSON |
+| `GET` | `/api/history/export` | Admin / Token | Exports raw `chat_history.json` attachment |
+| `POST` | `/api/history/delete` | Admin / Token | Deletes a single conversation thread from disk |
 | `POST` | `/api/admin/login` | Public (Rate-limited) | Authenticates administrator with sliding-window protection |
+| `POST` | `/api/admin/logout` | Admin / Token | Invalidates the active administrator session token |
 | `GET` | `/api/knowledge` | Public | Returns the current list of institutional FAQs |
+| `GET` | `/api/knowledge/match` | Public | Runs fast deterministic matching against the local FAQ base |
 | `POST` | `/api/knowledge/add` | Admin Authorized | Dynamically adds a new question-and-answer record |
 | `POST` | `/api/knowledge/update` | Admin Authorized | Modifies an existing knowledge base record |
 | `POST` | `/api/knowledge/delete` | Admin Authorized | Deletes an entry from the knowledge base |
 
 ---
 
+## 📝 What Changed (Recent Updates)
+
+- **Apple (India) Design System Overhaul ([DESIGN.md](DESIGN.md), [index.html](Source/index.html), [style.css](Source/style.css), [script.js](Source/script.js)):** Replaced legacy dark glassmorphism styling with a flat, light-first tonal palette (`#F5F5F7` Snow canvas, `#FAFAFC` sidebar, `#FFFFFF` surfaces, `#0071E3` / `#0066CC` accents, zero drop shadows), `9999px` pill interactive controls, dark mode toggle persistence across tabs, and accessible native `<dialog closedby="any">` modals.
+- **Dead Files & Dead Code Removed:** Deleted obsolete `Source/chatbot_updated_old.exe`, `Source/welcome-bg.jpg`, superseded `Docs/Project Report.docx` (replaced by `Docs/Project Report.pdf`), dead `/welcome-bg.jpg` and `/chat-bg.jpg` server routes, external CDN scripts/fonts (replaced by inline SVG icons and local assets), and unused saved-answer / decorative background UI modules.
+- **Retrieval, Fallback & Session Fixes ([chatbot.cpp](Source/chatbot.cpp), [knowledge.json](Source/knowledge.json)):** Fixed `"c++"` tokenization and `"where"`/`"address"` overlap rules, improved broad-query FAQ ranking (`"what is bca"`), restored automatic offline `knowledge_file` fallback even when `GROQ_API_KEY` is configured, added `POST /api/history/delete`, preserved `conversation_id` across `/api/refresh` and `/api/file-read`, and reconciled CTC institutional FAQ entries.
+- **Security & Persistence Hardening:** Tightened Content Security Policy (`script-src 'self'`, `font-src 'self'`), normalized IPv6 `[::1]:port` host validation, zero-padded 32-char hex session tokens with bounded active sessions, wrapped web search results in explicit untrusted-data framing, bounded remote download sizes, unified atomic file writes (`atomicWriteFile`), and upgraded `httplib.h` to `v0.69.0`.
+- **Scripts & Documentation Sync:** Updated [build_updated.bat](Source/build_updated.bat), [run_updated.bat](Source/run_updated.bat), [.gitignore](.gitignore), [Source/.gitignore](Source/.gitignore), [PRODUCT.md](PRODUCT.md), [Source/README.md](Source/README.md), and this README.
+
+---
+
 ## 🛡️ Security & Robustness Features
 
 1. **Sliding-Window Rate Limiter:** Protects the `/api/admin/login` route from brute-force password guessing by enforcing rate caps per IP address.
-2. **Environment Protection:** All secrets (`GROQ_API_KEY`, `ADMIN_PASSWORD`) are loaded strictly from runtime environment variables or `.env` and are strictly excluded from version control via `.gitignore`.
+2. **Environment Protection:** Secrets (`GROQ_API_KEY`, `ADMIN_PASSWORD`) are loaded from `.env` or runtime OS environment variables and excluded from version control via `.gitignore`. If `ADMIN_PASSWORD` is unset or `"admin"`, a random session password is generated at startup.
 3. **RAM Memory Caching:** The knowledge base and conversation histories are cached in memory for sub-millisecond retrieval speeds, with thread synchronization via mutex locks.
 4. **Crash-Proof Atomic Disk Writes:** File modifications are staged to a `.tmp` file and flushed to disk before an atomic swap (`MoveFileExA` on Windows), guaranteeing file integrity even during unexpected power loss.
 

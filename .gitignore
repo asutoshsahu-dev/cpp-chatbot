@@ -6,3 +6,4 @@ Source/.env.*
 *.tmp
 *.bak
 *.old.exe
+*_old.exe

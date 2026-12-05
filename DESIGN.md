@@ -1,139 +1,212 @@
 ---
-name: Chatbot Assistant
-description: Academic C++ & Web Desktop Chatbot Interface
+version: alpha
+name: Apple (India)
+description: "Light interface measured from apple.com: SF Pro Display type with SF Pro Text, vivid blue accents, tonal surfaces and pill-shaped controls."
 colors:
-  primary: "#2D5A46"
-  primary-dark: "#224434"
-  primary-light: "#DFE3DC"
-  neutral-bg: "#F4F5F3"
-  surface: "#FFFFFF"
-  surface-soft: "#F4F5F3"
-  surface-hover: "#E9EBE6"
-  sidebar-bg: "#E9EBE6"
-  text-primary: "#1A211E"
-  text-secondary: "#333D37"
-  text-muted: "#476353"
-  border: "#DDE1D9"
-  success: "#065F46"
-  warning: "#92400E"
-  danger: "#A33B2C"
+  background: "#F5F5F7"
+  surface: "#F5F5F7"
+  on-surface: "#1D1D1F"
+  on-background: "#1D1D1F"
+  on-surface-variant: "#313131"
+  on-surface-muted: "#444445"
+  surface-container-low: "#FAFAFC"
+  surface-container: "#FFFFFF"
+  overlay: "#0000007A"
+  overlay-strong: "#D2D2D7A3"
+  outline: "#0000000A"
+  outline-variant: "#00000029"
+  primary: "#0071E3"
+  on-primary: "#FFFFFF"
+  inverse-surface: "#000000"
+  secondary: "#0066CC"
 typography:
-  display:
-    fontFamily: "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-    fontSize: "2rem"
+  headline-display:
+    fontFamily: SF Pro Display
+    fontSize: 56px
     fontWeight: 600
-    lineHeight: 1.25
-    letterSpacing: "-0.02em"
-  title:
-    fontFamily: "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-    fontSize: "1.25rem"
+    lineHeight: 1.07
+    letterSpacing: -0.005em
+  headline-lg:
+    fontFamily: SF Pro Display
+    fontSize: 40px
     fontWeight: 600
-    lineHeight: 1.4
-    letterSpacing: "-0.01em"
-  body:
-    fontFamily: "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-    fontSize: "0.9375rem"
+    lineHeight: 1.1
+  headline-md:
+    fontFamily: SF Pro Text
+    fontSize: 34px
+    fontWeight: 600
+    lineHeight: 1.47
+    letterSpacing: -0.011em
+  headline-sm:
+    fontFamily: SF Pro Display
+    fontSize: 28px
     fontWeight: 400
-    lineHeight: 1.6
-    letterSpacing: "0em"
-  caption:
-    fontFamily: "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-    fontSize: "0.8125rem"
-    fontWeight: 500
-    lineHeight: 1.4
-    letterSpacing: "0.01em"
+    lineHeight: 1.14
+    letterSpacing: 0.007em
+  body-md:
+    fontFamily: SF Pro Display
+    fontSize: 21px
+    fontWeight: 400
+    lineHeight: 1.19
+    letterSpacing: 0.011em
+  body-sm:
+    fontFamily: SF Pro Text
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 1.33
+    letterSpacing: -0.01em
+  label-md:
+    fontFamily: SF Pro Text
+    fontSize: 17px
+    fontWeight: 400
+    lineHeight: 1.47
+    letterSpacing: -0.022em
+  headline-display-mobile:
+    fontFamily: SF Pro Display
+    fontSize: 32px
+    fontWeight: 600
+    lineHeight: 1.13
+    letterSpacing: 0.002em
 rounded:
-  sm: "6px"
-  md: "10px"
-  lg: "16px"
-  full: "9999px"
+  sm: 8px
+  md: 11px
+  full: 9999px
 spacing:
-  xs: "4px"
-  sm: "8px"
-  md: "16px"
-  lg: "24px"
-  xl: "32px"
+  xs: 4px
+  sm: 8px
+  md: 9.6px
+  lg: 20px
+  xl: 37px
+  gutter: 12px
+  section: 114px
+  margin: 12px
+  container: 2560px
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
-    textColor: "{colors.surface}"
-    rounded: "{rounded.md}"
-    padding: "10px 20px"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.full}"
+    padding: 11px 21px
+    height: 44px
   button-primary-hover:
-    backgroundColor: "{colors.primary-dark}"
-  input-text:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.text-primary}"
-    rounded: "{rounded.md}"
-    padding: "12px 16px"
-  chat-bubble-user:
-    backgroundColor: "{colors.primary-light}"
-    textColor: "{colors.text-primary}"
-    rounded: "{rounded.lg}"
-    padding: "12px 18px"
-  chat-bubble-bot:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.text-primary}"
-    rounded: "{rounded.lg}"
-    padding: "12px 18px"
+    backgroundColor: "#0076DF"
+  button-secondary:
+    backgroundColor: "{colors.on-surface}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.sm}"
+    padding: 8px 15px
+    height: 36px
+  button-secondary-hover:
+    backgroundColor: "#272729"
+  button-outline:
+    textColor: "{colors.secondary}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.full}"
+    padding: 11px 21px
+    height: 44px
+  button-ghost:
+    textColor: "{colors.on-surface-variant}"
+    typography: "{typography.body-sm}"
+    rounded: 0px
+    padding: 0px 8px
+  link:
+    textColor: "#000000B8"
 ---
+
+# Apple (India) Design System
 
 ## Overview
 
-The Chatbot Assistant web interface serves as the interaction layer for an academic C++17 desktop server with Groq AI integration. It is designed to be clean, responsive, and distraction-free for live demonstrations and academic evaluations at Creative Techno College.
+The interface is light, built on **Snow (#F5F5F7)** with **Charcoal (#1D1D1F)** text, and **Vivid Blue (#0071E3)** as the main accent.
+
+Type is set in **SF Pro Display** and **SF Pro Text**. Headlines run large with tight negative tracking; body text is 21px. The surface language is flat. Controls are pill-shaped.
+
+Measured from [apple.com](https://www.apple.com/in/) on December 5, 2026 at 1440×900 and 390×844 from 347 rendered elements. Values are computed styles from the live page, not the original source files.
 
 ## Colors
 
-- **Primary Accent (`#2D5A46` / `#224434`):** High-contrast forest sage for active navigation, action buttons, and primary cues.
-- **Surfaces & Backgrounds (`#F4F5F3` / `#FFFFFF`):** Warm, natural slate tones ensuring high readability under classroom and projector conditions.
-- **Sidebar (`#E9EBE6` light / `#181818` dark):** Clean neutral separation between navigation controls and the active chat stream.
-- **Semantic Badges:**
-  - Online / Groq AI: Emerald (`#065F46`)
-  - Offline Fallback / Local Knowledge: Amber (`#92400E`)
-  - System Errors / Network Drops: Rose (`#A33B2C`)
+The palette has 14 roles.
+
+- **Snow (#F5F5F7):** Page background, seen 2 times. Token `background`, CSS `--sk-fill-tertiary`.
+- **Charcoal (#1D1D1F):** Primary text and headings, seen 17 times. Token `on-surface`, CSS `--sk-body-text-color`.
+- **Graphite (#313131):** Secondary text, seen 14 times. Token `on-surface-variant`.
+- **Graphite (#444445):** Muted text and metadata, seen 29 times. Token `on-surface-muted`, CSS `--sk-glyph-gray-secondary-alt-alpha`.
+- **Snow (#FAFAFC):** Raised areas one step from the page, seen 1 time. Token `surface-container-low`, CSS `--r-globalnav-background-opened`.
+- **White (#FFFFFF):** Cards and panels, seen 1 time. Token `surface-container`, CSS `--sk-fill`.
+- **Near Black 48% (#0000007A):** Translucent fill for cards and controls, seen 11 times. Token `overlay`.
+- **Silver 64% (#D2D2D7A3):** Stronger translucent fill, seen 1 time. Token `overlay-strong`.
+- **Near Black 4% (#0000000A):** Borders and dividers, seen 1 time. Token `outline`.
+- **Near Black 16% (#00000029):** Secondary dividers, seen 1 time. Token `outline-variant`, CSS `--sk-fill-gray-tertiary-alpha`.
+- **Vivid Blue (#0071E3):** Primary buttons and calls to action, seen 9 times. Token `primary`, CSS `--sk-focus-color`.
+- **White (#FFFFFF):** Text and icons on primary. Token `on-primary`.
+- **Near Black (#000000):** High-contrast fills, seen 10 times. Token `inverse-surface`, CSS `--sk-focus-color-alt`.
+- **Blue (#0066CC):** Accent in text, fills and borders, seen 21 times. Token `secondary`, CSS `--sk-body-link-color`.
 
 ## Typography
 
-- **Font Family:** `Poppins` with system fallbacks.
-- **Hierarchy:**
-  - Display: `2rem` (H1 headers), letter spacing optically balanced (`-0.02em`).
-  - Headings: `1.25rem` – `1.5rem` with semibold weight (600).
-  - Body & Message Text: Minimum `0.9375rem` (15px) for optimal legibility; never drop below 13px for secondary meta text.
+**SF Pro Display** and **SF Pro Text** share the interface. Fallback stack: `SF Pro Display, SF Pro Icons, Helvetica Neue, Helvetica`. Other loaded fonts: SF Pro Icons.
+
+- **headline-display:** SF Pro Display 56px at weight 600, line height 1.07, tracking -0.005em (32px on mobile). Page title (h1).
+- **headline-lg:** SF Pro Display 40px at weight 600, line height 1.1. Section headings (h2).
+- **headline-md:** SF Pro Text 34px at weight 600, line height 1.47, tracking -0.011em. Sub-section headings.
+- **headline-sm:** SF Pro Display 28px at weight 400, line height 1.14, tracking 0.007em. Card and feature titles.
+- **body-md:** SF Pro Display 21px at weight 400, line height 1.19, tracking 0.011em. Body text.
+- **body-sm:** SF Pro Text 12px at weight 400, line height 1.33, tracking -0.01em. Secondary and small text.
+- **label-md:** SF Pro Text 17px at weight 400, line height 1.47, tracking -0.022em. Buttons, navigation and labels.
 
 ## Layout
 
-- **Shell:** Two-column desktop layout with a sidebar (`260px` – `280px`) and an expansive chat canvas.
-- **Message Stream:** Centered max-width column (`768px` – `840px`) to prevent excessively wide reading lines.
-- **Composer Dock:** Sticky bottom input bar with attached attachment, speech, and send triggers.
+Spacing does not follow a strict grid: 56% of measured values are multiples of 4px, so match the measured steps rather than rounding to a grid.
+
+- **Scale:** xs 4px, sm 8px, md 9.6px, lg 20px, xl 37px.
+- **Sections:** 114px vertical padding between major sections.
+- **Gaps:** 12px is the most common gap in flex and grid layouts.
+- **Container:** content is capped at 2560px.
+- **Page margin:** 12px on each side of full-width sections.
+- **Breakpoints:** 480px, 640px, 641px, 734px, 833px, 834px, 1023px, 1044px, 1068px, 1441px.
 
 ## Elevation & Depth
 
-- Avoid colored glows or extreme neon halos.
-- Use soft, ambient shadow layers:
-  - Default cards: `0 1px 3px rgba(0, 0, 0, 0.05)`
-  - Floating panels / Modals: `0 10px 25px rgba(0, 0, 0, 0.08)`
+The design is flat: no shadows were measured. Hierarchy comes from tonal surface steps (#FAFAFC → #FFFFFF) and #0000000A borders.
 
 ## Shapes
 
-- **Corner Radius:** Subtly rounded corners (`6px` for small badges/buttons, `10px` for cards/inputs, `16px` for chat bubbles). Avoid overly cartoonish pill shapes on structural containers.
-- **Borders:** Crisp `1px` subtle borders (`#DDE1D9` light mode, `#2C2C2C` dark mode) instead of heavy accent outlines.
+Interactive controls are pill-shaped. Measured radii, most used first:
+
+- **full (9999px):** 64 elements.
+- **sm (8px):** 4 elements.
+- **md (11px):** 4 elements.
 
 ## Components
 
-- **Empty Chat State:** Clean in-stream hero block introducing the system capabilities (C++ Engine, Groq AI, Local Q&A).
-- **Chat Bubbles:** Asymmetric rounding to differentiate bot responses (softer, neutral background) from user prompts (accent ground).
-- **Status Pills:** Compact indicator pills showing backend mode (Groq Cloud LLM vs Local Offline).
-- **File Attachment Chips:** Compact pills with remove triggers and MIME-type icons.
+Measured from the rendered page. Token values reference the tokens above.
+
+- **button-primary (“Learn more”):** #0071E3 fill, #FFFFFF text, 17px/400, 980px radius, padding 11px 21px.
+- **button-primary-hover:** background #0076DF, text #FFFFFF on hover.
+- **button-secondary (“Continue”):** #1D1D1F fill, #FFFFFF text, 14px/400, 8px radius, padding 8px 15px.
+- **button-secondary-hover:** background #272729, text #FFFFFF on hover.
+- **button-outline (“Shop iPhone”):** transparent fill, #0066CC text, 17px/400, 980px radius, padding 11px 21px, border 1px solid #0066CC.
+- **button-ghost (“0 +”):** transparent fill, #000000CC text, 12px/400, padding 0px 8px.
+- **link:** transparent fill, #000000B8 text, padding 0px.
 
 ## Do's and Don'ts
 
-### Do:
-- Ensure all text-to-background combinations meet or exceed WCAG AA contrast (minimum 4.5:1).
-- Provide immediate visual feedback when switching between online AI and local knowledge rules.
-- Maintain adequate padding (minimum 12px) around cards, dialogs, and containers.
+- Do use #F5F5F7 for the page and lift surfaces in small steps: #FAFAFC, #FFFFFF.
+- Do keep text in 3 levels: #1D1D1F, #313131, #444445.
+- Do reserve #0071E3 for primary actions and key highlights.
+- Do set headlines in SF Pro Display with tight tracking (-0.005em).
+- Do reuse the measured spacing steps (8px, 9.6px, 20px).
+- Do make buttons and chips fully rounded (9999px); most other elements use 8px corners.
+- Don't add drop shadows for depth; use tonal surfaces.
+- Don't introduce new font families beyond SF Pro Display and SF Pro Text.
+- Don't use #0071E3 for large backgrounds or body text.
+- Don't make interface transitions slower than 0.32s.
 
-### Don't:
-- Don't use purple-to-cyan gradient glows or zero-offset glowing box shadows.
-- Don't crush letter-spacing below `-0.02em` or set body text sizes below `13px`.
-- Don't use heavy side-tab accent borders (`border-left: 3px solid ...`) on content cards.
-- Don't nest cards inside cards when subtle dividers or white space suffice.
+## Motion
+
+Interface transitions are quick: 0.32s, 0.25s, 0.24s, 0.1s. Longer ambient animations run 1s.
+
+- **Easing:** `cubic-bezier(0.4, 0, 0.6, 1)`, `ease-in-out`, `linear`.
+
+Generated by [Sitepeel](https://sitepeel.dev/design-md/apple.com/in/), the free DESIGN.md generator (engine 2026.10.29+f0c146f7cdfd).

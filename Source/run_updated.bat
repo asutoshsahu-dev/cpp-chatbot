@@ -26,18 +26,19 @@ if not exist "script.js" (
     echo WARNING: script.js is missing. The chatbot UI may not function.
 )
 
-REM Fix #12: Use "if not defined" instead of "%VAR%"=="" to avoid crashes
-REM on passwords containing special characters like & | ^ < > "
-if not defined GROQ_API_KEY (
-    echo WARNING: GROQ_API_KEY is not set.
-    echo The chatbot will still run with keyword/FAQ features, but Groq AI requests will use the fallback response.
-    echo.
-)
-
-if not defined CHATBOT_ADMIN_PASSWORD (
-    echo INFO: No CHATBOT_ADMIN_PASSWORD found. Using default password.
+if exist ".env" (
+    echo INFO: Loading configuration from .env file.
 ) else (
-    echo INFO: FAQ admin password is loaded from CHATBOT_ADMIN_PASSWORD.
+    if not defined GROQ_API_KEY (
+        echo WARNING: Neither .env nor GROQ_API_KEY environment variable is set.
+        echo The chatbot will run with local knowledge features until configured.
+        echo.
+    )
+    if not defined ADMIN_PASSWORD (
+        echo INFO: No ADMIN_PASSWORD set. A temporary session password will be generated on startup.
+    ) else (
+        echo INFO: FAQ admin password is loaded from ADMIN_PASSWORD.
+    )
 )
 
 echo.
