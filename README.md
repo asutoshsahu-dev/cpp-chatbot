@@ -179,25 +179,25 @@ ChatBot/
    ```
    *(Note: If no `GROQ_API_KEY` is provided, the chatbot continues to operate seamlessly using its offline knowledge base).*
 
-### 3. Compiling the C++ Backend
-You can build using the automated batch script:
+### 3. Compiling & Running via Command Prompt (`cmd`)
+You can build using the automated batch script (automatically detects your local `Source` folder):
 ```cmd
 build_updated.bat
 ```
-Or execute the compilation command directly using MSYS2 UCRT64 `g++`:
-```bash
-g++ -std=c++17 -O2 -D_FORTIFY_SOURCE=2 -fstack-protector-strong \
-    -I. chatbot.cpp -o chatbot_updated.exe \
-    -Wl,--nxcompat -Wl,--dynamicbase -Wl,--high-entropy-va \
-    -static-libgcc -static-libstdc++ -lcurl -lws2_32 -lwinpthread
+Or compile and launch directly in **Windows Command Prompt (`cmd`)** with the following one-line command:
+```cmd
+cd /d "e:\Creative Techno College\Technocrats\Projects\ChatBot\Source" && set PATH=C:\msys64\ucrt64\bin;%PATH% && g++ -std=c++17 -O2 -D_FORTIFY_SOURCE=2 -fstack-protector-strong -I"C:\msys64\ucrt64\include" -I. chatbot.cpp -o chatbot_updated.exe -L"C:\msys64\ucrt64\lib" -Wl,--nxcompat -Wl,--dynamicbase -Wl,--high-entropy-va -static-libgcc -static-libstdc++ -lcurl -lws2_32 -lwinpthread && chatbot_updated.exe
 ```
 
-### 4. Running the Application
-Launch the server using:
+> **Note (Update Paths to Match Your Save Location):**  
+> Before running the `cmd` one-liner above, replace `"e:\Creative Techno College\Technocrats\Projects\ChatBot\Source"` in `cd /d "..."` with the actual folder path where you saved or cloned the project (for example, `"C:\Users\<you>\cpp-chatbot\Source"`), and adjust `C:\msys64\ucrt64\...` if MSYS2 is installed on another drive or directory.
+
+### 4. Running the Prebuilt / Compiled Server
+Launch the server directly using:
 ```cmd
 run_updated.bat
 ```
-Or double-click `run_updated.bat`. The script performs pre-flight checks, sets the library search path, starts the backend, and automatically opens your browser at:
+Or double-click `run_updated.bat` (or run `chatbot_updated.exe` directly from inside `Source`). Once running, open your browser at:
 👉 **`http://127.0.0.1:8080`**
 
 ---

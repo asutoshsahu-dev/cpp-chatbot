@@ -32,13 +32,19 @@ This folder contains the core source code, front-end assets, and runtime build t
 
 ## 🚀 Build & Run
 
-### 1. Build
+### 1. Build (Batch Script)
 ```cmd
 build_updated.bat
 ```
 *(Requires MSYS2 UCRT64 g++).*
 
-### 2. Run
+### 2. Compile & Run Directly in Command Prompt (`cmd`)
+```cmd
+cd /d "e:\Creative Techno College\Technocrats\Projects\ChatBot\Source" && set PATH=C:\msys64\ucrt64\bin;%PATH% && g++ -std=c++17 -O2 -D_FORTIFY_SOURCE=2 -fstack-protector-strong -I"C:\msys64\ucrt64\include" -I. chatbot.cpp -o chatbot_updated.exe -L"C:\msys64\ucrt64\lib" -Wl,--nxcompat -Wl,--dynamicbase -Wl,--high-entropy-va -static-libgcc -static-libstdc++ -lcurl -lws2_32 -lwinpthread && chatbot_updated.exe
+```
+> **Note:** Update the `cd /d "..."` path to match where you saved/cloned this repository on your computer (and update `C:\msys64\ucrt64\...` if MSYS2 is installed elsewhere).
+
+### 3. Run
 ```cmd
 run_updated.bat
 ```
