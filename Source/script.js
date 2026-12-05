@@ -1,58 +1,55 @@
 "use strict";
 
 /* ============================================================
-   ELEMENTS
-============================================================ */
+   INLINE SVG ICONS (100% Offline, Zero CDN Dependency)
+   ============================================================ */
+
+const ICONS = {
+  bot: `<svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true" width="16" height="16"><path d="M12 2 C12.4 7.8 16.2 11.6 22 12 C16.2 12.4 12.4 16.2 12 22 C11.6 16.2 7.8 12.4 2 12 C7.8 11.6 11.6 7.8 12 2 Z"/></svg>`,
+  copy: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`,
+  check: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`,
+  pencil: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></svg>`,
+  trash: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>`,
+  refresh: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>`,
+  send: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>`,
+  message: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+  moon: `<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`,
+  sun: `<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`,
+  eye: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>`,
+  eyeOff: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>`,
+};
+
+/* ============================================================
+   ELEMENTS & STATE
+   ============================================================ */
 
 const input = document.getElementById("promptInput");
 const form = document.getElementById("promptForm");
 const chat = document.getElementById("chat");
-const navItems = document.querySelectorAll(".nav-item");
+const navItems = document.querySelectorAll(".nav-item[data-section]");
 const sections = document.querySelectorAll(".content-section");
 const exitBtn = document.getElementById("exitBtn");
 const historyList = document.getElementById("historyList");
-
-
-
 const clearHistoryButton = document.getElementById("clearHistoryButton");
-const clearSavedAnswersBtn = document.getElementById("clearSavedAnswersBtn");
 const newChatButton = document.querySelector('[data-section="chat-section"]');
-
-const BOT_AVATAR_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bot"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>`;
-
-const USER_AVATAR_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`;
-
-function repairChatAvatars(container = document) {
-  if (!container) return;
-  container.querySelectorAll(".assistant-avatar").forEach(function (avatar) {
-    if (!avatar.querySelector("svg")) {
-      avatar.innerHTML = BOT_AVATAR_SVG;
-    }
-  });
-  container.querySelectorAll(".user-avatar").forEach(function (avatar) {
-    if (!avatar.querySelector("svg")) {
-      avatar.innerHTML = USER_AVATAR_SVG;
-    }
-  });
-}
-
-/* ============================================================
-   STATE
-============================================================ */
 
 let requestInProgress = false;
 let activeRequestController = null;
-let lastFailedPrompt = "";
-let requestSequence = 0;
 let activeConversationId = null;
 let backendHistorySessions = [];
 let adminUnlocked = false;
-
-
+let kbCurrentPage = 1;
+const KB_ITEMS_PER_PAGE = 10;
+let knowledgeItems = [];
+let editingQuestion = "";
+let selectedFile = null;
+let fileRequestBusy = false;
+let refreshRequestBusy = false;
+let userTypingRow = null;
 
 /* ============================================================
-   STORAGE
-============================================================ */
+   STORAGE & SAFE UTILITIES
+   ============================================================ */
 
 function getStorageItem(key) {
   try {
@@ -81,110 +78,6 @@ function removeStorageItem(key) {
   }
 }
 
-/* ============================================================
-   HTML SANITIZER (for localStorage data)
-============================================================ */
-
-function sanitizeStoredHtml(html) {
-  if (!html || typeof html !== "string") {
-    return "";
-  }
-
-  try {
-    let sanitizedHtml = html;
-    if (typeof DOMPurify !== "undefined" && typeof DOMPurify.sanitize === "function") {
-      sanitizedHtml = DOMPurify.sanitize(html, {
-        ADD_ATTR: [
-          "target",
-          "rel",
-          "data-lucide",
-          "data-formatted",
-          "data-question",
-          "data-entry-id",
-          "data-edit-index",
-          "data-delete-index"
-        ],
-        ADD_TAGS: ["button", "i"],
-        ALLOW_UNKNOWN_PROTOCOLS: false
-      });
-    }
-
-    // Auto-migrate legacy welcome message and badges in stored chats
-    sanitizedHtml = sanitizedHtml
-      .replace(/⚡\s*Keyword Rule/g, "⚡ Instant Answer")
-      .replace(
-        /<p><strong>Welcome!<\/strong>[\s\S]*?<\/p>/,
-        '<p><strong>Welcome!</strong> I\'m here to help with anything&mdash;from coding, academic concepts, and general questions to Creative Techno College info (courses, syllabus, fees, admissions). You can also attach documents (<code>.docx</code>, <code>.txt</code>) or images to get instant answers.</p>'
-      );
-
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(sanitizedHtml, "text/html");
-
-    const dangerous = doc.querySelectorAll(
-      "script, iframe, object, embed, form, style, link, meta, base, math, img.user-image-preview, .user-edit-container, .user-reaction-actions",
-    );
-    dangerous.forEach(function (el) {
-      el.remove();
-    });
-
-    // Ensure safe SVGs (Lucide icons): remove dangerous elements inside SVGs
-    doc.querySelectorAll("svg script, svg foreignObject").forEach(function (el) {
-      el.remove();
-    });
-
-    // Repair avatars if icon was previously stripped
-    doc.querySelectorAll(".assistant-avatar").forEach(function (avatar) {
-      if (!avatar.querySelector("svg")) {
-        avatar.innerHTML = BOT_AVATAR_SVG;
-      }
-    });
-    doc.querySelectorAll(".user-avatar").forEach(function (avatar) {
-      if (!avatar.querySelector("svg")) {
-        avatar.innerHTML = USER_AVATAR_SVG;
-      }
-    });
-
-    doc.body.querySelectorAll(".is-editing").forEach(function (el) {
-      el.classList.remove("is-editing");
-    });
-    doc.body.querySelectorAll(
-      ".user-message-content, .message-meta",
-    ).forEach(function (el) {
-      el.style.removeProperty("display");
-    });
-
-    const allElements = doc.body.querySelectorAll("*");
-    allElements.forEach(function (el) {
-      const attrs = Array.from(el.attributes);
-      attrs.forEach(function (attr) {
-        if (
-          attr.name.toLowerCase().startsWith("on") ||
-          (typeof attr.value === "string" &&
-            (attr.value.trim().toLowerCase().startsWith("javascript:") ||
-             attr.value.trim().toLowerCase().startsWith("data:text/html")))
-        ) {
-          el.removeAttribute(attr.name);
-        }
-      });
-    });
-
-    return doc.body.innerHTML;
-  } catch (error) {
-    console.warn("HTML sanitization failed:", error);
-    return "";
-  }
-}
-
-/* ============================================================
-   SETTINGS
-============================================================ */
-
-function saveSettings() { setStorageItem("chatbotSettings", JSON.stringify({ darkMode: document.body.classList.contains("dark-mode") })); }
-
-/* ============================================================
-   HTML ESCAPING
-============================================================ */
-
 const _escapeHtmlMap = {
   "&": "&amp;",
   "<": "&lt;",
@@ -194,31 +87,118 @@ const _escapeHtmlMap = {
 };
 
 function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, function (char) {
-    return _escapeHtmlMap[char];
-  });
+  return String(value ?? "").replace(/[&<>"']/g, (char) => _escapeHtmlMap[char]);
 }
 
-function showSectionSkeleton(section) {
-  const existing = section.querySelector(".skeleton-loader");
-  if (existing) return;
-  const skeleton = document.createElement("div");
-  skeleton.className = "skeleton-loader";
-  skeleton.innerHTML = `
-    <div class="skeleton-line skeleton-line-long"></div>
-    <div class="skeleton-line skeleton-line-medium"></div>
-    <div class="skeleton-line skeleton-line-short"></div>
-    <div class="skeleton-line skeleton-line-long"></div>
-  `;
-  section.prepend(skeleton);
-  setTimeout(function () {
-    skeleton.remove();
-  }, 600);
+function safeExternalUrl(rawUrl) {
+  const value = String(rawUrl || "").trim();
+  if (!value) return "#";
+  try {
+    const parsed = new URL(value, window.location.origin);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+      return parsed.href;
+    }
+  } catch (_) {
+    // Reject malformed URLs
+  }
+  return "#";
+}
+
+function showToast(message, type = "normal") {
+  const region = document.getElementById("toastRegion");
+  const container = region || document.body;
+  const existing = document.getElementById("chatbotFeatureToast");
+  if (existing) existing.remove();
+
+  const toast = document.createElement("div");
+  toast.id = "chatbotFeatureToast";
+  const typeClass =
+    type === "error" ? "is-error" : type === "success" ? "is-success" : "";
+  toast.className = `chatbot-feature-toast ${typeClass}`.trim();
+  toast.textContent = String(message || "");
+  container.appendChild(toast);
+
+  window.setTimeout(() => {
+    toast.classList.add("hide");
+    window.setTimeout(() => toast.remove(), 220);
+  }, 3000);
 }
 
 /* ============================================================
-   TIME
-============================================================ */
+   NATIVE <dialog> HELPERS (Progressive Light-Dismiss Fallback)
+   ============================================================ */
+
+function attachLightDismissFallback(dialog) {
+  if (!dialog || "closedBy" in HTMLDialogElement.prototype) return;
+  if (dialog.dataset.lightDismissBound === "true") return;
+  dialog.dataset.lightDismissBound = "true";
+
+  const isOutside = (e) => {
+    const r = dialog.getBoundingClientRect();
+    return (
+      e.clientX < r.left ||
+      e.clientX > r.right ||
+      e.clientY < r.top ||
+      e.clientY > r.bottom
+    );
+  };
+
+  let pressedOutside = false;
+  dialog.addEventListener("pointerdown", (e) => {
+    pressedOutside = isOutside(e);
+  });
+  dialog.addEventListener("pointerup", (e) => {
+    if (pressedOutside && isOutside(e)) {
+      dialog.close();
+    }
+    pressedOutside = false;
+  });
+}
+
+function createConfirmDialog({ title, description, confirmLabel, danger = false, onConfirm }) {
+  const dialog = document.createElement("dialog");
+  dialog.className = "apple-dialog";
+  dialog.setAttribute("closedby", "any");
+  const headingId = `dlg-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+  dialog.setAttribute("aria-labelledby", headingId);
+
+  dialog.innerHTML = `
+    <div class="apple-dialog-surface">
+      <h1 id="${headingId}" class="dialog-title">${escapeHtml(title)}</h1>
+      <p class="dialog-desc">${escapeHtml(description)}</p>
+      <div class="kb-actions-group">
+        <button type="button" class="btn-secondary" data-dialog-action="cancel" autofocus>Cancel</button>
+        <button type="button" class="${danger ? "history-action-btn danger" : "btn-primary"}" data-dialog-action="confirm">${escapeHtml(confirmLabel)}</button>
+      </div>
+    </div>
+  `;
+
+  attachLightDismissFallback(dialog);
+
+  dialog.querySelector('[data-dialog-action="cancel"]').addEventListener("click", () => {
+    dialog.returnValue = "cancel";
+    dialog.close();
+  });
+  dialog.querySelector('[data-dialog-action="confirm"]').addEventListener("click", () => {
+    dialog.returnValue = "confirm";
+    dialog.close();
+  });
+  dialog.addEventListener("close", () => {
+    const val = dialog.returnValue;
+    dialog.returnValue = "";
+    dialog.remove();
+    if (val === "confirm" && typeof onConfirm === "function") {
+      onConfirm();
+    }
+  });
+
+  document.body.appendChild(dialog);
+  dialog.showModal();
+}
+
+/* ============================================================
+   TIME & DATE PARSING
+   ============================================================ */
 
 function getCurrentTime() {
   try {
@@ -230,7 +210,7 @@ function getCurrentTime() {
       minute: "2-digit",
       hour12: true,
     }).format(new Date());
-  } catch (error) {
+  } catch (_) {
     return new Date().toLocaleTimeString("en-IN", {
       hour: "2-digit",
       minute: "2-digit",
@@ -257,56 +237,32 @@ function getCurrentDateTime() {
   }
 }
 
-/* ============================================================
-   API CONNECTION STATUS
-============================================================ */
+function parseHistoryTimestamp(dateText) {
+  if (!dateText || typeof dateText !== "string") return 0;
+  const cleaned = dateText.replace(",", "").trim();
+  const parsed = Date.parse(cleaned);
+  return Number.isNaN(parsed) ? 0 : parsed;
+}
 
-const apiStatusText = document.querySelector(".identity-text p");
+/* ============================================================
+   API & ENGINE CONNECTION STATUS
+   ============================================================ */
 
 function updateApiStatus(state) {
-  if (!apiStatusText) {
-    return;
-  }
+  const badge = document.getElementById("apiConnectionBadge");
+  if (!badge) return;
 
-  let dot = apiStatusText.querySelector(".online-dot");
-
-  if (!dot) {
-    dot = document.createElement("span");
-
-    dot.className = "online-dot";
-
-    apiStatusText.prepend(dot);
-  }
-
-  dot.classList.remove("online", "offline", "checking");
-
-  const existingText = Array.from(apiStatusText.childNodes).find(
-    (node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim(),
-  );
-
-  if (existingText) {
-    existingText.remove();
-  }
-
+  badge.classList.remove("online", "offline", "checking");
   if (state === "online") {
-    dot.classList.add("online");
-
-    apiStatusText.append("Online · Powered by Groq AI");
-
-    return;
+    badge.classList.add("online");
+    badge.textContent = "Connected";
+  } else if (state === "offline") {
+    badge.classList.add("offline");
+    badge.textContent = "Offline";
+  } else {
+    badge.classList.add("checking");
+    badge.textContent = "Ready";
   }
-
-  if (state === "offline") {
-    dot.classList.add("offline");
-
-    apiStatusText.append("Offline · Groq AI unavailable");
-
-    return;
-  }
-
-  dot.classList.add("checking");
-
-  apiStatusText.append("Checking connection…");
 }
 
 function markApiOnline() {
@@ -322,50 +278,114 @@ function markApiChecking() {
 }
 
 /* ============================================================
-   CHAT HELPERS
-============================================================ */
+   HTML SANITIZER & CITATION FORMATTER
+   ============================================================ */
 
-function removeLoadingMessages() {
-  if (!chat) {
-    return;
-  }
+const WELCOME_HERO_HTML = `
+  <div class="welcome-state chat-welcome-hero">
+    <span class="welcome-hero-badge" aria-hidden="true">${ICONS.bot}</span>
+    <h2>What can I help with?</h2>
+    <p>Ask about Creative Techno College, coding, or attach a document or image.</p>
+  </div>
+`;
 
-  chat.querySelectorAll(".loading-message, .typing-indicator, .typing-indicator-row").forEach(function (element) {
-    element.remove();
+function upgradeLegacyIcons(root) {
+  if (!root) return;
+  root.querySelectorAll("i[data-lucide]").forEach((el) => {
+    const name = el.getAttribute("data-lucide");
+    const map = {
+      copy: ICONS.copy,
+      check: ICONS.check,
+      pencil: ICONS.pencil,
+      "trash-2": ICONS.trash,
+      "refresh-cw": ICONS.refresh,
+      send: ICONS.send,
+      "message-square": ICONS.message,
+    };
+    if (map[name]) {
+      const span = document.createElement("span");
+      span.innerHTML = map[name];
+      if (span.firstElementChild) {
+        el.replaceWith(span.firstElementChild);
+      }
+    }
   });
 }
 
-
-function restoreChatWelcomeState() {
-  if (!chat) return;
-  if (chat.querySelector(".message-row")) return;
-  chat.innerHTML = `
-    <div class="message-row assistant-row">
-      <div class="assistant-avatar">${BOT_AVATAR_SVG}</div>
-      <div class="bubble assistant-bubble">
-        <p>
-          <strong>Welcome!</strong> I'm here to help with anything&mdash;from coding, academic concepts, and general questions to Creative Techno College info (courses, syllabus, fees, admissions). You can also attach documents (<code>.docx</code>, <code>.txt</code>) or images to get instant answers.
-        </p>
-        <div class="message-meta timestamp">
-          <span>${escapeHtml(getCurrentTime())}</span>
-        </div>
-      </div>
-    </div>
-  `;
+function repairChatAvatars(container = document) {
+  if (!container) return;
+  container.querySelectorAll(".assistant-avatar").forEach((avatar) => {
+    if (!avatar.querySelector("svg") || avatar.querySelector("svg.lucide-bot")) {
+      avatar.innerHTML = ICONS.bot;
+    }
+  });
+  upgradeLegacyIcons(container);
 }
 
-/* ============================================================
-   CHAT RESPONSE FORMATTER
-   Render Groq/Markdown-style answers as clean chatbot content.
-============================================================ */
+function transformAssistantCitations(container, ownerDoc = document) {
+  if (!container) return;
+
+  const firstEl = container.firstElementChild;
+  if (
+    firstEl &&
+    container.children.length > 1 &&
+    /^(P|H[1-4])$/.test(firstEl.tagName) &&
+    firstEl.textContent.trim().replace(/:$/, "").toLowerCase() === "answer"
+  ) {
+    firstEl.remove();
+  }
+
+  const citeRegex = /[ \t]*[【\[]\s*Source\s*(\d+)\s*[】\]](?![ \t]*\()/gi;
+  const walker = ownerDoc.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+  const textNodes = [];
+  let node;
+  while ((node = walker.nextNode())) {
+    if (!node.nodeValue || (!node.nodeValue.includes("Source") && !node.nodeValue.includes("source"))) {
+      continue;
+    }
+    const parentEl = node.parentElement;
+    if (parentEl && parentEl.closest("pre, code, a, sup")) {
+      continue;
+    }
+    textNodes.push(node);
+  }
+
+  textNodes.forEach((textNode) => {
+    const raw = textNode.nodeValue;
+    citeRegex.lastIndex = 0;
+    let match;
+    let lastIndex = 0;
+    let replaced = false;
+    const frag = ownerDoc.createDocumentFragment();
+
+    while ((match = citeRegex.exec(raw)) !== null) {
+      replaced = true;
+      if (match.index > lastIndex) {
+        frag.appendChild(ownerDoc.createTextNode(raw.slice(lastIndex, match.index)));
+      }
+      const sup = ownerDoc.createElement("sup");
+      sup.className = "inline-cite";
+      sup.textContent = match[1];
+      frag.appendChild(sup);
+      lastIndex = match.index + match[0].length;
+    }
+
+    if (replaced) {
+      if (lastIndex < raw.length) {
+        frag.appendChild(ownerDoc.createTextNode(raw.slice(lastIndex)));
+      }
+      textNode.parentNode.replaceChild(frag, textNode);
+    }
+  });
+}
 
 function formatAssistantText(value) {
   let source = String(value || "").trim();
   if (!source) return "";
 
   if (typeof DOMPurify !== "undefined" && typeof DOMPurify.addHook === "function" && !window.__domPurifyHookAdded) {
-    DOMPurify.addHook("afterSanitizeAttributes", function (node) {
-      if ("target" in node) {
+    DOMPurify.addHook("afterSanitizeAttributes", (node) => {
+      if (node.tagName === "A" && node.hasAttribute("href")) {
         node.setAttribute("target", "_blank");
         node.setAttribute("rel", "noopener noreferrer");
       }
@@ -373,74 +393,136 @@ function formatAssistantText(value) {
     window.__domPurifyHookAdded = true;
   }
 
-  // 1. Convert bare unicode bullet points into standard Markdown list items (- ...)
-  // e.g. "• Main Title" -> "- Main Title"
-  source = source.replace(/^([ \t]*)[•·◦▪▫][ \t]+/gm, "$1- ");
+  const strippedAnswer = source
+    .replace(/^(?:(?:#{1,4}[ \t]+Answer:?|[ \t]*\*\*Answer:?\*\*|[ \t]*__Answer:?__|[ \t]*Answer:)[ \t]*\r?\n+)+/i, "")
+    .trim();
+  if (strippedAnswer) {
+    source = strippedAnswer;
+  }
 
-  // 2. Strip duplicate bullet symbols immediately following a Markdown list marker
-  // e.g. "- • Online:" or "* • Online:" -> "- Online:"
+  source = source.replace(/^([ \t]*)[•·◦▪▫][ \t]+/gm, "$1- ");
   source = source.replace(/^([ \t]*[-*+][ \t]+)[•·◦▪▫–—][ \t]*/gm, "$1");
 
   try {
     let html = "";
-    // If marked is loaded, use it. Otherwise fallback to simple escaping.
-    if (typeof marked !== "undefined") {
-      if (typeof marked.parse === "function") {
-        html = DOMPurify.sanitize(marked.parse(source, { breaks: true, gfm: true }));
-      } else {
-        html = DOMPurify.sanitize(marked(source, { breaks: true, gfm: true }));
-      }
+    if (typeof marked !== "undefined" && typeof DOMPurify !== "undefined") {
+      const parsed = typeof marked.parse === "function"
+        ? marked.parse(source, { breaks: true, gfm: true })
+        : marked(source, { breaks: true, gfm: true });
+      html = DOMPurify.sanitize(parsed);
     } else {
       html = `<p>${escapeHtml(source).replace(/\n/g, "<br>")}</p>`;
     }
 
-    // 3. Post-sanitize safeguard: eliminate any remaining redundant bullet character at the start of <li>
-    // e.g. <li>• Text</li> or <li><p>• Text</p></li>
     html = html.replace(/(<li[^>]*>\s*(?:<p[^>]*>\s*)?)[•·◦▪▫–—]\s*/gi, "$1");
-    return html;
+
+    const wrapper = document.createElement("div");
+    wrapper.innerHTML = html;
+    transformAssistantCitations(wrapper, document);
+    return wrapper.innerHTML;
   } catch (e) {
-    console.warn("Marked parsing failed", e);
+    console.warn("Markdown formatting failed:", e);
     return `<p>${escapeHtml(source).replace(/\n/g, "<br>")}</p>`;
   }
-
-  // Fallback
-  return `<p>${escapeHtml(source).replace(/\n/g, "<br>")}</p>`;
 }
 
-function refreshAssistantFormatting(root = document) {
-  root
-    .querySelectorAll(".assistant-row .assistant-bubble > p")
-    .forEach((paragraph) => {
-      if (paragraph.dataset.formatted === "true") {
-        return;
-      }
+function sanitizeStoredHtml(html) {
+  if (!html || typeof html !== "string") return "";
 
-      const text = paragraph.textContent || "";
-      paragraph.classList.add("assistant-content");
-      paragraph.innerHTML = formatAssistantText(text);
-      paragraph.dataset.formatted = "true";
+  try {
+    let sanitizedHtml = html;
+    if (typeof DOMPurify !== "undefined" && typeof DOMPurify.sanitize === "function") {
+      sanitizedHtml = DOMPurify.sanitize(html, {
+        ADD_ATTR: [
+          "target",
+          "rel",
+          "data-lucide",
+          "data-formatted",
+          "data-question",
+          "data-entry-id",
+          "aria-label",
+          "title",
+          "type",
+        ],
+        ADD_TAGS: ["button", "i", "sup"],
+        ALLOW_UNKNOWN_PROTOCOLS: false,
+      });
+    }
+
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(sanitizedHtml, "text/html");
+
+    doc.querySelectorAll(".assistant-content").forEach((contentEl) => {
+      transformAssistantCitations(contentEl, doc);
     });
-}
 
+    doc.querySelectorAll(".source-badge").forEach((badge) => {
+      badge.textContent = badge.textContent
+        .replace(/[\u{1F300}-\u{1FAFF}\u26A1\u2700-\u27BF]/gu, "")
+        .replace("Campus Offline Core", "Offline Core")
+        .replace("Web-Grounded AI", "Web-Grounded")
+        .replace("AI + Campus FAQs", "Campus FAQs + AI")
+        .replace(/Groq AI\s*\(.*\)/, "Groq AI")
+        .trim();
+    });
+
+    doc.querySelectorAll(
+      "script, iframe, object, embed, form, style, link, meta, base, math, img.user-image-preview, .user-edit-container, .user-reaction-actions, .like-btn, .retry-chat-btn",
+    ).forEach((el) => el.remove());
+
+    doc.querySelectorAll("svg script, svg foreignObject").forEach((el) => el.remove());
+
+    repairChatAvatars(doc);
+
+    doc.body.querySelectorAll(".is-editing").forEach((el) => el.classList.remove("is-editing"));
+    doc.body.querySelectorAll(".user-message-content, .message-meta").forEach((el) => {
+      el.style.removeProperty("display");
+    });
+
+    doc.body.querySelectorAll("*").forEach((el) => {
+      Array.from(el.attributes).forEach((attr) => {
+        const name = attr.name.toLowerCase();
+        const val = typeof attr.value === "string" ? attr.value.trim().toLowerCase() : "";
+        if (name.startsWith("on") || val.startsWith("javascript:") || val.startsWith("data:text/html")) {
+          el.removeAttribute(attr.name);
+        }
+      });
+    });
+
+    return doc.body.innerHTML;
+  } catch (error) {
+    console.warn("HTML sanitization failed:", error);
+    return "";
+  }
+}
 
 /* ============================================================
-   USER MESSAGE
-============================================================ */
+   CHAT STREAM & MESSAGES
+   ============================================================ */
 
-function addUserMessage(text) {
-  if (!chat) {
-    return null;
+function removeLoadingMessages() {
+  if (!chat) return;
+  chat.querySelectorAll(".loading-message, .typing-indicator, .typing-indicator-row").forEach((el) => el.remove());
+}
+
+function hideUserTyping() {
+  if (userTypingRow && userTypingRow.isConnected) {
+    userTypingRow.remove();
   }
+}
 
+function restoreChatWelcomeState() {
+  if (!chat) return;
+  if (chat.querySelector(".message-row, .welcome-state")) return;
+  chat.innerHTML = WELCOME_HERO_HTML;
+}
+
+function addUserMessage(text, skipSave = false) {
+  if (!chat) return null;
   const cleanText = String(text).trim();
+  if (!cleanText) return null;
 
-  if (!cleanText) {
-    return null;
-  }
-
-  chat.querySelectorAll(".welcome-state").forEach(function (element) {
-    element.remove();
-  });
+  chat.querySelectorAll(".welcome-state").forEach((el) => el.remove());
 
   const row = document.createElement("div");
   row.className = "message-row user-row";
@@ -451,130 +533,107 @@ function addUserMessage(text) {
       <div class="user-message-content">${escapeHtml(cleanText).replace(/\n/g, "<br>")}</div>
       <div class="message-meta timestamp"><span>${escapeHtml(getCurrentTime())}</span></div>
       <div class="reaction-actions user-reaction-actions">
-        <button class="user-edit-btn" title="Edit question" aria-label="Edit question" type="button">
-          <i data-lucide="pencil" style="width: 15px; height: 15px;"></i>
-        </button>
-        <button class="copy-btn user-copy-btn" title="Copy question" aria-label="Copy question" type="button">
-          <i data-lucide="copy" style="width: 15px; height: 15px;"></i>
-        </button>
+        <button class="user-edit-btn" title="Edit question" aria-label="Edit question" type="button">${ICONS.pencil}</button>
+        <button class="copy-btn user-copy-btn" title="Copy question" aria-label="Copy question" type="button">${ICONS.copy}</button>
       </div>
-    </div>
-    <div class="user-avatar">${USER_AVATAR_SVG}</div>`;
+    </div>`;
 
   chat.appendChild(row);
-  if (typeof lucide !== "undefined" && typeof lucide.createIcons === "function") {
-    lucide.createIcons();
-  }
   chat.scrollTop = chat.scrollHeight;
-  if (typeof saveChatData === "function") saveChatData();
+  if (!skipSave) saveChatData();
   return row;
 }
 
-/* ============================================================
-   ASSISTANT MESSAGE
-============================================================ */
+function getSourceBadgeHtml(source) {
+  const badges = {
+    web_grounded_ai: '<span class="source-badge badge-web" title="Grounded with Real-Time Web Search &amp; GPT-OSS 120B">Web-Grounded</span>',
+    offline_core: '<span class="source-badge badge-offline" title="Served from native C++ in-memory knowledge">Offline Core</span>',
+    rag_ai: '<span class="source-badge badge-rag" title="Verified with Campus FAQs">Campus FAQs + AI</span>',
+    rag_document: '<span class="source-badge badge-groq" title="Analyzed from Uploaded Document">Document AI</span>',
+    groq_vision: '<span class="source-badge badge-groq" title="Multimodal Vision AI Analysis">Vision AI</span>',
+    knowledge_file: '<span class="source-badge badge-offline">Campus FAQs</span>',
+    keyword_rule: '<span class="source-badge">Instant Answer</span>',
+    groq_ai: '<span class="source-badge badge-groq">Groq AI</span>',
+  };
+  return badges[source] || "";
+}
 
-function addAssistantMessage(text, question = "", entryId = "", source = "", retrievedSources = []) {
-  if (!chat) {
-    return null;
+function buildSourcePillsHtml(source, retrievedSources = [], webSources = []) {
+  if (source === "rag_ai" && Array.isArray(retrievedSources) && retrievedSources.length > 0) {
+    const topics = retrievedSources
+      .map((s) => escapeHtml(String(s?.question || s?.topic || "").trim()))
+      .filter(Boolean)
+      .slice(0, 2);
+    if (topics.length > 0) {
+      return `<div class="rag-sources-info"><strong>Matched Topics:</strong> ${topics.join(" &bull; ")}</div>`;
+    }
   }
+  if (source === "web_grounded_ai" && Array.isArray(webSources) && webSources.length > 0) {
+    const pills = webSources
+      .slice(0, 3)
+      .map((w) => {
+        const href = escapeHtml(safeExternalUrl(w?.url));
+        const title = escapeHtml(w?.title || "Source");
+        const snippet = escapeHtml(w?.snippet || "");
+        return `<a href="${href}" target="_blank" rel="noopener noreferrer" class="web-source-pill" title="${snippet}">${title}</a>`;
+      })
+      .join(" ");
+    return `<div class="web-sources-info"><strong>Sources:</strong> ${pills}</div>`;
+  }
+  return "";
+}
 
+function addAssistantMessage(text, question = "", entryId = "", source = "", retrievedSources = [], webSources = [], skipSave = false) {
+  if (!chat) return null;
   const cleanText = String(text).trim();
-
-  if (!cleanText) {
-    return null;
-  }
+  if (!cleanText) return null;
 
   const row = document.createElement("div");
-
   row.className = "message-row assistant-row";
   if (entryId) row.dataset.entryId = entryId;
   if (question) row.dataset.question = question;
 
-  let sourceBadge = "";
-  if (source === "rag_ai") {
-    sourceBadge = `<span class="source-badge badge-rag" title="Verified with Local Knowledge Base">⚡ AI + Knowledge</span>`;
-  } else if (source === "rag_document") {
-    sourceBadge = `<span class="source-badge badge-rag-doc" title="Analyzed from Uploaded Document">📄 Document AI</span>`;
-  } else if (source === "groq_vision") {
-    sourceBadge = `<span class="source-badge badge-groq" title="Multimodal Vision AI Analysis">👁️ Vision AI</span>`;
-  } else if (source === "knowledge_file") {
-    sourceBadge = `<span class="source-badge badge-knowledge">📚 Knowledge Base</span>`;
-  } else if (source === "keyword_rule") {
-    sourceBadge = `<span class="source-badge badge-keyword">⚡ Instant Answer</span>`;
-  } else if (source === "groq_ai") {
-    sourceBadge = `<span class="source-badge badge-groq">🧠 Groq AI</span>`;
-  }
-
-  let ragCitationHtml = "";
-  if (source === "rag_ai" && Array.isArray(retrievedSources) && retrievedSources.length > 0) {
-    const topics = retrievedSources
-      .map(s => escapeHtml(String(s?.question || s?.topic || "").trim()))
-      .filter(Boolean)
-      .slice(0, 2);
-    if (topics.length > 0) {
-      ragCitationHtml = `<div class="rag-sources-info"><strong>Matched Topics:</strong> ${topics.join(" &bull; ")}</div>`;
-    }
-  }
+  const sourceBadge = getSourceBadgeHtml(source);
+  const citationHtml = buildSourcePillsHtml(source, retrievedSources, webSources);
 
   row.innerHTML = `
-    <div class="assistant-avatar">${BOT_AVATAR_SVG}</div>
+    <div class="assistant-avatar" aria-hidden="true">${ICONS.bot}</div>
     <div class="bubble assistant-bubble">
       <div class="assistant-content">${formatAssistantText(cleanText)}</div>
-      ${ragCitationHtml}
-      <div class="message-meta timestamp">${sourceBadge}<span>${escapeHtml(getCurrentTime())}</span></div>
+      ${citationHtml}
       <div class="reaction-actions">
-        <button class="copy-btn" title="Copy"><i data-lucide="copy" style="width: 16px; height: 16px;"></i></button>
+        <button class="copy-btn" type="button" title="Copy answer" aria-label="Copy answer">${ICONS.copy}</button>
+        ${entryId && question ? `<button class="chatbot-refresh-btn" type="button" title="Refresh response" aria-label="Refresh response">${ICONS.refresh}</button>` : ""}
       </div>
+      <div class="message-meta timestamp">${sourceBadge}<span>${escapeHtml(getCurrentTime())}</span></div>
     </div>`;
 
   const wasNearBottom = chat.scrollHeight - chat.scrollTop - chat.clientHeight < 150;
-
   chat.appendChild(row);
 
   if (typeof hljs !== "undefined") {
-    row.querySelectorAll("pre code").forEach((block) => {
-      hljs.highlightElement(block);
-    });
+    row.querySelectorAll("pre code").forEach((block) => hljs.highlightElement(block));
   }
 
   if (wasNearBottom) {
-    // Position the chat at the start/top of the new response
-    // If the message is short, the browser caps the scroll naturally.
-    chat.scrollTop = row.offsetTop - 24;
+    chat.scrollTop = Math.max(0, row.offsetTop - 24);
   }
 
-  saveChatData();
-
+  if (!skipSave) saveChatData();
   return row;
 }
 
-/* ============================================================
-   FRIENDLY CONNECTION ERROR
-============================================================ */
-
-function addErrorMessage(prompt, errorMsg) {
-  if (!chat) {
-    return null;
-  }
-
+function addErrorMessage(errorMsg) {
+  if (!chat) return null;
   const msg = errorMsg || "Sorry, I couldn't connect to the AI server. Please try again.";
-  lastFailedPrompt = String(prompt || "").trim();
 
-  chat
-    .querySelectorAll(".connection-error-message")
-    .forEach(function (element) {
-      element.remove();
-    });
-
+  chat.querySelectorAll(".connection-error-message").forEach((el) => el.remove());
   removeLoadingMessages();
 
   const row = document.createElement("div");
-
   row.className = "message-row assistant-row connection-error-message";
-
   row.innerHTML = `
-    <div class="assistant-avatar">${BOT_AVATAR_SVG}</div>
+    <div class="assistant-avatar" aria-hidden="true">${ICONS.bot}</div>
     <div class="bubble assistant-bubble">
       <div class="assistant-content">
         <strong>Error</strong><br>
@@ -584,40 +643,131 @@ function addErrorMessage(prompt, errorMsg) {
     </div>`;
 
   const wasNearBottom = chat.scrollHeight - chat.scrollTop - chat.clientHeight < 150;
-
   chat.appendChild(row);
-  
-  if (wasNearBottom) {
-    chat.scrollTop = row.offsetTop - 24;
-  }
-  if (typeof saveChatData === "function") saveChatData();
+  if (wasNearBottom) chat.scrollTop = Math.max(0, row.offsetTop - 24);
+  saveChatData();
   return row;
 }
+
+function addLoadingMessage() {
+  if (!chat) return null;
+  removeLoadingMessages();
+
+  const row = document.createElement("div");
+  row.className = "message-row assistant-row loading-message";
+  row.innerHTML = `
+    <div class="assistant-avatar" aria-hidden="true">${ICONS.bot}</div>
+    <div class="bubble assistant-bubble">
+      <span class="typing-indicator-text">Generating response...</span>
+    </div>`;
+
+  chat.appendChild(row);
+  chat.scrollTop = chat.scrollHeight;
+  return row;
+}
+
 /* ============================================================
-   CHAT STORAGE
-============================================================ */
+   CHAT STORAGE & HISTORY
+   ============================================================ */
 
 function saveChatData() {
-  if (!chat) {
-    return;
-  }
-
+  if (!chat) return;
   setStorageItem("chatData", chat.innerHTML);
-
   if (chat.querySelector(".user-bubble")) {
     updateHistory();
   }
 }
 
-function loadChatData() {
-  if (!chat) {
+function generateChatTitle(text) {
+  const clean = String(text).trim();
+  if (!clean) return "New Conversation";
+  const words = clean.split(/\s+/);
+  return words.length <= 5 ? clean : `${words.slice(0, 5).join(" ")}...`;
+}
+
+function readHistory() {
+  try {
+    const raw = getStorageItem("chatHistory");
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter((item) => item && typeof item === "object" && typeof item.message === "string")
+      .map((item) => ({
+        ...item,
+        id: item.id || `legacy-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 9)}`,
+      }))
+      .slice(0, 20);
+  } catch (error) {
+    console.warn("History read failed:", error);
+    return [];
+  }
+}
+
+function createConversationId() {
+  if (window.crypto && typeof window.crypto.randomUUID === "function") {
+    return window.crypto.randomUUID();
+  }
+  return `chat-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+function getCleanBubbleText(bubble) {
+  if (!bubble) return "";
+  const clone = bubble.cloneNode(true);
+  clone
+    .querySelectorAll(".message-meta, .reaction-actions, .user-reaction-actions, .user-edit-container, button, time")
+    .forEach((el) => el.remove());
+  return clone.textContent.replace(/\s+/g, " ").trim();
+}
+
+function updateHistory() {
+  if (!chat) return;
+  const bubbles = chat.querySelectorAll(".user-bubble");
+  if (!bubbles.length) {
+    renderHistory();
     return;
   }
 
-  const history = readHistory();
-  const isHistoryEmpty = history.length === 0 && (!backendHistorySessions || backendHistorySessions.length === 0);
+  const firstMessage = getCleanBubbleText(bubbles[0]);
+  const latestMessage = getCleanBubbleText(bubbles[bubbles.length - 1]);
+  if (!firstMessage) {
+    renderHistory();
+    return;
+  }
 
-  // If conversation history is completely empty, ensure the home screen chat is fresh welcome state
+  let history = readHistory();
+  if (!activeConversationId) {
+    activeConversationId = createConversationId();
+  }
+  setStorageItem("activeConversationId", activeConversationId);
+
+  const record = {
+    id: activeConversationId,
+    title: generateChatTitle(firstMessage),
+    message: firstMessage,
+    preview: latestMessage || firstMessage,
+    date: getCurrentDateTime(),
+    html: chat.innerHTML,
+  };
+
+  const existingIndex = history.findIndex((item) => item && item.id === activeConversationId);
+  if (existingIndex === -1) {
+    history.unshift(record);
+  } else {
+    history[existingIndex] = { ...history[existingIndex], ...record };
+    const [updated] = history.splice(existingIndex, 1);
+    history.unshift(updated);
+  }
+
+  setStorageItem("chatHistory", JSON.stringify(history.slice(0, 20)));
+  renderHistory();
+}
+
+function loadChatData() {
+  if (!chat) return;
+
+  const history = readHistory();
+  const isHistoryEmpty = history.length === 0 && backendHistorySessions.length === 0;
   if (isHistoryEmpty) {
     chat.innerHTML = "";
     restoreChatWelcomeState();
@@ -628,37 +778,20 @@ function loadChatData() {
   }
 
   const saved = getStorageItem("chatData");
-
   if (saved) {
-    try {
-      chat.innerHTML = sanitizeStoredHtml(saved);
-    } catch (error) {
-      console.warn("Could not restore chat.");
-
-      chat.innerHTML = "";
-
-      restoreChatWelcomeState();
-    }
+    chat.innerHTML = sanitizeStoredHtml(saved);
   }
 
-  refreshAssistantFormatting(chat);
-
-  // Repair any avatars that may be empty
   repairChatAvatars(chat);
 
-  if (typeof lucide !== "undefined" && typeof lucide.createIcons === "function") {
-    lucide.createIcons();
-  }
-
   const storedConversationId = getStorageItem("activeConversationId");
-
   if (storedConversationId) {
-    const exists = history.some(item => item && String(item.id) === String(storedConversationId)) ||
-                   backendHistorySessions.some(item => item && String(item.id) === String(storedConversationId));
+    const exists =
+      history.some((item) => String(item.id) === String(storedConversationId)) ||
+      backendHistorySessions.some((item) => String(item.id) === String(storedConversationId));
     if (exists) {
       activeConversationId = storedConversationId;
     } else {
-      // The active conversation was deleted from history! Reset to clean welcome state
       chat.innerHTML = "";
       restoreChatWelcomeState();
       removeStorageItem("chatData");
@@ -666,444 +799,40 @@ function loadChatData() {
       removeStorageItem("activeConversationId");
     }
   }
-
-  if (!activeConversationId && chat.querySelector(".user-bubble")) {
-    const latest = history[0];
-
-    if (latest && latest.html) {
-      activeConversationId = latest.id || null;
-    }
-  }
 }
 
-/* ============================================================
-   HISTORY
-============================================================ */
+function mergedHistoryItems() {
+  const local = readHistory();
+  const map = new Map();
+  local.forEach((item) => map.set(String(item.id), { ...item, _backend: false }));
 
-function generateChatTitle(text) {
-  const clean = String(text).trim();
-
-  if (!clean) {
-    return "New Conversation";
-  }
-
-  const words = clean.split(/\s+/);
-
-  if (words.length <= 5) {
-    return clean;
-  }
-
-  return words.slice(0, 5).join(" ") + "...";
-}
-
-function readHistory() {
-  try {
-    const raw = getStorageItem("chatHistory");
-
-    if (!raw) {
-      return [];
+  backendHistorySessions.forEach((session) => {
+    const id = String(session.id || "");
+    if (!id) return;
+    const existing = map.get(id);
+    if (existing) {
+      existing.backendSession = session;
+      return;
     }
-
-    const parsed = JSON.parse(raw);
-
-    if (!Array.isArray(parsed)) {
-      return [];
-    }
-
-    let changed = false;
-
-    const normalized = parsed
-      .filter(function (item) {
-        return (
-          item && typeof item === "object" && typeof item.message === "string"
-        );
-      })
-      .map(function (item) {
-        const record = {
-          ...item,
-        };
-
-        if (!record.id) {
-          record.id =
-            "legacy-" +
-            Date.now().toString(36) +
-            "-" +
-            Math.random().toString(36).slice(2, 9);
-
-          changed = true;
-        }
-
-        return record;
-      });
-
-    if (changed) {
-      setStorageItem("chatHistory", JSON.stringify(normalized.slice(0, 20)));
-    }
-
-    return normalized.slice(0, 20);
-  } catch (error) {
-    console.warn("History read failed:", error);
-
-    return [];
-  }
-}
-
-function createConversationId() {
-  if (window.crypto && typeof window.crypto.randomUUID === "function") {
-    return window.crypto.randomUUID();
-  }
-
-  return (
-    "chat-" +
-    Date.now().toString(36) +
-    "-" +
-    Math.random().toString(36).slice(2, 10)
-  );
-}
-
-function getCleanBubbleText(bubble) {
-  if (!bubble) {
-    return "";
-  }
-
-  const clone = bubble.cloneNode(true);
-
-  clone
-    .querySelectorAll(
-      ".message-meta, .user-edit-row, .message-actions, .reaction-actions, .user-reaction-actions, .user-edit-container, button, time",
-    )
-    .forEach(function (element) {
-      element.remove();
+    const first = Array.isArray(session.messages) && session.messages[0] ? session.messages[0] : {};
+    map.set(id, {
+      id,
+      title: session.title || first.question || "Conversation",
+      message: first.question || "Conversation",
+      preview: first.question || "Conversation",
+      date: session.date || first.date || "",
+      html: "",
+      _backend: true,
+      backendSession: session,
     });
-
-  return clone.textContent.replace(/\s+/g, " ").trim();
-}
-
-function updateHistory() {
-  if (!chat) {
-    return;
-  }
-
-  const bubbles = chat.querySelectorAll(".user-bubble");
-
-  if (!bubbles.length) {
-    renderHistory();
-
-    return;
-  }
-
-  const firstMessage = getCleanBubbleText(bubbles[0]);
-
-  const latestMessage = getCleanBubbleText(bubbles[bubbles.length - 1]);
-
-  if (!firstMessage) {
-    renderHistory();
-
-    return;
-  }
-
-  let history = readHistory();
-
-  if (!activeConversationId) {
-    activeConversationId = createConversationId();
-  }
-
-  setStorageItem("activeConversationId", activeConversationId);
-
-  const record = {
-    id: activeConversationId,
-
-    title: generateChatTitle(firstMessage),
-
-    message: firstMessage,
-
-    preview: latestMessage || firstMessage,
-
-    date: getCurrentDateTime(),
-
-    html: chat.innerHTML,
-  };
-
-  const existingIndex = history.findIndex(function (item) {
-    return item && item.id === activeConversationId;
   });
 
-  if (existingIndex === -1) {
-    history.unshift(record);
-  } else {
-    history[existingIndex] = {
-      ...history[existingIndex],
-      ...record,
-    };
-
-    const [updated] = history.splice(existingIndex, 1);
-
-    history.unshift(updated);
-  }
-
-  history = history.slice(0, 20);
-
-  setStorageItem("chatHistory", JSON.stringify(history));
-
-  renderHistory();
-}
-
-function deleteHistoryConversation(id) {
-  if (!id) {
-    return;
-  }
-
-  const strId = String(id);
-  const prevHistory = readHistory();
-  const deletedItem = prevHistory.find(item => item && String(item.id) === strId);
-  const history = prevHistory.filter(function (item) {
-    return item && String(item.id) !== strId;
+  return Array.from(map.values()).sort((a, b) => {
+    const ta = parseHistoryTimestamp(a.date);
+    const tb = parseHistoryTimestamp(b.date);
+    if (tb !== ta) return tb - ta;
+    return String(b.date || "").localeCompare(String(a.date || ""));
   });
-  setStorageItem("chatHistory", JSON.stringify(history));
-
-  const deletedBackend = backendHistorySessions.find(s => s && String(s.id) === strId);
-  const backendFirstMsg = (deletedBackend && Array.isArray(deletedBackend.messages) && deletedBackend.messages[0])
-    ? String(deletedBackend.messages[0].question || "").trim()
-    : "";
-
-  const firstUserBubble = chat ? chat.querySelector(".user-bubble p, .user-message-content") : null;
-  const currentChatFirstMsg = firstUserBubble ? firstUserBubble.textContent.trim() : "";
-  const matchesCurrentChatMsg = Boolean(
-    (deletedItem && deletedItem.message && currentChatFirstMsg && deletedItem.message === currentChatFirstMsg) ||
-    (backendFirstMsg && currentChatFirstMsg && backendFirstMsg === currentChatFirstMsg) ||
-    (deletedItem && deletedItem.html && chat && chat.innerHTML && chat.innerHTML.trim() === deletedItem.html.trim())
-  );
-
-  const wasActive = (activeConversationId && String(activeConversationId) === strId) || matchesCurrentChatMsg;
-  const isHistoryEmpty = history.length === 0 && (backendHistorySessions.length === 0 || (backendHistorySessions.length === 1 && String(backendHistorySessions[0].id) === strId));
-
-  backendHistorySessions = backendHistorySessions.filter(function (session) {
-    return session && String(session.id) !== strId;
-  });
-
-  const loadBtn = document.getElementById("historyPreviewLoadBtn");
-  if (loadBtn && String(loadBtn.dataset.historyId) === strId) {
-    clearPreviewPane();
-  }
-
-  if (wasActive || isHistoryEmpty) {
-    if (typeof startNewChat === "function") {
-      startNewChat();
-    }
-  }
-
-  renderHistory();
-}
-
-function confirmClearHistoryUI() {
-  const history = mergedHistoryItems();
-  const hasChatMessages = chat && chat.querySelector(".user-bubble");
-
-  if (!history.length && !hasChatMessages) {
-    alert("No conversation history is currently present.");
-    return;
-  }
-
-  const overlay = document.createElement("div");
-  overlay.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:100000;backdrop-filter:blur(2px);";
-  
-  const box = document.createElement("div");
-  box.style.cssText = "background:var(--surface,#fff);padding:24px;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,0.2);text-align:center;width:90%;max-width:320px;border:1px solid var(--border,#e2e8f0);animation:fadeIn 0.2s ease-out;";
-  
-  const title = document.createElement("h3");
-  title.innerText = "Are you sure you want to clear all conversation history?";
-  title.style.cssText = "margin:0 0 16px 0;font-size:16px;color:var(--text,#172033);font-weight:700;line-height:1.4;";
-  
-  const btnRow = document.createElement("div");
-  btnRow.style.cssText = "display:flex;gap:12px;justify-content:center;";
-  
-  const cancelBtn = document.createElement("button");
-  cancelBtn.innerText = "Cancel";
-  cancelBtn.style.cssText = "padding:10px 16px;border-radius:8px;border:none;background:var(--bg-pill, #f1f5f9);color:var(--text, #172033);font-weight:600;cursor:pointer;flex:1;transition:background 0.2s;";
-  cancelBtn.onmouseover = () => cancelBtn.style.background = "var(--bg-pill-hover, var(--surface-hover))";
-  cancelBtn.onmouseout = () => cancelBtn.style.background = "var(--bg-pill, #f1f5f9)";
-  
-  const confirmBtn = document.createElement("button");
-  confirmBtn.innerText = "Clear All";
-  confirmBtn.style.cssText = "padding:10px 16px;border-radius:8px;border:none;background:var(--danger, #A33B2C);color:#ffffff;font-weight:600;cursor:pointer;flex:1;transition:background 0.2s;";
-  confirmBtn.onmouseover = () => confirmBtn.style.background = "var(--danger-dark, #842E22)";
-  confirmBtn.onmouseout = () => confirmBtn.style.background = "var(--danger, #A33B2C)";
-  
-  cancelBtn.onclick = () => document.body.removeChild(overlay);
-  confirmBtn.onclick = () => {
-    document.body.removeChild(overlay);
-    executeClearAllHistory();
-  };
-  
-  btnRow.appendChild(cancelBtn);
-  btnRow.appendChild(confirmBtn);
-  
-  box.appendChild(title);
-  box.appendChild(btnRow);
-  overlay.appendChild(box);
-  document.body.appendChild(overlay);
-}
-
-function executeClearAllHistory() {
-  removeStorageItem("chatHistory");
-  backendHistorySessions = [];
-  removeStorageItem("activeConversationId");
-  removeStorageItem("chatData");
-  
-  clearPreviewPane();
-
-  if (typeof startNewChat === "function") {
-    startNewChat();
-  }
-
-  const adminToken = (typeof sessionStorage !== "undefined") ? sessionStorage.getItem("chatbotAdminToken") : "";
-  if (adminToken) {
-    fetch("/api/history/clear", {
-      method: "POST",
-      headers: { "X-Admin-Token": adminToken }
-    }).catch(function (e) {
-      console.warn("Backend clear history error:", e);
-    });
-  }
-
-  renderHistory();
-  
-  const chatNavBtn = document.querySelector('[data-section="chat-section"]');
-  if (chatNavBtn) navigateToSection(chatNavBtn);
-}
-
-
-
-function openConversationFromHistory(id) {
-  if (!chat || !id) {
-    return;
-  }
-
-  const history = readHistory();
-
-  const record =
-    history.find(function (item) {
-      return item && item.id === id;
-    }) || mergedHistoryItems().find((item) => String(item.id) === String(id));
-
-  if (!record) {
-    return;
-  }
-
-  requestSequence += 1;
-
-  if (activeRequestController) {
-    activeRequestController.abort();
-
-    activeRequestController = null;
-  }
-
-  requestInProgress = false;
-
-  lastFailedPrompt = "";
-
-  removeLoadingMessages();
-
-  if (record._backend && record.backendSession) {
-    activeConversationId = String(record.backendSession.id || record.id);
-    setStorageItem("activeConversationId", activeConversationId || "");
-    chat.innerHTML = "";
-    const messages = Array.isArray(record.backendSession.messages)
-      ? record.backendSession.messages
-      : [];
-    messages.forEach((message) => {
-      addUserMessage(message.question || "");
-      addAssistantMessage(message.answer || "", message.question || "", message.id || "", message.source || "");
-    });
-    setStorageItem("chatData", chat.innerHTML);
-    return;
-  }
-
-  activeConversationId = record.id || null;
-
-  setStorageItem("activeConversationId", activeConversationId || "");
-
-  if (record.html && typeof record.html === "string") {
-    chat.innerHTML = sanitizeStoredHtml(record.html);
-
-    refreshAssistantFormatting(chat);
-
-  // Repair any avatars that may be empty
-  repairChatAvatars(chat);
-
-  if (typeof lucide !== "undefined" && typeof lucide.createIcons === "function") {
-    lucide.createIcons();
-  }
-    setStorageItem("chatData", chat.innerHTML);
-  } else {
-    /*
-     * Backward compatibility with history
-     * created by older versions.
-     */
-    chat.innerHTML = "";
-
-    const row = document.createElement("div");
-
-    row.className = "message-row user-row";
-
-    const bubble = document.createElement("div");
-
-    bubble.className = "bubble user-bubble";
-
-    row.innerHTML = `
-    <div class="bubble user-bubble">
-      <div class="user-message-content">${escapeHtml(record.question || "")}</div>
-      <div class="message-meta timestamp"><span>${escapeHtml(getCurrentTime())}</span></div>
-      <div class="reaction-actions user-reaction-actions">
-        <button class="user-edit-btn" title="Edit question" aria-label="Edit question" type="button">
-          <i data-lucide="pencil" style="width: 15px; height: 15px;"></i>
-        </button>
-        <button class="copy-btn user-copy-btn" title="Copy question" aria-label="Copy question" type="button">
-          <i data-lucide="copy" style="width: 15px; height: 15px;"></i>
-        </button>
-      </div>
-    </div>
-    <div class="user-avatar">${USER_AVATAR_SVG}</div>
-  `;
-
-    chat.appendChild(row);
-
-    setStorageItem("chatData", chat.innerHTML);
-  }
-
-  navItems.forEach(function (nav) {
-    nav.classList.remove("active");
-  });
-
-  if (newChatButton) {
-    newChatButton.classList.add("active");
-  }
-
-  sections.forEach(function (section) {
-    section.classList.remove("active-section");
-  });
-
-  const chatSection = document.getElementById("chat-section");
-
-  if (chatSection) {
-    chatSection.classList.add("active-section");
-  }
-
-  if (input) {
-    input.value = "";
-
-    input.disabled = false;
-
-    input.focus();
-  }
-
-  const sendButton = form ? form.querySelector('button[type="submit"]') : null;
-
-  if (sendButton) {
-    sendButton.disabled = false;
-  }
-
-  renderSidebarRecents();
 }
 
 function historyDateGroup(dateText) {
@@ -1116,19 +845,15 @@ function historyDateGroup(dateText) {
   const dateKey = d.toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" });
   if (dateKey === today) return "Today";
   const y = new Date(now.getTime() - 86400000);
-  if (dateKey === y.toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" }))
-    return "Yesterday";
+  if (dateKey === y.toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })) return "Yesterday";
   return "Previous Conversations";
 }
 
 async function loadBackendHistory() {
   try {
-    const response = await fetch("/api/history", {
-      headers: { Accept: "application/json" },
-    });
+    const response = await fetch("/api/history", { headers: { Accept: "application/json" } });
     const data = await response.json();
-    if (!response.ok || !data.ok)
-      throw new Error(data?.error || "Could not load backend history.");
+    if (!response.ok || !data.ok) throw new Error(data?.error || "Could not load backend history.");
     backendHistorySessions = Array.isArray(data.sessions) ? data.sessions : [];
     renderHistory();
   } catch (error) {
@@ -1136,109 +861,81 @@ async function loadBackendHistory() {
   }
 }
 
-function mergedHistoryItems() {
-  const local = readHistory();
-  const map = new Map();
-  local.forEach((item) =>
-    map.set(String(item.id), { ...item, _backend: false }),
-  );
-  backendHistorySessions.forEach((session) => {
-    const id = String(session.id || "");
-    if (!id) return;
-    const existing = map.get(id);
-    if (existing) {
-      existing.backendSession = session;
-      return;
-    }
-    const first =
-      Array.isArray(session.messages) && session.messages[0]
-        ? session.messages[0]
-        : {};
-    map.set(id, {
-      id,
-      title: session.title || first.question || "Conversation",
-      message: first.question || "Conversation",
-      preview: first.question || "Conversation",
-      date: session.date || first.date || "",
-      html: "",
-      _backend: true,
-      backendSession: session,
-    });
-  });
-  return Array.from(map.values()).sort((a, b) =>
-    String(b.date || "").localeCompare(String(a.date || "")),
-  );
+function clearPreviewPane() {
+  const emptyEl = document.getElementById("historyPreviewEmpty");
+  const contentEl = document.getElementById("historyPreviewContent");
+  if (emptyEl) emptyEl.style.display = "flex";
+  if (contentEl) contentEl.style.display = "none";
+
+  const titleTarget = document.getElementById("historyPreviewTitle");
+  const dateTarget = document.getElementById("historyPreviewDate");
+  if (titleTarget) titleTarget.textContent = "";
+  if (dateTarget) dateTarget.textContent = "";
+
+  const bubblesTarget = document.getElementById("historyPreviewBubbles");
+  if (bubblesTarget) bubblesTarget.innerHTML = "";
+
+  const loadBtn = document.getElementById("historyPreviewLoadBtn");
+  if (loadBtn) delete loadBtn.dataset.historyId;
 }
 
-function renderHistory() {
-  if (!historyList) {
+function renderSidebarRecents() {
+  const recentsList = document.getElementById("sidebarRecentsList");
+  if (!recentsList) return;
+
+  const history = mergedHistoryItems();
+  if (!history.length) {
+    recentsList.innerHTML = `<div class="sidebar-no-chats">No chats yet</div>`;
     return;
   }
 
+  recentsList.innerHTML = history
+    .slice(0, 8)
+    .map((item) => {
+      const id = String(item.id || "");
+      const title = item.title || item.question || "Conversation";
+      const isActive = String(id) === String(activeConversationId);
+      return `
+        <button type="button" class="sidebar-recent-item ${isActive ? "active" : ""}" data-history-id="${escapeHtml(id)}" title="${escapeHtml(title)}">
+          <span class="sidebar-recent-item-title">${escapeHtml(title)}</span>
+        </button>`;
+    })
+    .join("");
+}
+
+function renderHistory() {
+  if (!historyList) return;
+
   const history = mergedHistoryItems();
+  const exportBtn = document.getElementById("exportHistoryButtonUI");
 
   if (!history.length) {
     historyList.innerHTML = `
       <div class="empty-state">
+        <div class="empty-icon" aria-hidden="true">${ICONS.message}</div>
+        <h3>No Conversations</h3>
+        <p>No conversation history yet.</p>
+      </div>`;
 
-        <div class="empty-icon"><i data-lucide="message-square" style="width: 28px; height: 28px;"></i></div>
-
-        <h3>
-          No Conversations
-        </h3>
-
-        <p>
-          No conversation history yet.
-        </p>
-
-      </div>
-    `;
-
-    const exportBtn = document.getElementById("exportHistoryButtonUI");
-    if (clearHistoryButton) {
-      clearHistoryButton.disabled = true;
-      clearHistoryButton.style.opacity = "0.5";
-      clearHistoryButton.style.cursor = "not-allowed";
-    }
-    if (exportBtn) {
-      exportBtn.disabled = true;
-      exportBtn.style.opacity = "0.5";
-      exportBtn.style.cursor = "not-allowed";
-    }
-
-    if (window.lucide && typeof lucide.createIcons === "function") {
-      lucide.createIcons();
-    }
-
+    if (clearHistoryButton) clearHistoryButton.disabled = true;
+    if (exportBtn) exportBtn.disabled = true;
     renderSidebarRecents();
     return;
   }
 
-  const exportBtn = document.getElementById("exportHistoryButtonUI");
-  if (clearHistoryButton) {
-    clearHistoryButton.disabled = false;
-    clearHistoryButton.style.opacity = "1";
-    clearHistoryButton.style.cursor = "pointer";
-  }
-  if (exportBtn) {
-    exportBtn.disabled = false;
-    exportBtn.style.opacity = "1";
-    exportBtn.style.cursor = "pointer";
-  }
+  if (clearHistoryButton) clearHistoryButton.disabled = false;
+  if (exportBtn) exportBtn.disabled = false;
 
   let lastGroup = "";
   historyList.innerHTML = history
-    .map(function (item) {
+    .map((item) => {
       const group = historyDateGroup(item.date);
       const groupHeading =
-        group !== lastGroup
-          ? `<div class="history-group-heading">${escapeHtml(group)}</div>`
-          : "";
+        group !== lastGroup ? `<div class="history-group-heading">${escapeHtml(group)}</div>` : "";
       lastGroup = group;
+
       const id = String(item.id || "");
-
       const title = item.title || "Conversation";
-
       const preview =
         typeof item.preview === "string" && item.preview.trim()
           ? item.preview
@@ -1246,2567 +943,58 @@ function renderHistory() {
 
       return `
         ${groupHeading}
-        <div
-          class="history-item"
-          data-history-id="${escapeHtml(id)}"
-          data-message="${escapeHtml(item.message || "")}"
-          role="button"
-          tabindex="0"
-          aria-label="Open ${escapeHtml(title)}"
-        >
-          <span><i data-lucide="message-square" style="width: 1em; height: 1em; vertical-align: middle;"></i></span>
-          <div class="history-item-content" style="flex: 1; min-width: 0;">
-            <strong>${escapeHtml(title)}</strong>
-            <p>${escapeHtml(preview)}</p>
-            <span class="history-item-date">${escapeHtml(item.date)}</span>
-          </div>
-          <button class="delete-history-btn history-item-delete" data-history-id="${escapeHtml(id)}" title="Clear Conversation"><i data-lucide="trash-2"></i></button>
-        </div>
-      `;
+        <div class="history-item" data-history-id="${escapeHtml(id)}">
+          <button type="button" class="history-item-trigger" data-history-id="${escapeHtml(id)}" aria-label="Preview ${escapeHtml(title)}">
+            <span class="history-item-icon" aria-hidden="true">${ICONS.message}</span>
+            <div class="history-item-content">
+              <strong>${escapeHtml(title)}</strong>
+              <p>${escapeHtml(preview)}</p>
+              <span class="history-item-date">${escapeHtml(item.date || "")}</span>
+            </div>
+          </button>
+          <button type="button" class="delete-history-btn history-item-delete" data-history-id="${escapeHtml(id)}" title="Delete conversation" aria-label="Delete ${escapeHtml(title)}">
+            ${ICONS.trash}
+          </button>
+        </div>`;
     })
     .join("");
-  if (window.lucide) { window.lucide.createIcons(); }
+
   filterHistoryItems();
   renderSidebarRecents();
 }
 
-function renderSidebarRecents() {
-  const recentsList = document.getElementById("sidebarRecentsList");
-  if (!recentsList) return;
+function filterHistoryItems() {
+  if (!historyList) return;
+  const searchEl = document.getElementById("historySearchInput");
+  const filter = (searchEl?.value || "").trim().toLowerCase();
 
-  const history = typeof mergedHistoryItems === "function" ? mergedHistoryItems() : (typeof readHistory === "function" ? readHistory() : []);
-
-  if (!history || !history.length) {
-    recentsList.innerHTML = `<div class="sidebar-no-chats">No chats</div>`;
-    return;
-  }
-
-  const recentItems = history.slice(0, 8);
-  recentsList.innerHTML = recentItems
-    .map((item) => {
-      const id = String(item.id || "");
-      const title = item.title || item.question || "Conversation";
-      const isActive = String(id) === String(activeConversationId);
-      return `
-        <div class="sidebar-recent-item ${isActive ? "active" : ""}" data-history-id="${escapeHtml(id)}" role="button" tabindex="0" title="${escapeHtml(title)}">
-          <i data-lucide="message-square" style="width: 14px; height: 14px; flex-shrink: 0;"></i>
-          <span class="sidebar-recent-item-title">${escapeHtml(title)}</span>
-        </div>
-      `;
-    })
-    .join("");
-
-  if (window.lucide && typeof lucide.createIcons === "function") {
-    lucide.createIcons();
-  }
-
-  const chatNavBtn = document.querySelector('[data-section="chat-section"]');
-  if (chatNavBtn) {
-    const activeSec = document.querySelector('.content-section.active-section');
-    if (activeSec && activeSec.id === "chat-section") {
-      if (activeConversationId) {
-        chatNavBtn.classList.remove("active");
-      } else {
-        chatNavBtn.classList.add("active");
-      }
-    }
-  }
-}
-
-function handleRecentItemActivation(event) {
-  if (!(event.target instanceof Element)) {
-    return;
-  }
-  const recentItem = event.target.closest(".sidebar-recent-item[data-history-id]");
-  if (recentItem) {
-    event.preventDefault();
-    const id = recentItem.dataset.historyId;
-    if (id) {
-      if (typeof openConversationFromHistory === "function") {
-        openConversationFromHistory(id);
-      }
-      const chatNavBtn = document.querySelector('[data-section="chat-section"]');
-      if (chatNavBtn && typeof navigateToSection === "function") {
-        navigateToSection(chatNavBtn);
-      }
-      renderSidebarRecents();
-    }
-  }
-}
-
-document.addEventListener("click", handleRecentItemActivation);
-
-document.addEventListener("keydown", function (event) {
-  if (event.key !== "Enter" && event.key !== " ") {
-    return;
-  }
-  if (!(event.target instanceof Element)) {
-    return;
-  }
-  if (event.target.closest(".sidebar-recent-item[data-history-id]")) {
-    handleRecentItemActivation(event);
-  }
-});
-
-document.addEventListener("DOMContentLoaded", function () {
-  renderSidebarRecents();
-});
-/* ============================================================
-   SAVED ANSWERS
-============================================================ */
-
-function getSavedAnswers() {
-  try {
-    const raw = getStorageItem("savedAnswers");
-
-    if (!raw) {
-      return [];
-    }
-
-    const parsed = JSON.parse(raw);
-
-    return Array.isArray(parsed) ? parsed : [];
-  } catch (error) {
-    return [];
-  }
-}
-
-function saveAnswer(question, answer) {
-  answer = String(answer).trim();
-  question = String(question).trim();
-
-  if (!answer) {
-    return;
-  }
-
-  let saved = getSavedAnswers();
-
-  if (
-    saved.some(function (item) {
-      return item && item.answer === answer;
-    })
-  ) {
-    return;
-  }
-
-  saved.unshift({
-    question,
-    answer,
-    date: getCurrentDateTime(),
+  historyList.querySelectorAll(".history-item").forEach((item) => {
+    const text = item.textContent.toLowerCase();
+    item.style.display = text.includes(filter) ? "flex" : "none";
   });
 
-  try {
-    localStorage.setItem("savedAnswers", JSON.stringify(saved));
-  } catch (_) {}
-
-  renderSavedAnswers();
-}
-
-function removeSavedAnswer(index) {
-  let saved = getSavedAnswers();
-
-  if (index < 0 || index >= saved.length) {
-    return;
-  }
-
-  saved.splice(index, 1);
-
-  setStorageItem("savedAnswers", JSON.stringify(saved));
-
-  renderSavedAnswers();
-}
-
-function renderSavedAnswers() {
-  const section = document.getElementById("saved-section");
-
-  if (!section) {
-    return;
-  }
-
-  const card = section.querySelector(".info-card");
-
-  if (!card) {
-    return;
-  }
-
-  const saved = getSavedAnswers();
-
-  if (!saved.length) {
-    card.innerHTML = `
-      <div class="empty-state">
-
-        <div class="empty-icon">
-          <i data-lucide="bookmark" style="width: 28px; height: 28px;"></i>
-        </div>
-
-        <h3>
-          No Saved Answers
-        </h3>
-
-        <p>
-          Your saved chatbot answers
-          will appear here.
-        </p>
-
-      </div>
-    `;
-
-    if (window.lucide && typeof lucide.createIcons === "function") {
-      lucide.createIcons();
-    }
-
-    return;
-  }
-
-  card.innerHTML = `
-    <div class="history-list saved-answer-list" style="margin-top: 10px;">
-      ${saved
-        .map(function (item, index) {
-          return `
-            <div class="history-item saved-answer-item" style="display:flex; justify-content:space-between; align-items:flex-start; cursor: default;">
-              <div style="flex: 1; min-width: 0; margin-right: 10px;">
-                <strong style="display:block; margin-bottom: 4px; color: var(--primary);">
-                  ${escapeHtml(item.question || "Saved Answer")}
-                </strong>
-                <p style="margin: 0 0 5px 0; color: var(--text-color);">
-                  ${escapeHtml(item.answer)}
-                </p>
-                <small style="color:var(--text-light); font-size:10px;">
-                  ${escapeHtml(item.date)}
-                </small>
-              </div>
-              <button class="delete-saved-btn" data-index="${index}" title="Clear Saved Answer" style="background:none; border:none; cursor:pointer; font-size:1.1rem; color: var(--danger, #e74c3c); padding:5px;"><i data-lucide="trash-2" style="width: 1em; height: 1em; vertical-align: middle;"></i></button>
-            </div>
-          `;
-        })
-        .join("")}
-
-    </div>
-  `;
-}
-
-/* ============================================================
-   LOADING MESSAGE
-============================================================ */
-
-function addLoadingMessage() {
-  if (!chat) {
-    return null;
-  }
-
-  removeLoadingMessages();
-
-  const row = document.createElement("div");
-
-  row.className = "message-row assistant-row loading-message";
-
-  row.innerHTML = `
-    <div class="assistant-avatar">${BOT_AVATAR_SVG}</div>
-    <div class="bubble assistant-bubble" style="color: var(--text-light); font-style: italic;">
-      Generating...
-    </div>`;
-
-  chat.appendChild(row);
-
-  chat.scrollTop = chat.scrollHeight;
-
-  return row;
-}
-
-/* ============================================================
-   API
-============================================================ */
-
-async function generateResponse(message, options = {}) {
-  if (typeof window.__hideUserTyping === 'function') window.__hideUserTyping();
-  const cleanMessage = String(message || "").trim();
-
-  if (!cleanMessage || !chat) {
-    return false;
-  }
-
-  /*
-   * Each request gets its own sequence number
-   * and AbortController.
-   */
-  const requestId = ++requestSequence;
-
-  const controller = new AbortController();
-
-  activeRequestController = controller;
-
-  let timedOut = false;
-
-  let completed = false;
-
-  removeLoadingMessages();
-
-  const loading = addLoadingMessage();
-
-  const timeout = window.setTimeout(() => {
-    timedOut = true;
-
-    controller.abort();
-  }, 45000);
-
-  /*
-   * Test the real API instead of assuming
-   * that the page is online.
-   */
-  markApiChecking();
-
-  try {
-    const response = await fetch("/api/chat", {
-      method: "POST",
-
-      headers: {
-        "Content-Type": "application/json",
-
-        Accept: "application/json",
-      },
-
-      body: JSON.stringify({
-        message: cleanMessage,
-        conversation_id: activeConversationId || "",
-        edited_entry_id: options.editedEntryId || "",
-      }),
-
-      signal: controller.signal,
-    });
-
-    let data;
-
-    try {
-      data = await response.json();
-    } catch (error) {
-      throw new Error("Server returned an invalid response.");
-    }
-
-    if (!response.ok) {
-      throw new Error(
-        data && typeof data.error === "string"
-          ? data.error
-          : `Server error (${response.status}).`,
-      );
-    }
-
-    if (!data || data.ok !== true) {
-      throw new Error(
-        data && typeof data.error === "string"
-          ? data.error
-          : "Unable to get a chatbot response.",
-      );
-    }
-
-    const answer =
-      typeof data.answer === "string" && data.answer.trim()
-        ? data.answer.trim()
-        : "Sorry, I did not receive a valid answer.";
-
-    /*
-     * Do not render stale responses.
-     */
-    if (requestId !== requestSequence) {
-      return false;
-    }
-
-    if (loading && loading.isConnected) {
-      loading.remove();
-    }
-
-    removeLoadingMessages();
-
-    /*
-     * API responded successfully.
-     */
-    markApiOnline();
-
-    if (data.conversation_id) {
-      activeConversationId = String(data.conversation_id);
-      setStorageItem("activeConversationId", activeConversationId);
-    }
-
-    addAssistantMessage(answer, cleanMessage, data.entry_id || "", data.source || "", data.retrieved_knowledge || []);
-
-    lastFailedPrompt = "";
-
-    completed = true;
-
-    return true;
-  } catch (error) {
-    /*
-     * Intentional aborts from Clear/New Chat
-     * are not connection errors.
-     */
-    if (error && error.name === "AbortError" && !timedOut) {
-      return false;
-    }
-
-    console.error("Chat API Error:", error);
-
-    if (requestId !== requestSequence) {
-      return false;
-    }
-
-    if (loading && loading.isConnected) {
-      loading.remove();
-    }
-
-    removeLoadingMessages();
-
-    markApiOffline();
-
-    lastFailedPrompt = cleanMessage;
-
-    addErrorMessage(cleanMessage, error?.message);
-
-    return false;
-  } finally {
-    window.clearTimeout(timeout);
-
-    if (requestId === requestSequence) {
-      removeLoadingMessages();
-
-      if (activeRequestController === controller) {
-        activeRequestController = null;
+  historyList.querySelectorAll(".history-group-heading").forEach((heading) => {
+    let hasVisible = false;
+    let sibling = heading.nextElementSibling;
+    while (sibling && !sibling.classList.contains("history-group-heading")) {
+      if (sibling.classList.contains("history-item") && sibling.style.display !== "none") {
+        hasVisible = true;
+        break;
       }
+      sibling = sibling.nextElementSibling;
     }
-
-    completed = completed || false;
-  }
-}
-
-/* ============================================================
-   NORMAL CHAT SUBMIT
-============================================================ */
-
-if (form && input) {
-  form.addEventListener("submit", async function (event) {
-    event.preventDefault();
-
-    if (requestInProgress) {
-      return;
-    }
-
-    const value = input.value.trim();
-
-    if (!value) {
-      input.focus();
-
-      return;
-    }
-
-    requestInProgress = true;
-
-    const sendButton = form.querySelector('button[type="submit"]');
-
-    try {
-      addUserMessage(value);
-
-      input.value = "";
-
-      input.disabled = true;
-
-      if (sendButton) {
-        sendButton.disabled = true;
-      }
-
-      await generateResponse(value);
-    } catch (error) {
-      console.error("Unexpected chat error:", error);
-
-      removeLoadingMessages();
-
-      markApiOffline();
-
-      addErrorMessage(value, error?.message);
-    } finally {
-      requestInProgress = false;
-
-      input.disabled = false;
-
-      if (sendButton) {
-        sendButton.disabled = false;
-      }
-
-      input.focus();
-    }
+    heading.style.display = hasVisible ? "" : "none";
   });
 }
-
-/* ============================================================
-   QUICK ACTIONS
-============================================================ */
-
-document.querySelectorAll(".quick-action").forEach(function (button) {
-  button.addEventListener("click", function () {
-    if (!input || input.disabled) {
-      return;
-    }
-
-    const prompt = button.dataset.prompt || button.textContent.trim();
-
-    if (!prompt) {
-      return;
-    }
-
-    input.value = prompt;
-
-    input.focus();
-  });
-});
-
-/* ============================================================
-   NAVIGATION
-============================================================ */
-
-function confirmNewChatUI() {
-  const overlay = document.createElement("div");
-  overlay.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:100000;backdrop-filter:blur(2px);";
-  
-  const box = document.createElement("div");
-  box.style.cssText = "background:var(--surface,#fff);padding:24px;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,0.2);text-align:center;width:90%;max-width:320px;border:1px solid var(--border,#e2e8f0);animation:fadeIn 0.2s ease-out;";
-  
-  const title = document.createElement("h3");
-  title.innerText = "Start a new chat?";
-  title.style.cssText = "margin:0 0 8px 0;font-size:18px;color:var(--text,#172033);font-weight:700;";
-  
-  const desc = document.createElement("p");
-  desc.innerText = "This will clear your current conversation.";
-  desc.style.cssText = "margin:0 0 24px 0;font-size:14px;color:var(--text-light,#64748b);";
-  
-  const btnRow = document.createElement("div");
-  btnRow.style.cssText = "display:flex;gap:12px;justify-content:center;";
-  
-  const cancelBtn = document.createElement("button");
-  cancelBtn.innerText = "Cancel";
-  cancelBtn.style.cssText = "padding:10px 16px;border-radius:8px;border:none;background:var(--bg,#f1f5f9);color:var(--text,#172033);font-weight:600;cursor:pointer;flex:1;transition:background 0.2s;";
-  cancelBtn.onmouseover = () => cancelBtn.style.background = "var(--surface-hover)";
-  cancelBtn.onmouseout = () => cancelBtn.style.background = "var(--bg,#f1f5f9)";
-  
-  const confirmBtn = document.createElement("button");
-  confirmBtn.innerText = "New Chat";
-  confirmBtn.style.cssText = "padding:10px 16px;border-radius:8px;border:none;background:var(--primary,var(--primary));color:#fff;font-weight:600;cursor:pointer;flex:1;transition:background 0.2s;";
-  confirmBtn.onmouseover = () => confirmBtn.style.background = "var(--primary-dark)";
-  confirmBtn.onmouseout = () => confirmBtn.style.background = "var(--primary,var(--primary))";
-  
-  btnRow.appendChild(cancelBtn);
-  btnRow.appendChild(confirmBtn);
-  box.appendChild(title);
-  box.appendChild(desc);
-  box.appendChild(btnRow);
-  overlay.appendChild(box);
-  document.body.appendChild(overlay);
-  
-  cancelBtn.addEventListener("click", () => {
-    document.body.removeChild(overlay);
-  });
-  
-  confirmBtn.addEventListener("click", () => {
-    document.body.removeChild(overlay);
-    startNewChat();
-    // Also navigate to chat section just in case
-    const chatBtn = document.querySelector('[data-section="chat-section"]');
-    if (chatBtn) navigateToSection(chatBtn);
-  });
-}
-
-function navigateToSection(item) {
-  const target = item.dataset.section;
-  if (!target) return;
-  const section = document.getElementById(target);
-  if (!section) return;
-
-  navItems.forEach(function (nav) {
-    nav.classList.remove("active");
-  });
-  item.classList.add("active");
-
-  sections.forEach(function (sec) {
-    sec.classList.remove("active-section");
-  });
-  section.classList.add("active-section");
-
-  if (target !== "chat-section") {
-    showSectionSkeleton(section);
-  }
-
-  if (target === "history-section") {
-    renderHistory();
-  }
-
-  if (target === "saved-section") {
-    renderSavedAnswers();
-  }
-
-  if (target === "about-section") {
-    if (window.lucide && typeof window.lucide.createIcons === "function") {
-      window.lucide.createIcons();
-    }
-  }
-
-  if (target === "chat-section" && input && !input.disabled) {
-    input.focus();
-  }
-}
-
-navItems.forEach(function (item) {
-  item.addEventListener("click", function (e) {
-    if (item.id === "globalThemeToggleBtn") return;
-    e.preventDefault();
-    if (item.dataset.section === "chat-section") {
-      const activeSection = document.querySelector(".content-section.active-section");
-      const isAlreadyInChat = activeSection && activeSection.id === "chat-section";
-      const hasUserMessages = chat && chat.querySelectorAll(
-        ".message-row.user-row:not(.typing-indicator-row)"
-      ).length > 0;
-      const history = typeof readHistory === "function" ? readHistory() : [];
-      const isHistoryEmpty = history.length === 0 && (!backendHistorySessions || backendHistorySessions.length === 0);
-
-      navigateToSection(item);
-
-      if (hasUserMessages && isHistoryEmpty) {
-        if (typeof startNewChat === "function") {
-          startNewChat();
-        }
-      } else if (isAlreadyInChat && hasUserMessages) {
-        if (typeof confirmNewChatUI === "function") {
-          confirmNewChatUI();
-        } else if (typeof startNewChat === "function") {
-          startNewChat();
-        }
-      } else if (!isAlreadyInChat && hasUserMessages) {
-        if (typeof confirmNewChatUI === "function") {
-          confirmNewChatUI();
-        } else if (typeof startNewChat === "function") {
-          startNewChat();
-        }
-      } else {
-        if (input && !input.disabled) input.focus();
-      }
-    } else {
-      navigateToSection(item);
-    }
-  });
-});
-
-/* ============================================================
-   NEW CHAT
-============================================================ */
-
-function startNewChat() {
-  if (!chat) {
-    return;
-  }
-
-  requestSequence += 1;
-
-  if (activeRequestController) {
-    activeRequestController.abort();
-
-    activeRequestController = null;
-  }
-
-  requestInProgress = false;
-
-  lastFailedPrompt = "";
-
-  removeLoadingMessages();
-
-  /*
-   * A newly created chat hasn't tested
-   * the API yet.
-   */
-  markApiChecking();
-
-  /*
-   * The previous active conversation has
-   * already been saved through saveChatData().
-   *
-   * Start a fresh conversation ID.
-   */
-  activeConversationId = null;
-
-  removeStorageItem("activeConversationId");
-  clearPreviewPane();
-
-  chat.innerHTML = `
-    <div class="message-row assistant-row">
-      <div class="assistant-avatar">
-        ${BOT_AVATAR_SVG}
-      </div>
-      <div class="bubble assistant-bubble">
-        <p>
-          <strong>Welcome!</strong> I'm here to help with anything&mdash;from coding, academic concepts, and general questions to Creative Techno College info (courses, syllabus, fees, admissions). You can also attach documents (<code>.docx</code>, <code>.txt</code>) or images to get instant answers.
-        </p>
-        <div class="message-meta timestamp">
-          <span>
-            ${escapeHtml(getCurrentTime())}
-          </span>
-        </div>
-      </div>
-    </div>
-  `;
-
-  setStorageItem("chatData", chat.innerHTML);
-
-  if (input) {
-    input.value = "";
-
-    input.disabled = false;
-
-    input.focus();
-  }
-
-  const sendButton = form ? form.querySelector('button[type="submit"]') : null;
-
-  if (sendButton) {
-    sendButton.disabled = false;
-  }
-
-  if (typeof lucide !== "undefined" && typeof lucide.createIcons === "function") {
-    lucide.createIcons();
-  }
-
-  renderSidebarRecents();
-}
-
-if (newChatButton) {
-  // Navigation listener handles single and double clicks for chat-section now.
-}
-
-/* ============================================================
-   DARK MODE
-============================================================ */
-
-/* ============================================================
-   EXIT
-============================================================ */
-
-if (exitBtn) {
-  exitBtn.addEventListener("click", function () {
-    if (confirm("Are you sure you want to exit Chatbot AI?")) {
-      const overlay = document.createElement("div");
-      overlay.style.cssText =
-        "position:fixed;inset:0;z-index:999999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle, var(--bg-main) 0%, var(--bg-sidebar) 100%);";
-      overlay.innerHTML = `
-        <div style="text-align:center;color:var(--text-primary);font-family:inherit;">
-          <div style="font-size:3rem;margin-bottom:1rem;">👋</div>
-          <h1 style="font-size:1.8rem;margin-bottom:0.5rem;">Goodbye!</h1>
-          <p style="color:var(--text-muted);font-size:1rem;">Thank you for using Chatbot AI.</p>
-          <button id="exitReloadBtn" type="button" style="margin-top:1.5rem;padding:0.6rem 1.5rem;background:var(--brand-primary);color:white;border:none;border-radius:8px;cursor:pointer;font-size:0.95rem;">↩ Return to Chat</button>
-        </div>
-      `;
-      document.body.appendChild(overlay);
-      overlay.querySelector("#exitReloadBtn")?.addEventListener("click", () => location.reload());
-      document.querySelector(".app-shell").style.display = "none";
-    }
-  });
-}
-
-/* ============================================================
-   RETRY CONNECTION
-============================================================ */
-
-document.addEventListener("click", function (event) {
-  if (!event.target || !(event.target instanceof Element)) {
-    return;
-  }
-
-  const retryButton = event.target.closest(".retry-chat-btn");
-
-  if (!retryButton || requestInProgress || !lastFailedPrompt) {
-    return;
-  }
-
-  event.preventDefault();
-
-  const errorRow = retryButton.closest(".connection-error-message");
-
-  if (errorRow) {
-    errorRow.remove();
-  }
-
-  const retryPrompt = lastFailedPrompt.trim();
-
-  if (!retryPrompt) {
-    return;
-  }
-
-  requestInProgress = true;
-
-  if (input) {
-    input.disabled = true;
-  }
-
-  const sendButton = form ? form.querySelector('button[type="submit"]') : null;
-
-  if (sendButton) {
-    sendButton.disabled = true;
-  }
-
-  markApiChecking();
-
-  generateResponse(retryPrompt).finally(function () {
-    requestInProgress = false;
-
-    if (input) {
-      input.disabled = false;
-
-      input.focus();
-    }
-
-    if (sendButton) {
-      sendButton.disabled = false;
-    }
-  });
-});
-
-/* ============================================================
-   SAVE / UNSAVE ANSWER
-============================================================ */
-
-document.addEventListener("click", function (event) {
-  if (!event.target || !(event.target instanceof Element)) {
-    return;
-  }
-
-  const button = event.target.closest(".like-btn");
-
-  if (!button) {
-    return;
-  }
-
-  const bubble = button.closest(".assistant-bubble");
-
-  if (!bubble) {
-    return;
-  }
-
-  const paragraph = bubble.querySelector("p");
-
-  if (!paragraph) {
-    return;
-  }
-
-  const answer = paragraph.textContent.trim();
-
-  if (!answer) {
-    return;
-  }
-
-  let question = "Saved Answer";
-  const row = bubble.closest(".message-row");
-  if (
-    row &&
-    row.previousElementSibling &&
-    row.previousElementSibling.classList.contains("user-row")
-  ) {
-    const userP = row.previousElementSibling.querySelector("p");
-    if (userP) {
-      question = userP.textContent.trim();
-    }
-  }
-
-  const saved = getSavedAnswers();
-
-  const index = saved.findIndex(function (item) {
-    return item && item.answer === answer;
-  });
-
-  if (index !== -1) {
-    removeSavedAnswer(index);
-
-    button.textContent = "♡";
-
-    button.style.color = "";
-
-    return;
-  }
-
-  saveAnswer(question, answer);
-
-  button.textContent = "♥";
-
-  button.style.color = "var(--danger)";
-});
-
-/* ============================================================
-   REMOVE SAVED ANSWER
-============================================================ */
-
-document.addEventListener("click", function (event) {
-  if (!event.target || !(event.target instanceof Element)) {
-    return;
-  }
-
-  const button = event.target.closest(".delete-saved-btn");
-
-  if (!button) {
-    return;
-  }
-
-  const index = Number.parseInt(button.dataset.index, 10);
-
-  if (!Number.isInteger(index)) {
-    return;
-  }
-
-  removeSavedAnswer(index);
-});
-
-/* ============================================================
-   HISTORY CLICK / OPEN / DELETE
-============================================================ */
-
-document.addEventListener("click", function (event) {
-  if (!event.target || !(event.target instanceof Element)) {
-    return;
-  }
-
-  const deleteButton = event.target.closest(".delete-history-btn");
-
-  if (deleteButton) {
-    event.preventDefault();
-
-    event.stopPropagation();
-
-    deleteHistoryConversation(deleteButton.dataset.historyId);
-
-    return;
-  }
-
-  const item = event.target.closest(".history-item[data-history-id]");
-
-  if (!item) {
-    return;
-  }
-
-  event.preventDefault();
-
-  openPreviewFromHistory(item.dataset.historyId);
-});
-
-document.addEventListener("keydown", function (event) {
-  if (
-    (event.key !== "Enter" && event.key !== " ") ||
-    !(event.target instanceof Element)
-  ) {
-    return;
-  }
-
-  const item = event.target.closest(".history-item[data-history-id]");
-
-  if (!item) {
-    return;
-  }
-
-  event.preventDefault();
-
-  openPreviewFromHistory(item.dataset.historyId);
-});
-
-if (clearHistoryButton) {
-  clearHistoryButton.addEventListener("click", function (event) {
-    event.preventDefault();
-    confirmClearHistoryUI();
-  });
-}
-
-
-if (clearSavedAnswersBtn) {
-  clearSavedAnswersBtn.addEventListener("click", function () {
-    if (confirm("Are you sure you want to clear all saved answers?")) {
-      try {
-        localStorage.removeItem("savedAnswers");
-        renderSavedAnswers();
-      } catch (_) {}
-    }
-  });
-}
-
-/* ============================================================
-   "/" SHORTCUT
-============================================================ */
-
-document.addEventListener("keydown", function (event) {
-  if (
-    event.key === "/" &&
-    document.activeElement !== input &&
-    !event.ctrlKey &&
-    !event.metaKey &&
-    !event.altKey
-  ) {
-    event.preventDefault();
-
-    if (input && !input.disabled) {
-      input.focus();
-    }
-  }
-});
-
-// ENTER TO SUBMIT LOGIC
-if (input && form) {
-  input.addEventListener("keydown", function (event) {
-    if (event.key === "Enter" && !event.shiftKey) {
-      event.preventDefault(); // Prevent new line
-      form.dispatchEvent(
-        new Event("submit", { cancelable: true, bubbles: true }),
-      );
-    }
-  });
-}
-
-/* ============================================================
-   LOAD SETTINGS
-============================================================ */
-
-function loadSettings() {
-  const saved = JSON.parse(localStorage.getItem("chatbotSettings") || "{}");
-  if (saved.darkMode) {
-    document.body.classList.add("dark-mode");
-  }
-  const isDark = document.body.classList.contains("dark-mode");
-  
-  const globalThemeBtn = document.getElementById("globalThemeToggleBtn");
-  if (globalThemeBtn) {
-    globalThemeBtn.innerHTML = isDark ? '<i data-lucide="sun" class="nav-icon"></i><span> Light Mode </span>' : '<i data-lucide="moon" class="nav-icon"></i><span> Dark Mode </span>';
-  }
-
-  if (typeof lucide !== "undefined") lucide.createIcons();
-}
-
-/* ============================================================
-   INITIALIZATION
-============================================================ */
-
-function initializeChatbot() {
-  /*
-   * Do not claim the API is online simply
-   * because the page loaded.
-   */
-  markApiChecking();
-
-  loadSettings();
-
-  loadChatData();
-
-  renderHistory();
-
-  renderSavedAnswers();
-
-  if (input) {
-    input.setAttribute("autocomplete", "off");
-  }
-
-  if (chat && !chat.querySelector(".message-row")) {
-    restoreChatWelcomeState();
-  }
-
-  repairChatAvatars(document);
-
-  if (typeof lucide !== "undefined" && typeof lucide.createIcons === "function") {
-    lucide.createIcons();
-  }
-}
-
-/* ============================================================
-   START
-============================================================ */
-
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initializeChatbot, {
-    once: true,
-  });
-} else {
-  initializeChatbot();
-}
-
-/* ============================================================
-   PAGE UNLOAD / REQUEST CLEANUP
-============================================================ */
-
-window.addEventListener("beforeunload", function () {
-  requestSequence += 1;
-
-  if (activeRequestController) {
-    try {
-      activeRequestController.abort();
-    } catch (_) {
-      /*
-       * Ignore unload-time abort errors.
-       */
-    }
-
-    activeRequestController = null;
-  }
-});
-
-/* ============================================================
-   BROWSER NETWORK STATUS
-============================================================ */
-
-window.addEventListener("offline", function () {
-  markApiOffline();
-});
-
-window.addEventListener("online", function () {
-  markApiChecking();
-});
-
-/* ============================================================
-   FILE ATTACHMENT & RESPONSE REFRESH MODULE
-============================================================ */
-(() => {
-  "use strict";
-
-  const inputBar = document.getElementById("promptForm");
-  const messageInput = document.getElementById("promptInput");
-  const chatBox = document.getElementById("chat");
-
-  if (!inputBar || !messageInput || !chatBox) {
-    return;
-  }
-
-  const MAX_FILE_SIZE = 15 * 1024 * 1024;
-  const SUPPORTED_EXTENSIONS = new Set([
-    ".txt",
-    ".docx",
-    ".png",
-    ".jpg",
-    ".jpeg",
-    ".webp",
-    ".gif",
-    ".bmp",
-  ]);
-
-  let selectedFile = null;
-  let fileRequestBusy = false;
-  let refreshRequestBusy = false;
-
-  const fileRefreshMap = new Map();
-
-  const getExtension = (name) => {
-    const value = String(name || "").toLowerCase();
-    const dot = value.lastIndexOf(".");
-    return dot === -1 ? "" : value.slice(dot);
-  };
-
-  const getFileTypeLabel = (file) => {
-    const extension = getExtension(file?.name);
-
-    if (extension === ".docx") return "DOCX";
-    if (extension === ".txt") return "TXT";
-    if (extension === ".png") return "PNG";
-    if (extension === ".jpg" || extension === ".jpeg") return "JPG";
-    if (extension === ".webp") return "WEBP";
-    if (extension === ".gif") return "GIF";
-    if (extension === ".bmp") return "BMP";
-    return "FILE";
-  };
-
-    const showToast = (message, type = "normal") => {
-    const existing = document.getElementById("chatbotFeatureToast");
-
-    if (existing) {
-      existing.remove();
-    }
-
-    const toast = document.createElement("div");
-    toast.id = "chatbotFeatureToast";
-    toast.className = `chatbot-feature-toast ${type === "error" ? "is-error" : ""}`;
-    toast.textContent = String(message || "");
-    document.body.appendChild(toast);
-
-    window.setTimeout(() => {
-      toast.classList.add("hide");
-      window.setTimeout(() => toast.remove(), 180);
-    }, 2800);
-  };
-
-  const installFeatureStyles = () => {
-    if (document.getElementById("chatbot-file-refresh-styles")) {
-      return;
-    }
-
-    const style = document.createElement("style");
-    style.id = "chatbot-file-refresh-styles";
-    style.textContent = `
-      /* -------------------------------------------------------
-         Clean attachment control — matches the existing input
-         bar instead of looking like an unrelated emoji button.
-      ------------------------------------------------------- */
-      .chatbot-attach-btn {
-        flex: 0 0 40px;
-        width: 40px;
-        height: 40px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        margin: 0 4px 0 -6px;
-        padding: 0;
-        border: 0;
-        border-radius: 11px;
-        background: transparent;
-        color: var(--text-light);
-        cursor: pointer;
-        transition: background .18s ease, color .18s ease, transform .18s ease;
-      }
-
-      .chatbot-attach-btn:hover {
-        background: var(--surface-hover);
-        color: var(--primary-dark);
-        transform: translateY(-1px);
-      }
-
-      .chatbot-attach-btn:active {
-        transform: translateY(0);
-      }
-
-      .chatbot-attach-btn:focus-visible {
-        outline: 2px solid var(--border-hover);
-        outline-offset: 2px;
-      }
-
-      .chatbot-attach-btn svg {
-        width: 19px;
-        height: 19px;
-        display: block;
-      }
-
-      /* Selected file pill */
-      .chatbot-file-pill {
-        flex: 0 1 auto;
-        max-width: min(290px, 40vw);
-        min-width: 0;
-        height: 34px;
-        display: none;
-        align-items: center;
-        gap: 7px;
-        padding: 4px 7px 4px 8px;
-        margin-right: 6px;
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        background: var(--surface-soft);
-        color: var(--text);
-      }
-
-      .chatbot-file-pill.visible {
-        display: inline-flex;
-      }
-
-      .chatbot-file-type {
-        flex: 0 0 auto;
-        min-width: 34px;
-        height: 24px;
-        padding: 0 5px;
-        border-radius: 7px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background: var(--primary-light);
-        color: var(--primary-dark);
-        font-size: 8px;
-        line-height: 1;
-        font-weight: 700;
-        letter-spacing: .35px;
-      }
-
-      .chatbot-file-name {
-        min-width: 0;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-        font-size: 10px;
-        font-weight: 500;
-      }
-
-      .chatbot-file-remove {
-        flex: 0 0 auto;
-        width: 24px;
-        height: 24px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0;
-        border: 0;
-        border-radius: 7px;
-        background: transparent;
-        color: var(--text-muted);
-        cursor: pointer;
-        font: inherit;
-        font-size: 17px;
-        line-height: 1;
-      }
-
-      .chatbot-file-remove:hover {
-        background: var(--surface-hover);
-        color: var(--danger);
-      }
-
-      /* Refresh button directly under the AI answer */
-      .chatbot-refresh-row {
-        display: flex;
-        align-items: center;
-        margin-top: 9px;
-      }
-
-      .chatbot-refresh-btn {
-        appearance: none;
-        -webkit-appearance: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        min-height: 28px;
-        padding: 5px 9px;
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        background: var(--surface);
-        color: var(--text-light);
-        font-family: inherit;
-        font-size: 9px;
-        font-weight: 600;
-        cursor: pointer;
-        transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
-      }
-
-      .chatbot-refresh-btn:hover:not(:disabled) {
-        background: var(--surface-hover);
-        border-color: var(--border-hover);
-        color: var(--primary-dark);
-        transform: translateY(-1px);
-      }
-
-      .chatbot-refresh-btn:active:not(:disabled) {
-        transform: translateY(0);
-      }
-
-      .chatbot-refresh-btn:disabled {
-        opacity: .58;
-        cursor: not-allowed;
-      }
-
-      .chatbot-refresh-btn svg {
-        width: 13px;
-        height: 13px;
-      }
-
-      .chatbot-file-status {
-        margin-top: 8px;
-        padding: 6px 8px;
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        background: var(--surface);
-        color: var(--text-light);
-        font-size: 9px;
-        line-height: 1.4;
-      }
-
-      /* Small unobtrusive toast instead of browser alert() */
-      .chatbot-feature-toast {
-        position: fixed;
-        left: 50%;
-        bottom: 24px;
-        z-index: 99999;
-        max-width: min(430px, calc(100vw - 32px));
-        padding: 10px 14px;
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        background: var(--surface);
-        color: var(--text);
-        box-shadow: 0 12px 30px rgba(31, 52, 85, .18);
-        font-family: inherit;
-        font-size: 10px;
-        line-height: 1.45;
-        transform: translate(-50%, 0);
-        opacity: 1;
-        transition: opacity .18s ease, transform .18s ease;
-      }
-
-      .chatbot-feature-toast.is-error {
-        border-color: rgba(220, 76, 76, .35);
-      }
-
-      .chatbot-feature-toast.hide {
-        opacity: 0;
-        transform: translate(-50%, 8px);
-      }
-
-      body.dark-mode .chatbot-attach-btn:hover,
-      body.dark-mode .chatbot-file-remove:hover,
-      body.dark-mode .chatbot-refresh-btn:hover:not(:disabled) {
-        background: var(--surface-hover);
-      }
-
-      @media (max-width: 700px) {
-        .chatbot-file-pill {
-          max-width: 45vw;
-        }
-      }
-
-      @media (max-width: 520px) {
-        .chatbot-file-pill {
-          max-width: 38vw;
-        }
-
-        .chatbot-file-type {
-          min-width: 30px;
-        }
-      }
-    `;
-
-    document.head.appendChild(style);
-  };
-
-    const createFileControls = () => {
-    installFeatureStyles();
-
-    const fileInput = document.getElementById("chatbotFileInput");
-    const attachButton = document.getElementById("hardcodedAttachBtn");
-    const filePill = document.getElementById("hardcodedFilePill");
-    
-    if (!fileInput || !attachButton || !filePill) return;
-    
-    // Prevent double binding
-    if (fileInput.dataset.bound) return;
-    fileInput.dataset.bound = "true";
-
-    const clearFile = () => {
-      selectedFile = null;
-      fileInput.value = "";
-      filePill.classList.remove("visible");
-      filePill.querySelector(".chatbot-file-name").textContent = "";
-    };
-
-    const setFile = (file) => {
-      selectedFile = file || null;
-      if (!selectedFile) {
-        clearFile();
-        return;
-      }
-      filePill.querySelector(".chatbot-file-type").textContent = getFileTypeLabel(selectedFile);
-      filePill.querySelector(".chatbot-file-name").textContent = `${selectedFile.name} · ${Math.max(1, Math.round(selectedFile.size / 1024))} KB`;
-      filePill.classList.add("visible");
-    };
-
-    attachButton.addEventListener("click", () => fileInput.click());
-
-    filePill.querySelector(".chatbot-file-remove").addEventListener("click", () => clearFile());
-
-    fileInput.addEventListener("change", () => {
-      const file = fileInput.files?.[0] || null;
-      if (!file) return;
-      const extension = getExtension(file.name);
-      if (!SUPPORTED_EXTENSIONS.has(extension)) {
-        clearFile();
-        showToast("Unsupported file. Use TXT, DOCX, PNG, JPG, JPEG, WEBP, GIF, or BMP.", "error");
-        return;
-      }
-      if (file.size <= 0) {
-        clearFile();
-        showToast("The selected file is empty.", "error");
-        return;
-      }
-      if (file.size > MAX_FILE_SIZE) {
-        clearFile();
-        showToast("File is too large. Maximum allowed size is 15 MB.", "error");
-        return;
-      }
-      setFile(file);
-    });
-
-    window.__chatbotSelectedFile = () => selectedFile;
-    window.__chatbotClearSelectedFile = clearFile;
-  };
-
-  const fileToBase64 = (file) =>
-    new Promise((resolve, reject) => {
-      const reader = new FileReader();
-
-      reader.onload = () => {
-        const value = String(reader.result || "");
-        const comma = value.indexOf(",");
-        resolve(comma === -1 ? value : value.slice(comma + 1));
-      };
-
-      reader.onerror = () =>
-        reject(new Error("The browser could not read this file."));
-
-      reader.readAsDataURL(file);
-    });
-
-  const svgRefresh = `
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M20 11a8 8 0 0 0-13.65-5.66L4 7.69M4 4v3.69h3.69" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M4 13a8 8 0 0 0 13.65 5.66L20 16.31M20 20v-3.69h-3.69" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-  `;
-
-  const refreshAnswer = async (row, button) => {
-    if (refreshRequestBusy || !row || !button) {
-      return;
-    }
-
-    const entryId = String(row.dataset.entryId || "").trim();
-    const question = String(row.dataset.question || "").trim();
-
-    if (!entryId || !question) {
-      showToast(
-        "This response cannot be refreshed because its saved question ID is missing.",
-        "error",
-      );
-      return;
-    }
-
-    refreshRequestBusy = true;
-
-    const oldText = button.title || "Refresh response";
-
-    button.title = "Refreshing...";
-
-    try {
-      const response = await fetch("/api/refresh", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          entry_id: entryId,
-          message: question,
-        }),
-      });
-
-      let data = null;
-
-      try {
-        data = await response.json();
-      } catch (_) {
-        throw new Error("The server returned an invalid refresh response.");
-      }
-
-      if (!response.ok || !data || data.ok !== true) {
-        throw new Error(data?.error || `Refresh failed (${response.status}).`);
-      }
-
-      const answer = String(data.answer || "").trim();
-
-      if (!answer) {
-        throw new Error("Groq returned an empty refreshed answer.");
-      }
-
-      const answerContainer = row.querySelector(
-        ".assistant-bubble > .assistant-content",
-      );
-
-      if (!answerContainer) {
-        throw new Error("Could not find the AI answer in the chat.");
-      }
-
-      answerContainer.innerHTML = formatAssistantText(answer);
-      
-      // Update badge!
-      const source = data.source || "groq_ai";
-      const citationContainer = row.querySelector(".rag-sources-info");
-      const retrievedSources = Array.isArray(data.retrieved_knowledge)
-        ? data.retrieved_knowledge
-        : [];
-      const topics = retrievedSources
-        .map((item) => String(item?.question || item?.topic || "").trim())
-        .filter(Boolean)
-        .slice(0, 2);
-
-      if (source === "rag_ai" && topics.length > 0) {
-        const citation = document.createElement("div");
-        citation.className = "rag-sources-info";
-        const label = document.createElement("strong");
-        label.textContent = "Grounding Knowledge:";
-        citation.append(label, document.createTextNode(` ${topics.join(" • ")}`));
-        if (citationContainer) {
-          citationContainer.replaceWith(citation);
-        } else {
-          answerContainer.after(citation);
-        }
-      } else {
-        citationContainer?.remove();
-      }
-
-      let newBadge = "";
-      if (source === "rag_ai") {
-        newBadge = `<span class="source-badge badge-rag" title="Verified with Local Knowledge Base">⚡ AI + Knowledge</span>`;
-      } else if (source === "rag_document") {
-        newBadge = `<span class="source-badge badge-rag-doc" title="Analyzed from Uploaded Document">📄 Document AI</span>`;
-      } else if (source === "groq_vision") {
-        newBadge = `<span class="source-badge badge-groq" title="Multimodal Vision AI Analysis">👁️ Vision AI</span>`;
-      } else if (source === "knowledge_file") {
-        newBadge = `<span class="source-badge badge-knowledge">📚 Knowledge Base</span>`;
-      } else if (source === "keyword_rule") {
-        newBadge = `<span class="source-badge badge-keyword">⚡ Instant Answer</span>`;
-      } else if (source === "groq_ai") {
-        newBadge = `<span class="source-badge badge-groq">🧠 Groq AI</span>`;
-      }
-      
-      const metaContainer = row.querySelector(".message-meta.timestamp");
-      if (metaContainer) {
-        metaContainer.innerHTML = `${newBadge}<span>${escapeHtml(getCurrentTime())}</span>`;
-      }
-      
-      row.dataset.refreshedAt = new Date().toISOString();
-
-      saveChatData();
-
-      button.title = "Updated";
-
-      window.setTimeout(() => {
-        if (button.isConnected) {
-          button.title = oldText;
-        }
-      }, 1200);
-    } catch (error) {
-      console.error("Refresh response error:", error);
-      button.title = oldText;
-      showToast(
-        error?.message || "Could not refresh the AI response.",
-        "error",
-      );
-    } finally {
-      refreshRequestBusy = false;
-      button.disabled = false;
-    }
-  };  const addRefreshButtonToRow = (row) => {
-    if (!row || !row.classList.contains("assistant-row")) {
-      return;
-    }
-
-    if (
-      row.classList.contains("loading-message") ||
-      row.classList.contains("connection-error-message")
-    ) {
-      return;
-    }
-
-    if (row.querySelector(".chatbot-refresh-btn")) {
-      return;
-    }
-
-    const bubble = row.querySelector(".assistant-bubble");
-    if (!bubble) {
-      return;
-    }
-    
-    let actionsBox = bubble.querySelector(".reaction-actions");
-    if (!actionsBox) {
-      return;
-    }
-
-    const entryId = String(row.dataset.entryId || "").trim();
-    const question = String(row.dataset.question || "").trim();
-
-    if (!entryId || !question) {
-      return;
-    }
-
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "chatbot-refresh-btn";
-    button.setAttribute("aria-label", "Refresh this AI response");
-    button.title = "Refresh response";
-    button.innerHTML = `<i data-lucide="refresh-cw" style="width: 16px; height: 16px;"></i>`;
-
-    button.addEventListener("click", () => refreshAnswer(row, button));
-
-    actionsBox.appendChild(button);
-    
-    // Call lucide to render the new icon
-    if (typeof lucide !== 'undefined' && lucide.createIcons) {
-      lucide.createIcons();
-    }
-    return row;
-  };
-
-  const addUserActionsToRow = (row) => {
-    if (!row || !row.classList.contains("user-row")) {
-      return;
-    }
-    if (
-      row.classList.contains("typing-indicator-row") ||
-      row.classList.contains("typing-indicator") ||
-      row.classList.contains("loading-message")
-    ) {
-      return;
-    }
-    const bubble = row.querySelector(".user-bubble");
-    if (!bubble) return;
-    if (bubble.querySelector(".user-reaction-actions")) return;
-
-    let contentEl = bubble.querySelector(".user-message-content");
-    if (!contentEl) {
-      const metaEl = bubble.querySelector(".message-meta");
-      const wrapper = document.createElement("div");
-      wrapper.className = "user-message-content";
-
-      const nodesToMove = [];
-      for (const node of Array.from(bubble.childNodes)) {
-        if (node === metaEl) break;
-        if (node.classList && (node.classList.contains("user-reaction-actions") || node.classList.contains("reaction-actions") || node.classList.contains("user-edit-container"))) continue;
-        nodesToMove.push(node);
-      }
-      nodesToMove.forEach(node => wrapper.appendChild(node));
-      if (metaEl) {
-        bubble.insertBefore(wrapper, metaEl);
-      } else {
-        bubble.appendChild(wrapper);
-      }
-    }
-
-    const actionsBox = document.createElement("div");
-    actionsBox.className = "reaction-actions user-reaction-actions";
-    actionsBox.innerHTML = `
-      ${row.dataset.hasFileAttachment === "true" ? "" : `<button class="user-edit-btn" title="Edit question" aria-label="Edit question" type="button">
-        <i data-lucide="pencil" style="width: 15px; height: 15px;"></i>
-      </button>`}
-      <button class="copy-btn user-copy-btn" title="Copy question" aria-label="Copy question" type="button">
-        <i data-lucide="copy" style="width: 15px; height: 15px;"></i>
-      </button>
-    `;
-    bubble.appendChild(actionsBox);
-    if (typeof lucide !== 'undefined' && lucide.createIcons) {
-      lucide.createIcons();
-    }
-  };
-
-  // Restore refresh metadata from saved chat HTML and add missing buttons.
-  const enhanceExistingRows = () => {
-    chatBox.querySelectorAll(".assistant-row").forEach((row) => {
-      addRefreshButtonToRow(row);
-    });
-    chatBox.querySelectorAll(".user-row").forEach((row) => {
-      addUserActionsToRow(row);
-    });
-  };
-
-  const addFileUserMessage = (file, instruction) => {
-    const text = instruction
-      ? `[File: ${file.name}] ${instruction}`
-      : `[File: ${file.name}] Read and analyze this file.`;
-
-    const row = addUserMessage(text);
-    if (row) {
-      row.dataset.hasFileAttachment = "true";
-      row.querySelector(".user-edit-btn")?.remove();
-    }
-    
-    if (row && file && file.type && file.type.startsWith("image/")) {
-      const bubble = row.querySelector(".user-bubble");
-      if (bubble) {
-        const img = document.createElement("img");
-        img.src = URL.createObjectURL(file);
-        img.className = "user-image-preview";
-        img.style.maxWidth = "100%";
-        img.style.maxHeight = "250px";
-        img.style.borderRadius = "8px";
-        img.style.marginTop = "8px";
-        img.style.marginBottom = "8px";
-        img.style.display = "block";
-        img.style.objectFit = "contain";
-        img.alt = file.name;
-        
-        const meta = bubble.querySelector(".message-meta");
-        if (meta) {
-          bubble.insertBefore(img, meta);
-        } else {
-          bubble.appendChild(img);
-        }
-      }
-    }
-
-    if (row) saveChatData();
-    return row;
-  };
-
-  const addFileStatus = (row, text) => {
-    const bubble = row?.querySelector(".assistant-bubble");
-
-    if (!bubble) {
-      return;
-    }
-
-    const status = document.createElement("div");
-    status.className = "chatbot-file-status";
-    status.textContent = text;
-
-    const meta = bubble.querySelector(":scope > .message-meta");
-
-    if (meta) {
-      bubble.insertBefore(status, meta);
-    } else {
-      bubble.appendChild(status);
-    }
-  };
-
-  const analyzeFile = async (file, instruction) => {
-    const base64Data = await fileToBase64(file);
-
-    const response = await fetch("/api/file-read", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify({
-        filename: file.name,
-        mime_type: file.type || "",
-        data_base64: base64Data,
-        message: instruction || "",
-      }),
-    });
-
-    let data = null;
-
-    try {
-      data = await response.json();
-    } catch (_) {
-      throw new Error("The server returned an invalid file response.");
-    }
-
-    if (!response.ok || !data || data.ok !== true) {
-      throw new Error(
-        data?.error || `File processing failed (${response.status}).`,
-      );
-    }
-
-    return data;
-  };
-
-  const handleFileSubmit = async (event) => {
-    if (!selectedFile || fileRequestBusy) {
-      return;
-    }
-
-    event.preventDefault();
-    event.stopImmediatePropagation();
-
-    const file = selectedFile;
-    const instruction = messageInput.value.trim();
-
-    if (typeof requestInProgress !== "undefined" && requestInProgress) {
-      return;
-    }
-
-    fileRequestBusy = true;
-
-    if (typeof requestInProgress !== "undefined") {
-      requestInProgress = true;
-    }
-
-    const sendButton = inputBar.querySelector('button[type="submit"]');
-
-    try {
-      addFileUserMessage(file, instruction);
-
-      messageInput.value = "";
-      messageInput.disabled = true;
-
-      if (sendButton) {
-        sendButton.disabled = true;
-      }
-
-      if (typeof removeLoadingMessages === "function") {
-        removeLoadingMessages();
-      }
-
-      if (typeof addLoadingMessage === "function") {
-        addLoadingMessage();
-      }
-
-      if (typeof markApiChecking === "function") {
-        markApiChecking();
-      }
-
-      const data = await analyzeFile(file, instruction);
-
-      if (typeof removeLoadingMessages === "function") {
-        removeLoadingMessages();
-      }
-
-      if (typeof markApiOnline === "function") {
-        markApiOnline();
-      }
-
-      const storedQuestion =
-        instruction || `Read and analyze the attached file: ${file.name}`;
-
-      const answerRow = addAssistantMessage(
-        data.answer,
-        `${storedQuestion}\n[Attached file: ${file.name}]`,
-        data.entry_id || "",
-        data.source || "",
-      );
-
-      if (answerRow) {
-        addFileStatus(
-          answerRow,
-          data.extracted_text_truncated
-            ? "File read successfully. The document was shortened internally because it is very large."
-            : "File read successfully.",
-        );
-      }
-
-      if (data.entry_id) {
-        fileRefreshMap.set(data.entry_id, file);
-      }
-
-      selectedFile = null;
-      window.__chatbotClearSelectedFile?.();
-
-      if (typeof saveChatData === "function") {
-        saveChatData();
-      }
-    } catch (error) {
-      console.error("File analysis error:", error);
-
-      if (typeof removeLoadingMessages === "function") {
-        removeLoadingMessages();
-      }
-
-      if (typeof markApiOffline === "function") {
-        markApiOffline();
-      }
-
-      if (typeof addErrorMessage === "function") {
-        addErrorMessage(instruction || `Read and analyze file: ${file.name}`, error?.message);
-      }
-
-      showToast(error?.message || "Could not read the selected file.", "error");
-    } finally {
-      fileRequestBusy = false;
-
-      if (typeof requestInProgress !== "undefined") {
-        requestInProgress = false;
-      }
-
-      messageInput.disabled = false;
-
-      if (sendButton) {
-        sendButton.disabled = false;
-      }
-
-      messageInput.focus();
-    }
-  };
-
-  // Capture phase guarantees that a selected file is processed here instead
-  // of being sent to the original text-only /api/chat handler.
-  inputBar.addEventListener("submit", handleFileSubmit, true);
-
-  const observer = new MutationObserver(() => enhanceExistingRows());
-  observer.observe(chatBox, { childList: true, subtree: true });
-
-  createFileControls();
-  enhanceExistingRows();
-})();
-
-/* ============================================================
-   KNOWLEDGE / FAQ MANAGEMENT MODULE
-============================================================ */
-(() => {
-  "use strict";
-
-  const knowledgeSection = document.getElementById("knowledge-section");
-  const knowledgeList = document.getElementById("knowledgeTableBody");
-  const questionInput = document.getElementById("knowledgeQuestion");
-  const answerInput = document.getElementById("knowledgeAnswer");
-  const saveButton = document.getElementById("knowledgeSaveButton");
-  const cancelButton = document.getElementById("knowledgeCancelButton");
-  const formTitle = document.getElementById("knowledgeFormTitle");
-  const messageBox = document.getElementById("knowledgeMessage");
-
-  if (
-    !knowledgeSection ||
-    !knowledgeList ||
-    !questionInput ||
-    !answerInput ||
-    !saveButton
-  ) {
-    return;
-  }
-
-  let knowledgeItems = [];
-  let editingQuestion = "";
-
-  const setMessage = (text, type = "") => {
-    if (!messageBox) return;
-    messageBox.textContent = text;
-    messageBox.className = `knowledge-message ${type}`.trim();
-  };
-
-  const request = async (url, options = {}) => {
-    const response = await fetch(url, {
-      ...options,
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-        ...(options.headers || {}),
-      },
-    });
-
-    let data;
-    try {
-      data = await response.json();
-    } catch (_) {
-      throw new Error("The server returned an invalid response.");
-    }
-
-    if (!response.ok || !data.ok) {
-      throw new Error(data?.error || `Request failed (${response.status}).`);
-    }
-
-    return data;
-  };
-
-    const renderKnowledge = () => { if (typeof window.__chatbotRenderPaginatedKnowledge === "function") window.__chatbotRenderPaginatedKnowledge(); };
-
-  const loadKnowledge = async () => {
-    knowledgeList.innerHTML = `<div class="knowledge-empty-state">Loading knowledge...</div>`;
-
-    try {
-      const response = await fetch("/api/knowledge", {
-        method: "GET",
-        headers: { Accept: "application/json" },
-      });
-      const data = await response.json();
-
-      if (!response.ok || !data.ok) {
-        throw new Error(
-          data?.error || `Could not load knowledge (${response.status}).`,
-        );
-      }
-
-      knowledgeItems = Array.isArray(data.items) ? data.items : [];
-      window.__chatbotKnowledgeItems = knowledgeItems;
-      renderKnowledge();
-      setMessage(`${knowledgeItems.length} question(s) loaded.`, "success");
-    } catch (error) {
-      knowledgeList.innerHTML = `<div class="knowledge-empty-state error">${escapeHtml(error?.message || "Could not load knowledge.")}</div>`;
-      setMessage(error?.message || "Could not load knowledge.", "error");
-    }
-  };
-
-  window.__chatbotResetKnowledgeForm = () => resetForm();
-  const resetForm = () => {
-    editingQuestion = "";
-    questionInput.value = "";
-    answerInput.value = "";
-    saveButton.textContent = "Add Question";
-    if (cancelButton) cancelButton.hidden = true;
-    if (formTitle) formTitle.textContent = "Add Question & Answer";
-  };
-
-  const startEdit = (index) => {
-    if (typeof window.__chatbotAdminUnlocked === "function" && !window.__chatbotAdminUnlocked()) {
-      alert("Admin access required. Please unlock Admin Mode first.");
-      return;
-    }
-    const item = knowledgeItems[index];
-    if (!item) return;
-
-    editingQuestion = item.question;
-    questionInput.value = item.question;
-    answerInput.value = item.answer;
-    saveButton.textContent = "Update Question";
-    if (cancelButton) cancelButton.hidden = false;
-    if (formTitle) formTitle.textContent = "Update Question & Answer";
-    setMessage("Edit the question or answer, then click Update Question.");
-    questionInput.focus();
-  };
-
-  saveButton.addEventListener("click", async () => {
-    if (typeof window.__chatbotAdminUnlocked === "function" && !window.__chatbotAdminUnlocked()) {
-      alert("Admin access required. Please unlock Admin Mode first.");
-      return;
-    }
-    const question = questionInput.value.trim();
-    const answer = answerInput.value.trim();
-
-    if (!question || !answer) {
-      setMessage("Please enter both a question and an answer.", "error");
-      return;
-    }
-
-    saveButton.disabled = true;
-
-    try {
-      if (editingQuestion) {
-        await request("/api/knowledge/update", {
-          method: "POST",
-          body: JSON.stringify({
-            old_question: editingQuestion,
-            question,
-            answer,
-          }),
-        });
-        setMessage("Question and answer updated successfully.", "success");
-      } else {
-        await request("/api/knowledge/add", {
-          method: "POST",
-          body: JSON.stringify({ question, answer }),
-        });
-        setMessage("Question and answer added successfully.", "success");
-      }
-
-      resetForm();
-      await loadKnowledge();
-    } catch (error) {
-      setMessage(error?.message || "Could not save the question.", "error");
-    } finally {
-      saveButton.disabled = false;
-    }
-  });
-
-  cancelButton?.addEventListener("click", () => {
-    resetForm();
-    setMessage("Edit cancelled.");
-  });
-
-  knowledgeList.addEventListener("click", async (event) => {
-    const editButton = event.target.closest("[data-edit-index]");
-    if (editButton) {
-      if (typeof window.__chatbotAdminUnlocked === "function" && !window.__chatbotAdminUnlocked()) {
-        alert("Admin access required. Please unlock Admin Mode first.");
-        return;
-      }
-      startEdit(Number.parseInt(editButton.dataset.editIndex, 10));
-      return;
-    }
-
-    const deleteButton = event.target.closest("[data-delete-index]");
-    if (!deleteButton) return;
-
-    if (typeof window.__chatbotAdminUnlocked === "function" && !window.__chatbotAdminUnlocked()) {
-      alert("Admin access required. Please unlock Admin Mode first.");
-      return;
-    }
-
-    const index = Number.parseInt(deleteButton.dataset.deleteIndex, 10);
-    const item = knowledgeItems[index];
-    if (!item) return;
-
-    const confirmed = window.confirm(
-      `Delete this question?\n\n${item.question}`,
-    );
-    if (!confirmed) return;
-
-    deleteButton.disabled = true;
-
-    try {
-      await request("/api/knowledge/delete", {
-        method: "POST",
-        body: JSON.stringify({ question: item.question }),
-      });
-
-      if (editingQuestion === item.question) {
-        resetForm();
-      }
-
-      setMessage("Question and answer deleted successfully.", "success");
-      await loadKnowledge();
-    } catch (error) {
-      setMessage(error?.message || "Could not delete the question.", "error");
-      deleteButton.disabled = false;
-    }
-  });
-
-  // Load once at startup so the FAQ page is ready immediately.
-  loadKnowledge();
-})();
-
-/* ============================================================
-   ADMIN AUTHENTICATION & KNOWLEDGE FILTERING
-============================================================ */
-(() => {
-  "use strict";
-
-  const adminPassword = document.getElementById("adminPassword");
-  const adminLoginButton = document.getElementById("adminLoginButton");
-  const adminLogoutButton = document.getElementById("adminLogoutButton");
-  const adminStatusBadge = document.getElementById("adminStatusBadge");
-  const adminMessage = document.getElementById("adminMessage");
-  const knowledgeSaveButton = document.getElementById("knowledgeSaveButton");
-  const knowledgeCancelButton = document.getElementById(
-    "knowledgeCancelButton",
-  );
-  const knowledgeSearch = document.getElementById("knowledgeSearch");
-  const knowledgeList = document.getElementById("knowledgeTableBody");
-
-  if (!knowledgeSaveButton || !knowledgeList) return;
-
-  const adminKey = "chatbotAdminUnlocked";
-  window.__chatbotAdminUnlocked = () => adminUnlocked === true;
-
-  const showAdminMessage = (text, type = "") => {
-    if (!adminMessage) return;
-    adminMessage.textContent = text;
-    adminMessage.className = `knowledge-message ${type}`.trim();
-  };
-
-  const applyAdminState = () => {
-    const unlocked = adminUnlocked === true;
-    [knowledgeSaveButton, knowledgeCancelButton].forEach((button) => {
-      if (button) button.disabled = !unlocked;
-    });
-    document
-      .querySelectorAll(".knowledge-edit-btn, .knowledge-delete-btn")
-      .forEach((button) => {
-        button.disabled = !unlocked;
-        button.style.display = unlocked ? "inline-block" : "none";
-      });
-    if (adminStatusBadge) {
-      adminStatusBadge.textContent = unlocked ? "Unlocked" : "Locked";
-      adminStatusBadge.classList.toggle("locked", !unlocked);
-      adminStatusBadge.classList.toggle("unlocked", unlocked);
-    }
-    if (adminLoginButton) adminLoginButton.hidden = unlocked;
-    if (adminLogoutButton) adminLogoutButton.hidden = !unlocked;
-    if (adminPassword) adminPassword.disabled = unlocked;
-
-    const knowledgeAddCard = document.getElementById("addKnowledgeBtn");
-    if (knowledgeAddCard) {
-      knowledgeAddCard.style.display = unlocked ? "flex" : "none";
-    }
-  };
-
-  const getPassword = () => {
-    try {
-      return sessionStorage.getItem("chatbotAdminToken") || "";
-    } catch (_) {
-      return "";
-    }
-  };
-
-  const setPassword = (value) => {
-    try {
-      sessionStorage.setItem("chatbotAdminToken", value);
-    } catch (_) {}
-  };
-
-  const authHeaders = () => {
-    const password = getPassword();
-    return password ? { "X-Admin-Token": password } : {};
-  };
-
-  async function login() {
-    const password = adminPassword?.value.trim() || "";
-    if (!password) {
-      showAdminMessage("Enter the admin password.", "error");
-      if (adminPassword) {
-        adminPassword.classList.add("input-error");
-        adminPassword.focus();
-      }
-      return;
-    }
-    if (adminPassword) {
-      adminPassword.classList.remove("input-error");
-    }
-    adminLoginButton.disabled = true;
-    try {
-      const response = await fetch("/api/admin/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({ password }),
-      });
-      const data = await response.json();
-      if (response.status === 429) {
-        throw new Error(
-          data?.error || "Too many attempts. Please try again later.",
-        );
-      }
-      if (!response.ok || !data.authenticated)
-        throw new Error(data?.message || "Invalid admin password.");
-      setPassword(data.token || "");
-      if (adminPassword) {
-        adminPassword.value = "";
-      }
-      adminUnlocked = true;
-      applyAdminState();
-      showAdminMessage(
-        "Admin mode unlocked. You can now manage FAQs.",
-        "success",
-      );
-    } catch (error) {
-      adminUnlocked = false;
-      applyAdminState();
-      showAdminMessage(error?.message || "Admin login failed.", "error");
-      if (adminPassword) {
-        adminPassword.classList.add("input-error");
-        adminPassword.focus();
-      }
-    } finally {
-      adminLoginButton.disabled = false;
-    }
-  }
-
-  adminLoginButton?.addEventListener("click", login);
-  adminPassword?.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") login();
-  });
-  adminPassword?.addEventListener("input", () => {
-    adminPassword.classList.remove("input-error");
-    if (adminMessage && adminMessage.classList.contains("error")) {
-      adminMessage.textContent = "";
-      adminMessage.className = "knowledge-message";
-    }
-  });
-  adminLogoutButton?.addEventListener("click", () => {
-    const token = getPassword();
-    if (token) {
-      fetch("/api/admin/logout", {
-        method: "POST",
-        headers: { "X-Admin-Token": token }
-      }).catch(() => {});
-    }
-    adminUnlocked = false;
-    try {
-      sessionStorage.removeItem("chatbotAdminToken");
-    } catch (_) {}
-    applyAdminState();
-    showAdminMessage("Admin mode locked.");
-  });
-
-  // Patch the knowledge request function by adding the admin header before calls are made.
-  // Existing knowledge UI remains; only write requests are protected.
-  const originalFetch = window.fetch.bind(window);
-  window.fetch = function (url, options = {}) {
-    const target = String(url || "");
-    if (
-      /\/api\/(knowledge\/(add|update|delete)|history\/(clear|export))$/.test(
-        target,
-      )
-    ) {
-      options = {
-        ...options,
-        headers: { ...(options.headers || {}), ...authHeaders() },
-      };
-    }
-    return originalFetch(url, options);
-  };
-
-  if (getPassword()) {
-    adminUnlocked = true;
-  }
-  applyAdminState();
-  const knowledgeObserver = new MutationObserver(() => applyAdminState());
-  knowledgeObserver.observe(knowledgeList, { childList: true, subtree: true });
-
-    const renderFilteredKnowledge = () => { if (typeof window.__chatbotRenderPaginatedKnowledge === 'function') window.__chatbotRenderPaginatedKnowledge(); };
-
-  knowledgeSearch?.addEventListener("input", () => {
-    const items = window.__chatbotKnowledgeItems;
-    if (Array.isArray(items)) renderFilteredKnowledge();
-  });
-})();
-
-/* Load server-backed session history alongside the original local history. */
-loadBackendHistory();
-
-/* Copy Code functionality */
-if (chat) {
-  chat.addEventListener("click", async (e) => {
-    if (e.target.classList.contains("copy-code-btn")) {
-      const btn = e.target;
-      const codeBlock = btn.closest(".answer-code");
-      if (!codeBlock) return;
-      const pre = codeBlock.querySelector("pre");
-      if (pre) {
-        try {
-          await navigator.clipboard.writeText(pre.innerText);
-          const originalText = btn.innerText;
-          btn.innerText = "Copied!";
-          btn.classList.add("copied");
-          setTimeout(() => {
-            btn.innerText = originalText;
-            btn.classList.remove("copied");
-          }, 2000);
-        } catch (err) {
-          console.error("Failed to copy", err);
-          btn.innerText = "Error";
-        }
-      }
-    }
-  });
-}
-
-
-
-
-
-
-document.addEventListener("click", function (event) {
-  const btn = event.target.closest(".copy-btn");
-  if (!btn) return;
-  const assistantBubble = btn.closest(".assistant-bubble");
-  const userBubble = btn.closest(".user-bubble");
-  if (!assistantBubble && !userBubble) return;
-
-  let textToCopy = "";
-  if (assistantBubble) {
-    const content = assistantBubble.querySelector(".assistant-content");
-    if (content) textToCopy = content.textContent.trim();
-  } else if (userBubble) {
-    const content = userBubble.querySelector(".user-message-content");
-    if (content) {
-      const clone = content.cloneNode(true);
-      clone.innerHTML = clone.innerHTML.replace(/<br\s*[\/]?>/gi, "\n");
-      textToCopy = clone.textContent.trim();
-    } else {
-      textToCopy = getCleanBubbleText(userBubble);
-    }
-  }
-
-  if (textToCopy) {
-    navigator.clipboard.writeText(textToCopy);
-    const originalHTML = btn.innerHTML;
-    btn.innerHTML = `<i data-lucide="check" style="width: 16px; height: 16px;"></i>`;
-    if (typeof lucide !== "undefined" && typeof lucide.createIcons === "function") {
-      lucide.createIcons();
-    }
-    setTimeout(() => {
-      btn.innerHTML = originalHTML;
-      if (typeof lucide !== "undefined" && typeof lucide.createIcons === "function") {
-        lucide.createIcons();
-      }
-    }, 2000);
-  }
-});
-
-
-
-
-const globalThemeToggleBtn = document.getElementById("globalThemeToggleBtn");
-
-function toggleThemeAction(e) {
-  e.preventDefault();
-  e.stopPropagation();
-  document.body.classList.toggle("dark-mode");
-  const isDark = document.body.classList.contains("dark-mode");
-  
-  if (globalThemeToggleBtn) {
-    globalThemeToggleBtn.innerHTML = isDark ? '<i data-lucide="sun" class="nav-icon"></i><span> Light Mode </span>' : '<i data-lucide="moon" class="nav-icon"></i><span> Dark Mode </span>';
-  }
-  
-  if (typeof lucide !== "undefined") lucide.createIcons();
-  saveSettings();
-}
-
-if (globalThemeToggleBtn) {
-  globalThemeToggleBtn.addEventListener("click", toggleThemeAction);
-}
-
-
-
-
-
-
-
-
-
-
-
-/* ============================================================
-   KNOWLEDGE BASE MODAL LOGIC
-============================================================ */
-(function() {
-  const addBtn = document.getElementById("addKnowledgeBtn");
-  const modal = document.getElementById("knowledgeModal");
-  const cancelBtn = document.getElementById("knowledgeCancelButton");
-  const saveBtn = document.getElementById("knowledgeSaveButton");
-
-  if (!addBtn || !modal) return;
-
-  function showModal() {
-    if (typeof window.__chatbotAdminUnlocked === "function" && !window.__chatbotAdminUnlocked()) {
-      alert("Admin access required. Please unlock Admin Mode first.");
-      return;
-    }
-    modal.style.display = "flex";
-  }
-
-  function hideModal() {
-    modal.style.display = "none";
-    if (typeof window.__chatbotResetKnowledgeForm === "function") window.__chatbotResetKnowledgeForm();
-  }
-
-  addBtn.addEventListener("click", showModal);
-  
-  if (cancelBtn) {
-    cancelBtn.addEventListener("click", hideModal);
-  }
-
-  const closeIconBtn = document.getElementById('knowledgeCloseIconBtn');
-  if (closeIconBtn) closeIconBtn.addEventListener('click', hideModal);
-
-  if (modal) {
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) hideModal();
-    });
-  }
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal && modal.style.display === 'flex') {
-      hideModal();
-    }
-  });
-
-  // Ensure startEdit also shows modal (intercepting existing behavior)
-  const list = document.getElementById("knowledgeTableBody");
-  if (list) {
-    list.addEventListener("click", (e) => {
-      const editBtn = e.target.closest("[data-edit-index]");
-      if (editBtn) {
-        setTimeout(showModal, 10); // Let the original handler run, then show modal
-      }
-    });
-  }
-
-  if (saveBtn) {
-    saveBtn.addEventListener("click", () => {
-      // In a real scenario, this waits for success. For UI demo, close after brief delay.
-      setTimeout(hideModal, 500); 
-    });
-  }
-})();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 function openPreviewFromHistory(id) {
-  const item = readHistory().find(h => h.id === id) || mergedHistoryItems().find(h => String(h.id) === String(id));
+  const item = mergedHistoryItems().find((h) => String(h.id) === String(id));
   if (!item) return;
 
-  document.querySelectorAll("#historyList .history-item").forEach(el => el.classList.remove("active-preview"));
-  const domItem = document.querySelector(`.history-item[data-history-id="${id}"]`);
-  if (domItem) domItem.classList.add("active-preview");
+  document.querySelectorAll("#historyList .history-item").forEach((el) => el.classList.remove("active-preview"));
+  document.querySelectorAll(`.history-item[data-history-id="${CSS.escape(String(id))}"]`).forEach((el) => {
+    el.classList.add("active-preview");
+  });
 
   const emptyEl = document.getElementById("historyPreviewEmpty");
   const contentEl = document.getElementById("historyPreviewContent");
@@ -3823,13 +1011,11 @@ function openPreviewFromHistory(id) {
     if (item.html) {
       bubblesTarget.innerHTML = sanitizeStoredHtml(item.html);
     } else if (item.backendSession && Array.isArray(item.backendSession.messages)) {
-      // Backend format
-      bubblesTarget.innerHTML = item.backendSession.messages.map(m => {
-        return `
-          <div class="message-row user-row"><div class="bubble user-bubble">${escapeHtml(m.question)}</div><div class="user-avatar">${USER_AVATAR_SVG}</div></div>
-          <div class="message-row assistant-row"><div class="assistant-avatar">${BOT_AVATAR_SVG}</div><div class="bubble assistant-bubble">${formatAssistantText(m.answer)}</div></div>
-        `;
-      }).join("");
+      bubblesTarget.innerHTML = item.backendSession.messages
+        .map((m) => `
+          <div class="message-row user-row"><div class="bubble user-bubble">${escapeHtml(m.question)}</div></div>
+          <div class="message-row assistant-row"><div class="assistant-avatar" aria-hidden="true">${ICONS.bot}</div><div class="bubble assistant-bubble"><div class="assistant-content">${formatAssistantText(m.answer)}</div></div></div>`)
+        .join("");
     } else {
       bubblesTarget.innerHTML = "<p>No content available.</p>";
     }
@@ -3838,743 +1024,1544 @@ function openPreviewFromHistory(id) {
 
   const loadBtn = document.getElementById("historyPreviewLoadBtn");
   if (loadBtn) loadBtn.dataset.historyId = id;
-  if (window.lucide) { window.lucide.createIcons(); }
 }
 
-function filterHistoryItems() {
-  if (!historyList) {
-    return;
+function openConversationFromHistory(id) {
+  if (!chat || !id) return;
+  const record = mergedHistoryItems().find((item) => String(item.id) === String(id));
+  if (!record) return;
+
+  if (activeRequestController) {
+    activeRequestController.abort();
+    activeRequestController = null;
   }
+  requestInProgress = false;
+  removeLoadingMessages();
 
-  const historySearchInputEl = document.getElementById("historySearchInput");
-  const filter = (historySearchInputEl?.value || "").trim().toLowerCase();
-  const items = historyList.querySelectorAll(".history-item");
-  items.forEach(function (item) {
-    const text = item.textContent.toLowerCase();
-    item.style.display = text.includes(filter) ? "flex" : "none";
-  });
-
-  historyList.querySelectorAll(".history-group-heading").forEach(function (heading) {
-    let hasVisibleItem = false;
-    let sibling = heading.nextElementSibling;
-    while (sibling && !sibling.classList.contains("history-group-heading")) {
-      if (sibling.classList.contains("history-item") && sibling.style.display !== "none") {
-        hasVisibleItem = true;
-        break;
-      }
-      sibling = sibling.nextElementSibling;
+  if (record._backend && record.backendSession) {
+    activeConversationId = String(record.backendSession.id || record.id);
+    setStorageItem("activeConversationId", activeConversationId);
+    chat.innerHTML = "";
+    const messages = Array.isArray(record.backendSession.messages) ? record.backendSession.messages : [];
+    messages.forEach((m) => {
+      addUserMessage(m.question || "", true);
+      addAssistantMessage(m.answer || "", m.question || "", m.id || "", m.source || "", [], [], true);
+    });
+    setStorageItem("chatData", chat.innerHTML);
+  } else {
+    activeConversationId = String(record.id);
+    setStorageItem("activeConversationId", activeConversationId);
+    if (record.html && typeof record.html === "string") {
+      chat.innerHTML = sanitizeStoredHtml(record.html);
+      repairChatAvatars(chat);
+    } else {
+      chat.innerHTML = "";
+      addUserMessage(record.question || record.message || "", true);
     }
-    heading.style.display = hasVisibleItem ? "" : "none";
-  });
+    setStorageItem("chatData", chat.innerHTML);
+  }
+
+  if (newChatButton) {
+    navigateToSection(newChatButton);
+  }
+
+  if (input) {
+    input.value = "";
+    input.disabled = false;
+    input.focus();
+  }
+  const sendButton = form?.querySelector('button[type="submit"]');
+  if (sendButton) sendButton.disabled = false;
+
+  renderSidebarRecents();
 }
 
-const historySearchInput = document.getElementById("historySearchInput");
-if (historySearchInput) {
-  historySearchInput.addEventListener("input", filterHistoryItems);
-}
+async function deleteHistoryConversation(id) {
+  if (!id) return;
+  const strId = String(id);
+  const prevHistory = readHistory();
+  const history = prevHistory.filter((item) => item && String(item.id) !== strId);
+  setStorageItem("chatHistory", JSON.stringify(history));
 
-document.addEventListener("click", function(event) {
-  const loadBtn = event.target.closest("#historyPreviewLoadBtn");
-  if (!loadBtn || !loadBtn.dataset.historyId) return;
-  openConversationFromHistory(loadBtn.dataset.historyId);
+  const wasBackend = backendHistorySessions.some((s) => s && String(s.id) === strId);
+  backendHistorySessions = backendHistorySessions.filter((s) => s && String(s.id) !== strId);
 
-});
-
-
-
-
-
-
-
-
-
-
-function clearPreviewPane() {
-  const emptyEl = document.getElementById("historyPreviewEmpty");
-  const contentEl = document.getElementById("historyPreviewContent");
-  if (emptyEl) emptyEl.style.display = "flex";
-  if (contentEl) contentEl.style.display = "none";
-  
-  const titleTarget = document.getElementById("historyPreviewTitle");
-  const dateTarget = document.getElementById("historyPreviewDate");
-  if (titleTarget) titleTarget.textContent = "";
-  if (dateTarget) dateTarget.textContent = "";
-  
-  const bubblesTarget = document.getElementById("historyPreviewBubbles");
-  if (bubblesTarget) bubblesTarget.innerHTML = "";
-  
   const loadBtn = document.getElementById("historyPreviewLoadBtn");
-  if (loadBtn) delete loadBtn.dataset.historyId;
+  if (loadBtn && String(loadBtn.dataset.historyId) === strId) {
+    clearPreviewPane();
+  }
+
+  if (wasBackend && adminUnlocked) {
+    try {
+      await fetch("/api/history/delete", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", ...getAdminHeaders() },
+        body: JSON.stringify({ conversation_id: strId }),
+      });
+    } catch (e) {
+      console.warn("Backend delete conversation error:", e);
+    }
+  } else if (wasBackend && !adminUnlocked) {
+    showToast("Removed from browser view. Unlock Staff Portal to delete server-saved transcripts.", "normal");
+  }
+
+  if (activeConversationId && String(activeConversationId) === strId) {
+    startNewChat();
+  }
+
+  renderHistory();
 }
 
-
-
-
-
-
-
-
-// Eye Toggle logic
-(function() {
-  const toggleBtn = document.getElementById('toggleAdminPassword');
-  const passwordInput = document.getElementById('adminPassword');
-  if (toggleBtn && passwordInput) {
-    toggleBtn.addEventListener('click', () => {
-      if (passwordInput.type === 'password') {
-        passwordInput.type = 'text';
-        toggleBtn.innerHTML = '<i data-lucide="eye-off" style="width: 16px; height: 16px;"></i>';
-      } else {
-        passwordInput.type = 'password';
-        toggleBtn.innerHTML = '<i data-lucide="eye" style="width: 16px; height: 16px;"></i>';
+async function executeClearAllHistory() {
+  const adminToken = getAdminToken();
+  if (adminToken) {
+    try {
+      const response = await fetch("/api/history/clear", {
+        method: "POST",
+        headers: { "X-Admin-Token": adminToken },
+      });
+      if (!response.ok) {
+        showToast("Could not clear server history (admin session may have expired).", "error");
       }
-      if (typeof lucide !== 'undefined') lucide.createIcons();
-    });
+    } catch (e) {
+      console.warn("Backend clear history error:", e);
+    }
+  } else if (backendHistorySessions.length > 0) {
+    showToast("Cleared local browser history. Unlock Staff Portal to wipe server history.", "normal");
   }
-})();
 
+  removeStorageItem("chatHistory");
+  backendHistorySessions = [];
+  removeStorageItem("activeConversationId");
+  removeStorageItem("chatData");
 
+  clearPreviewPane();
+  startNewChat();
+  renderHistory();
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// Pagination & Render Logic
-window.kbCurrentPage = 1;
-window.kbItemsPerPage = 10;
-window.__chatbotRenderPaginatedKnowledge = function() {
-  const list = document.getElementById('knowledgeTableBody');
-  const countSpan = document.getElementById('knowledgeTotalCount');
-  const searchInput = document.getElementById('knowledgeSearch');
-  
-  const items = Array.isArray(window.__chatbotKnowledgeItems) ? window.__chatbotKnowledgeItems : [];
-  const query = (searchInput?.value || '').trim().toLowerCase();
-  
-  const filtered = items
-    .map((item, index) => ({ item, index }))
-    .filter(({ item }) => {
-      if (query && !item.question.toLowerCase().includes(query) && !item.answer.toLowerCase().includes(query)) {
-        return false;
-      }
-      return true;
-    });
-    
-  if (countSpan) countSpan.textContent = items.length;
-
-  const totalPages = Math.ceil(filtered.length / window.kbItemsPerPage) || 1;
-  if (window.kbCurrentPage > totalPages) window.kbCurrentPage = totalPages;
-
-  const prevBtn = document.getElementById('kbPagePrev');
-  const nextBtn = document.getElementById('kbPageNext');
-  const currPageBtn = document.getElementById('kbPageCurr');
-
-  if (prevBtn) prevBtn.disabled = window.kbCurrentPage === 1;
-  if (nextBtn) nextBtn.disabled = window.kbCurrentPage === totalPages;
-  if (currPageBtn) currPageBtn.textContent = window.kbCurrentPage;
-  
-  if (prevBtn) prevBtn.style.opacity = window.kbCurrentPage === 1 ? '0.5' : '1';
-  if (nextBtn) nextBtn.style.opacity = window.kbCurrentPage === totalPages ? '0.5' : '1';
-
-  if (!filtered.length) {
-    if (list) list.innerHTML = '<tr><td colspan="4" style="padding: 16px; text-align: center; color: var(--text-light);">No FAQs match this filter.</td></tr>';
-    return;
-  }
-  
-  const startIndex = (window.kbCurrentPage - 1) * window.kbItemsPerPage;
-  const paginated = filtered.slice(startIndex, startIndex + window.kbItemsPerPage);
-  
-  if (list) {
-    list.innerHTML = paginated
-      .map(
-        ({ item, index }, localIdx) => {
-          const displayNum = startIndex + localIdx + 1;
-          return `<tr style="border-bottom: 1px solid var(--border);">
-            <td style="padding: 16px; color: var(--text-light);">${displayNum}</td>
-            <td style="padding: 16px; color: var(--text); font-weight: 500;">${escapeHtml(item.question)}</td>
-            <td style="padding: 16px; color: var(--text-light);">${escapeHtml(item.answer)}</td>
-            <td style="padding: 16px; text-align: center;">
-              <div style="display: flex; gap: 8px; justify-content: center;">
-                <button class="knowledge-edit-btn" data-edit-index="${index}" title="Edit FAQ" type="button">
-                  <i data-lucide="pencil" style="width: 14px; height: 14px;"></i>
-                </button>
-                <button class="knowledge-delete-btn" data-delete-index="${index}" title="Delete FAQ" type="button">
-                  <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
-                </button>
-              </div>
-            </td>
-          </tr>`;
-        }
-      )
-      .join('');
-  }
-  
-  if (typeof lucide !== 'undefined') lucide.createIcons();
-  
-  const isUnlocked = typeof window.__chatbotAdminUnlocked === 'function' ? window.__chatbotAdminUnlocked() : false;
-  document.querySelectorAll('.knowledge-edit-btn, .knowledge-delete-btn').forEach((button) => {
-    button.disabled = !isUnlocked;
-    button.style.display = isUnlocked ? 'inline-block' : 'none';
-  });
-};
-
-(function() {
-  const prevBtn = document.getElementById('kbPagePrev');
-  const nextBtn = document.getElementById('kbPageNext');
-  if (prevBtn) {
-    prevBtn.addEventListener('click', () => {
-      if (window.kbCurrentPage > 1) {
-        window.kbCurrentPage--;
-        window.__chatbotRenderPaginatedKnowledge();
-      }
-    });
-  }
-  if (nextBtn) {
-    nextBtn.addEventListener('click', () => {
-      window.kbCurrentPage++;
-      window.__chatbotRenderPaginatedKnowledge();
-    });
-  }
-  
-  const searchInput = document.getElementById('knowledgeSearch');
-  if (searchInput) {
-    searchInput.addEventListener('input', () => {
-      window.kbCurrentPage = 1;
-      window.__chatbotRenderPaginatedKnowledge();
-    });
-  }
-})();
-
-
-
-
-
-
-
-
-
-
-
+  if (newChatButton) navigateToSection(newChatButton);
+}
 
 /* ============================================================
-   USER TYPING INDICATOR
-============================================================ */
-(() => {
-  const chat = document.getElementById("chat");
-  const input = document.getElementById("promptInput");
-  const form = document.getElementById("promptForm");
+   CHAT REQUESTS & REFRESH
+   ============================================================ */
 
-  if (!chat || !input || !form) return;
+async function generateResponse(message, options = {}) {
+  hideUserTyping();
+  const cleanMessage = String(message || "").trim();
+  if (!cleanMessage || !chat) return false;
 
-  let typingRow = null;
+  const controller = new AbortController();
+  activeRequestController = controller;
+  let timedOut = false;
 
-  function showTyping() {
-    if (!typingRow) {
-      typingRow = document.createElement("div");
-      typingRow.className = "message-row user-row typing-indicator-row";
-      typingRow.innerHTML = `
-        <div class="typing-indicator-text">
-          Typing...
-        </div>
-        <div class="user-avatar" style="visibility: hidden; width: 34px; height: 34px; min-width: 34px; margin: 0;"></div>`;
+  removeLoadingMessages();
+  const loading = addLoadingMessage();
+  const timeout = window.setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, 65000);
+
+  markApiChecking();
+
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        message: cleanMessage,
+        conversation_id: activeConversationId || "",
+        edited_entry_id: options.editedEntryId || "",
+        mode: document.getElementById("engineModeSelect")?.value || "auto",
+      }),
+      signal: controller.signal,
+    });
+
+    const data = await response.json().catch(() => null);
+    if (!data) throw new Error("Server returned an invalid response.");
+    if (!response.ok || data.ok !== true) {
+      throw new Error(data.error || `Server error (${response.status}).`);
     }
-    if (!typingRow.isConnected) {
-      const wasNearBottom = chat.scrollHeight - chat.scrollTop - chat.clientHeight < 150;
-      chat.appendChild(typingRow);
-      if (wasNearBottom) chat.scrollTop = chat.scrollHeight;
+
+    const answer =
+      typeof data.answer === "string" && data.answer.trim()
+        ? data.answer.trim()
+        : "Sorry, I did not receive a valid answer.";
+
+    if (loading?.isConnected) loading.remove();
+    removeLoadingMessages();
+    markApiOnline();
+
+    if (data.conversation_id) {
+      activeConversationId = String(data.conversation_id);
+      setStorageItem("activeConversationId", activeConversationId);
+    }
+
+    addAssistantMessage(
+      answer,
+      cleanMessage,
+      data.entry_id || "",
+      data.source || "",
+      data.retrieved_knowledge || [],
+      data.web_sources || [],
+    );
+
+    return true;
+  } catch (error) {
+    if (error?.name === "AbortError" && !timedOut) {
+      return false;
+    }
+    console.error("Chat API Error:", error);
+    if (loading?.isConnected) loading.remove();
+    removeLoadingMessages();
+    markApiOffline();
+    addErrorMessage(timedOut ? "Request timed out. Please try again." : error?.message);
+    return false;
+  } finally {
+    window.clearTimeout(timeout);
+    removeLoadingMessages();
+    if (activeRequestController === controller) {
+      activeRequestController = null;
     }
   }
+}
 
-  function hideTyping() {
-    if (typingRow && typingRow.isConnected) {
-      typingRow.remove();
-    }
+async function refreshAnswer(row, button) {
+  if (refreshRequestBusy || !row || !button) return;
+
+  const entryId = String(row.dataset.entryId || "").trim();
+  const question = String(row.dataset.question || "").trim();
+  if (!entryId || !question) {
+    showToast("This response cannot be refreshed because its saved question ID is missing.", "error");
+    return;
   }
-  
-  // Make hideTyping available globally for generateResponse
-  window.__hideUserTyping = hideTyping;
 
-  input.addEventListener("input", () => {
-    if (input.value.trim().length > 0) {
-      showTyping();
+  refreshRequestBusy = true;
+  button.disabled = true;
+  const oldTitle = button.title || "Refresh response";
+  button.title = "Refreshing...";
+
+  try {
+    const response = await fetch("/api/refresh", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ entry_id: entryId, message: question }),
+    });
+    const data = await response.json().catch(() => null);
+    if (!response.ok || !data || data.ok !== true) {
+      throw new Error(data?.error || `Refresh failed (${response.status}).`);
+    }
+
+    const answer = String(data.answer || "").trim();
+    if (!answer) throw new Error("Server returned an empty refreshed answer.");
+
+    const answerContainer = row.querySelector(".assistant-bubble > .assistant-content");
+    if (!answerContainer) throw new Error("Answer container missing.");
+
+    answerContainer.innerHTML = formatAssistantText(answer);
+    if (typeof hljs !== "undefined") {
+      answerContainer.querySelectorAll("pre code").forEach((block) => hljs.highlightElement(block));
+    }
+
+    row.querySelector(".rag-sources-info")?.remove();
+    row.querySelector(".web-sources-info")?.remove();
+
+    const source = data.source || "groq_ai";
+    const citationHtml = buildSourcePillsHtml(
+      source,
+      data.retrieved_knowledge || [],
+      data.web_sources || [],
+    );
+    if (citationHtml) {
+      answerContainer.insertAdjacentHTML("afterend", citationHtml);
+    }
+
+    const metaContainer = row.querySelector(".message-meta.timestamp");
+    if (metaContainer) {
+      metaContainer.innerHTML = `${getSourceBadgeHtml(source)}<span>${escapeHtml(getCurrentTime())}</span>`;
+    }
+
+    saveChatData();
+    button.title = "Updated";
+    window.setTimeout(() => {
+      if (button.isConnected) button.title = oldTitle;
+    }, 1200);
+  } catch (error) {
+    console.error("Refresh response error:", error);
+    button.title = oldTitle;
+    showToast(error?.message || "Could not refresh the AI response.", "error");
+  } finally {
+    refreshRequestBusy = false;
+    button.disabled = false;
+  }
+}
+
+/* ============================================================
+   FILE ATTACHMENT & ANALYSIS
+   ============================================================ */
+
+function initFileAttachment() {
+  const fileInput = document.getElementById("chatbotFileInput");
+  const attachButton = document.getElementById("hardcodedAttachBtn");
+  const filePill = document.getElementById("hardcodedFilePill");
+  if (!fileInput || !attachButton || !filePill || !form || !input) return;
+
+  const MAX_FILE_SIZE = 15 * 1024 * 1024;
+  const SUPPORTED_EXTENSIONS = new Set([".txt", ".docx", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp"]);
+
+  const getExtension = (name) => {
+    const val = String(name || "").toLowerCase();
+    const dot = val.lastIndexOf(".");
+    return dot === -1 ? "" : val.slice(dot);
+  };
+
+  const getFileTypeLabel = (file) => {
+    const ext = getExtension(file?.name);
+    if (ext === ".docx") return "DOCX";
+    if (ext === ".txt") return "TXT";
+    if (ext === ".png") return "PNG";
+    if (ext === ".jpg" || ext === ".jpeg") return "JPG";
+    if (ext === ".webp") return "WEBP";
+    if (ext === ".gif") return "GIF";
+    if (ext === ".bmp") return "BMP";
+    return "FILE";
+  };
+
+  const clearFile = () => {
+    selectedFile = null;
+    fileInput.value = "";
+    filePill.classList.remove("visible");
+    filePill.querySelector(".chatbot-file-name").textContent = "";
+  };
+
+  const setFile = (file) => {
+    selectedFile = file || null;
+    if (!selectedFile) {
+      clearFile();
+      return;
+    }
+    filePill.querySelector(".chatbot-file-type").textContent = getFileTypeLabel(selectedFile);
+    filePill.querySelector(".chatbot-file-name").textContent = `${selectedFile.name} (${Math.max(1, Math.round(selectedFile.size / 1024))} KB)`;
+    filePill.classList.add("visible");
+  };
+
+  attachButton.addEventListener("click", () => fileInput.click());
+  filePill.querySelector(".chatbot-file-remove")?.addEventListener("click", clearFile);
+
+  fileInput.addEventListener("change", () => {
+    const file = fileInput.files?.[0] || null;
+    if (!file) return;
+    const ext = getExtension(file.name);
+    if (!SUPPORTED_EXTENSIONS.has(ext)) {
+      clearFile();
+      showToast("Unsupported file. Use TXT, DOCX, PNG, JPG, JPEG, WEBP, GIF, or BMP.", "error");
+      return;
+    }
+    if (file.size <= 0) {
+      clearFile();
+      showToast("The selected file is empty.", "error");
+      return;
+    }
+    if (file.size > MAX_FILE_SIZE) {
+      clearFile();
+      showToast("File is too large. Maximum allowed size is 15 MB.", "error");
+      return;
+    }
+    setFile(file);
+  });
+
+  const fileToBase64 = (file) =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const val = String(reader.result || "");
+        const comma = val.indexOf(",");
+        resolve(comma === -1 ? val : val.slice(comma + 1));
+      };
+      reader.onerror = () => reject(new Error("The browser could not read this file."));
+      reader.readAsDataURL(file);
+    });
+
+  const addFileUserMessage = (file, instruction) => {
+    const text = instruction
+      ? `[File: ${file.name}] ${instruction}`
+      : `[File: ${file.name}] Read and analyze this file.`;
+    const row = addUserMessage(text, true);
+    if (row) {
+      row.dataset.hasFileAttachment = "true";
+      row.querySelector(".user-edit-btn")?.remove();
+      if (file.type?.startsWith("image/")) {
+        const bubble = row.querySelector(".user-bubble");
+        if (bubble) {
+          const img = document.createElement("img");
+          img.src = URL.createObjectURL(file);
+          img.className = "user-image-preview";
+          img.style.maxWidth = "100%";
+          img.style.maxHeight = "250px";
+          img.style.borderRadius = "8px";
+          img.style.marginTop = "8px";
+          img.style.display = "block";
+          img.style.objectFit = "contain";
+          img.alt = file.name;
+          const meta = bubble.querySelector(".message-meta");
+          if (meta) bubble.insertBefore(img, meta);
+          else bubble.appendChild(img);
+        }
+      }
+      saveChatData();
+    }
+    return row;
+  };
+
+  form.addEventListener(
+    "submit",
+    async (event) => {
+      if (!selectedFile || fileRequestBusy || requestInProgress) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+
+      const file = selectedFile;
+      const instruction = input.value.trim();
+      fileRequestBusy = true;
+      requestInProgress = true;
+      const sendButton = form.querySelector('button[type="submit"]');
+
+      try {
+        hideUserTyping();
+        addFileUserMessage(file, instruction);
+        input.value = "";
+        input.disabled = true;
+        if (sendButton) sendButton.disabled = true;
+        addLoadingMessage();
+        markApiChecking();
+
+        const base64Data = await fileToBase64(file);
+        const response = await fetch("/api/file-read", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            filename: file.name,
+            mime_type: file.type || "",
+            data_base64: base64Data,
+            message: instruction,
+            conversation_id: activeConversationId || "",
+          }),
+        });
+        const data = await response.json().catch(() => null);
+        if (!response.ok || !data || data.ok !== true) {
+          throw new Error(data?.error || `File processing failed (${response.status}).`);
+        }
+
+        removeLoadingMessages();
+        markApiOnline();
+
+        if (data.conversation_id) {
+          activeConversationId = String(data.conversation_id);
+          setStorageItem("activeConversationId", activeConversationId);
+        }
+
+        const storedQ = instruction || `Read and analyze the attached file: ${file.name}`;
+        const answerRow = addAssistantMessage(
+          data.answer,
+          `${storedQ}\n[Attached file: ${file.name}]`,
+          data.entry_id || "",
+          data.source || "",
+          [],
+          [],
+          true,
+        );
+
+        if (answerRow) {
+          const bubble = answerRow.querySelector(".assistant-bubble");
+          const meta = bubble?.querySelector(":scope > .message-meta");
+          if (bubble) {
+            const status = document.createElement("div");
+            status.className = "chatbot-file-status";
+            status.textContent = data.extracted_text_truncated
+              ? "File read successfully (shortened internally due to length)."
+              : "File read successfully.";
+            if (meta) bubble.insertBefore(status, meta);
+            else bubble.appendChild(status);
+          }
+        }
+
+        clearFile();
+        saveChatData();
+      } catch (error) {
+        console.error("File analysis error:", error);
+        removeLoadingMessages();
+        markApiOffline();
+        addErrorMessage(error?.message);
+        showToast(error?.message || "Could not read the selected file.", "error");
+      } finally {
+        fileRequestBusy = false;
+        requestInProgress = false;
+        input.disabled = false;
+        if (sendButton) sendButton.disabled = false;
+        input.focus();
+      }
+    },
+    true,
+  );
+}
+
+/* ============================================================
+   NAVIGATION & NEW CHAT
+   ============================================================ */
+
+function navigateToSection(item) {
+  const target = item?.dataset?.section;
+  if (!target) return;
+  const section = document.getElementById(target);
+  if (!section) return;
+
+  navItems.forEach((nav) => nav.classList.remove("active"));
+  item.classList.add("active");
+
+  sections.forEach((sec) => sec.classList.remove("active-section"));
+  section.classList.add("active-section");
+
+  if (target === "history-section") renderHistory();
+  if (target === "chat-section" && input && !input.disabled) input.focus();
+}
+
+function startNewChat() {
+  if (!chat) return;
+  if (activeRequestController) {
+    activeRequestController.abort();
+    activeRequestController = null;
+  }
+  requestInProgress = false;
+  removeLoadingMessages();
+  markApiChecking();
+
+  activeConversationId = null;
+  removeStorageItem("activeConversationId");
+  clearPreviewPane();
+
+  chat.innerHTML = WELCOME_HERO_HTML;
+  setStorageItem("chatData", chat.innerHTML);
+
+  if (input) {
+    input.value = "";
+    input.disabled = false;
+    input.focus();
+  }
+  const sendButton = form?.querySelector('button[type="submit"]');
+  if (sendButton) sendButton.disabled = false;
+
+  renderSidebarRecents();
+}
+
+navItems.forEach((item) => {
+  item.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (item.dataset.section === "chat-section") {
+      const hasUserMessages =
+        chat && chat.querySelectorAll(".message-row.user-row:not(.typing-indicator-row)").length > 0;
+      const isHistoryEmpty = readHistory().length === 0 && backendHistorySessions.length === 0;
+      navigateToSection(item);
+
+      if (hasUserMessages && isHistoryEmpty) {
+        startNewChat();
+      } else if (hasUserMessages) {
+        createConfirmDialog({
+          title: "Start a new chat?",
+          description: "This will clear the active chat view. Saved threads remain in Conversation History.",
+          confirmLabel: "New Chat",
+          onConfirm: startNewChat,
+        });
+      }
     } else {
-      hideTyping();
+      navigateToSection(item);
     }
   });
-
-  form.addEventListener("submit", () => {
-    hideTyping();
-  });
-})();
+});
 
 /* ============================================================
    EXPORT CONVERSATION HISTORY
-============================================================ */
-function confirmExportHistoryUI() {
-  const history = mergedHistoryItems();
-  
-  if (!history || !history.length) {
-    alert("No conversation history is currently available to export.");
-    return;
-  }
-
-  const overlay = document.createElement("div");
-  overlay.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:100000;backdrop-filter:blur(2px);";
-  
-  const box = document.createElement("div");
-  box.style.cssText = "background:var(--surface,#fff);padding:24px;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,0.2);width:90%;max-width:400px;border:1px solid var(--border,#e2e8f0);animation:fadeIn 0.2s ease-out; display:flex; flex-direction:column; max-height: 80vh;";
-  
-  const title = document.createElement("h3");
-  title.innerText = "Export Conversation History";
-  title.style.cssText = "margin:0 0 16px 0;font-size:18px;color:var(--text,#172033);font-weight:700;line-height:1.4;";
-  
-  const listContainer = document.createElement("div");
-  listContainer.style.cssText = "flex: 1; overflow-y: auto; margin-bottom: 16px; border: 1px solid var(--border); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px;";
-  
-  history.forEach((item, index) => {
-    const label = document.createElement("label");
-    label.style.cssText = "display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; color: var(--text); padding: 4px 0;";
-    
-    const cb = document.createElement("input");
-    cb.type = "checkbox";
-    cb.className = "export-checkbox";
-    cb.value = index;
-    cb.checked = false;
-    
-    const textSpan = document.createElement("span");
-    textSpan.style.cssText = "white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 300px;";
-    textSpan.innerText = item.title || item.question || `Conversation ${index + 1}`;
-    
-    label.appendChild(cb);
-    label.appendChild(textSpan);
-    listContainer.appendChild(label);
-  });
-
-  const btnRow = document.createElement("div");
-  btnRow.style.cssText = "display:flex;gap:12px;justify-content:flex-end;";
-  
-  const selectAllBtn = document.createElement("button");
-  selectAllBtn.innerText = "Select All";
-  selectAllBtn.style.cssText = "background:transparent;color:var(--primary);border:none;padding:10px 16px;border-radius:8px;font-weight:600;cursor:pointer; margin-right: auto;";
-  let allSelected = false;
-  selectAllBtn.onclick = () => {
-    allSelected = !allSelected;
-    box.querySelectorAll(".export-checkbox").forEach(cb => cb.checked = allSelected);
-    selectAllBtn.innerText = allSelected ? "Deselect All" : "Select All";
-  };
-
-  const cancelBtn = document.createElement("button");
-  cancelBtn.innerText = "Cancel";
-  cancelBtn.style.cssText = "background:var(--surface-soft,#f1f5f9);color:var(--text-light,#64748b);border:none;padding:10px 16px;border-radius:8px;font-weight:600;cursor:pointer;";
-  cancelBtn.onclick = () => overlay.remove();
-  
-  const exportBtn = document.createElement("button");
-  exportBtn.innerText = "Export as TXT";
-  exportBtn.style.cssText = "background:var(--primary);color:white;border:none;padding:10px 16px;border-radius:8px;font-weight:600;cursor:pointer;";
-  exportBtn.onclick = () => {
-    const selectedIndexes = Array.from(box.querySelectorAll(".export-checkbox"))
-                                 .filter(cb => cb.checked)
-                                 .map(cb => parseInt(cb.value, 10));
-    
-    if (selectedIndexes.length === 0) {
-      alert("Please select at least one conversation to export.");
-      return;
-    }
-    
-    const selectedHistory = selectedIndexes.map(idx => history[idx]);
-    generateAndDownloadExport(selectedHistory);
-    overlay.remove();
-  };
-  
-  btnRow.appendChild(selectAllBtn);
-  btnRow.appendChild(cancelBtn);
-  btnRow.appendChild(exportBtn);
-  
-  box.appendChild(title);
-  box.appendChild(listContainer);
-  box.appendChild(btnRow);
-  overlay.appendChild(box);
-  document.body.appendChild(overlay);
-}
+   ============================================================ */
 
 function generateAndDownloadExport(selectedHistory) {
   let txtContent = "CHATBOT CONVERSATION HISTORY\n========================================\n\n";
-  
+
   selectedHistory.forEach((conv, index) => {
     txtContent += `Conversation ${index + 1}\n`;
-    
-    let convDate = "Unknown Date";
-    let convTime = "";
-    if (conv.date) {
-      const parts = conv.date.split(", ");
-      if (parts.length === 2) {
-        convDate = `Date: ${parts[0]}`;
-        convTime = `\nTime: ${parts[1]}`;
-      } else {
-        convDate = `Date: ${conv.date}`;
-      }
-    } else {
-        if (conv.backendSession && conv.backendSession.updatedAt) {
-            const d = new Date(conv.backendSession.updatedAt);
-            convDate = `Date: ` + d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-            convTime = `\nTime: ` + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
-        }
-    }
-    
-    txtContent += `${convDate}${convTime}\n----------------------------------------\n\n`;
-    
+    txtContent += `Date: ${conv.date || "Unknown Date"}\n----------------------------------------\n\n`;
+
     const messages = [];
     if (conv._backend && conv.backendSession && Array.isArray(conv.backendSession.messages)) {
-      conv.backendSession.messages.forEach(m => {
+      conv.backendSession.messages.forEach((m) => {
         messages.push({ role: "USER", text: m.question || "" });
         messages.push({ role: "BOT", text: m.answer || "" });
       });
     } else if (conv.html) {
-      const parser = new DOMParser();
-      const doc = parser.parseFromString(sanitizeStoredHtml(conv.html), "text/html");
-      const rows = doc.querySelectorAll(".message-row");
-      rows.forEach(row => {
-        if (
-          row.classList.contains("welcome-state") ||
-          row.classList.contains("loading-message") ||
-          row.classList.contains("typing-indicator-row")
-        ) return;
+      const doc = new DOMParser().parseFromString(sanitizeStoredHtml(conv.html), "text/html");
+      doc.querySelectorAll(".message-row").forEach((row) => {
+        if (row.classList.contains("welcome-state") || row.classList.contains("loading-message")) return;
         const isUser = row.classList.contains("user-row");
         const bubble = row.querySelector(".bubble");
-        if (bubble) {
-          const clone = bubble.cloneNode(true);
-          clone.querySelectorAll(".message-meta, .user-edit-row, .message-actions, .reaction-actions, .user-reaction-actions, .user-edit-container, button, time, .typing-indicator").forEach(el => el.remove());
-          
-          clone.querySelectorAll("br").forEach(el => {
-            el.replaceWith(document.createTextNode("\n"));
-          });
-          clone.querySelectorAll("p, li").forEach(el => {
-            const separator = document.createTextNode(
-              el.tagName.toLowerCase() === "p" ? "\n\n" : "\n"
-            );
-            el.before(separator);
-            el.after(separator.cloneNode(true));
-          });
-          const text = clone.textContent
-            .replace(/\r\n?/g, "\n")
-            .replace(/\n[ \t]*\n(?:[ \t]*\n)+/g, "\n\n")
-            .trim();
-          if (text) {
-             messages.push({ role: isUser ? "USER" : "BOT", text: text });
-          }
-        }
+        if (!bubble) return;
+        const clone = bubble.cloneNode(true);
+        clone.querySelectorAll(".message-meta, .reaction-actions, .user-reaction-actions, button").forEach((el) => el.remove());
+        clone.querySelectorAll("br").forEach((el) => el.replaceWith(document.createTextNode("\n")));
+        const text = clone.textContent.trim();
+        if (text) messages.push({ role: isUser ? "USER" : "BOT", text });
       });
-    } else if (conv.question) {
-      messages.push({ role: "USER", text: conv.question });
-      if (conv.answer) {
-        messages.push({ role: "BOT", text: conv.answer });
-      }
     }
-    
-    messages.forEach(m => {
+
+    messages.forEach((m) => {
       txtContent += `${m.role}:\n${m.text}\n\n`;
     });
-    
-    txtContent += `========================================\n\n`;
+    txtContent += "========================================\n\n";
   });
-  
+
   const blob = new Blob([txtContent], { type: "text/plain;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `Chatbot_History_${new Date().toISOString().slice(0,10)}.txt`;
+  a.download = `Chatbot_History_${new Date().toISOString().slice(0, 10)}.txt`;
   document.body.appendChild(a);
   a.click();
-  document.body.removeChild(a);
+  a.remove();
   URL.revokeObjectURL(url);
 }
 
-(() => {
-  const exportBtn = document.getElementById("exportHistoryButtonUI");
-  if (exportBtn) {
-    exportBtn.addEventListener("click", () => {
-      if (exportBtn.disabled) {
-        alert("No conversation history is currently available to export.");
-        return;
-      }
-      confirmExportHistoryUI();
-    });
+function confirmExportHistoryUI() {
+  const history = mergedHistoryItems();
+  if (!history.length) {
+    showToast("No conversation history is available to export.", "normal");
+    return;
   }
-})();
+
+  const dialog = document.createElement("dialog");
+  dialog.className = "apple-dialog";
+  dialog.setAttribute("closedby", "any");
+  dialog.setAttribute("aria-labelledby", "exportDialogTitle");
+
+  const listHtml = history
+    .map((item, idx) => `
+      <label class="export-checklist-item">
+        <input type="checkbox" class="export-checkbox" value="${idx}" />
+        <span>${escapeHtml(item.title || item.question || `Conversation ${idx + 1}`)}</span>
+      </label>`)
+    .join("");
+
+  dialog.innerHTML = `
+    <div class="apple-dialog-surface">
+      <button type="button" class="kb-modal-close-btn" data-dialog-action="cancel" aria-label="Close dialog">&times;</button>
+      <h1 id="exportDialogTitle" class="dialog-title">Export Conversation History</h1>
+      <div class="export-checklist">${listHtml}</div>
+      <div class="kb-actions-group">
+        <button type="button" class="btn-secondary" id="exportSelectAllBtn">Select All</button>
+        <button type="button" class="btn-secondary" data-dialog-action="cancel">Cancel</button>
+        <button type="button" class="btn-primary" id="exportConfirmBtn">Export TXT</button>
+      </div>
+    </div>`;
+
+  attachLightDismissFallback(dialog);
+
+  let allSelected = false;
+  const selectAllBtn = dialog.querySelector("#exportSelectAllBtn");
+  selectAllBtn.addEventListener("click", () => {
+    allSelected = !allSelected;
+    dialog.querySelectorAll(".export-checkbox").forEach((cb) => {
+      cb.checked = allSelected;
+    });
+    selectAllBtn.textContent = allSelected ? "Deselect All" : "Select All";
+  });
+
+  dialog.querySelectorAll('[data-dialog-action="cancel"]').forEach((btn) => {
+    btn.addEventListener("click", () => dialog.close());
+  });
+
+  dialog.querySelector("#exportConfirmBtn").addEventListener("click", () => {
+    const selected = Array.from(dialog.querySelectorAll(".export-checkbox"))
+      .filter((cb) => cb.checked)
+      .map((cb) => history[Number.parseInt(cb.value, 10)])
+      .filter(Boolean);
+    if (!selected.length) {
+      showToast("Please select at least one conversation to export.", "error");
+      return;
+    }
+    generateAndDownloadExport(selected);
+    dialog.close();
+  });
+
+  dialog.addEventListener("close", () => dialog.remove());
+  document.body.appendChild(dialog);
+  dialog.showModal();
+}
 
 /* ============================================================
-   USER QUESTION EDITING MODULE
-============================================================ */
-(() => {
-  function handleUserMessageEdit(editBtn) {
-    if (!editBtn) return;
+   KNOWLEDGE BASE & ADMIN MODULE
+   ============================================================ */
 
-    const chatContainer = document.getElementById("chat");
-    if (!chatContainer || !chatContainer.contains(editBtn)) return;
+function getAdminToken() {
+  try {
+    return sessionStorage.getItem("chatbotAdminToken") || "";
+  } catch (_) {
+    return "";
+  }
+}
 
-    if (requestInProgress) {
-      alert("Please wait for the chatbot to finish responding before editing.");
+function setAdminToken(token) {
+  try {
+    if (token) sessionStorage.setItem("chatbotAdminToken", token);
+    else sessionStorage.removeItem("chatbotAdminToken");
+  } catch (_) {}
+}
+
+function getAdminHeaders() {
+  const token = getAdminToken();
+  return token ? { "X-Admin-Token": token } : {};
+}
+
+function applyAdminState() {
+  const unlocked = adminUnlocked === true;
+  const adminControls = document.getElementById("adminActionControls");
+  if (adminControls) adminControls.hidden = !unlocked;
+
+  const thActions = document.getElementById("thActions");
+  if (thActions) thActions.hidden = !unlocked;
+
+  const knowledgeSaveButton = document.getElementById("knowledgeSaveButton");
+  if (knowledgeSaveButton) knowledgeSaveButton.disabled = !unlocked;
+
+  const adminLoginButton = document.getElementById("adminLoginButton");
+  const adminPassword = document.getElementById("adminPassword");
+  if (adminLoginButton) adminLoginButton.hidden = unlocked;
+  if (adminPassword) adminPassword.disabled = unlocked;
+
+  renderPaginatedKnowledge();
+}
+
+function renderPaginatedKnowledge() {
+  const list = document.getElementById("knowledgeTableBody");
+  const countSpan = document.getElementById("knowledgeTotalCount");
+  const searchInput = document.getElementById("knowledgeSearch");
+  if (!list) return;
+
+  const query = (searchInput?.value || "").trim().toLowerCase();
+  const filtered = knowledgeItems
+    .map((item, index) => ({ item, index }))
+    .filter(({ item }) => {
+      if (!query) return true;
+      return (
+        String(item.question || "").toLowerCase().includes(query) ||
+        String(item.answer || "").toLowerCase().includes(query)
+      );
+    });
+
+  if (countSpan) countSpan.textContent = String(knowledgeItems.length);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / KB_ITEMS_PER_PAGE));
+  if (kbCurrentPage > totalPages) kbCurrentPage = totalPages;
+
+  const prevBtn = document.getElementById("kbPagePrev");
+  const nextBtn = document.getElementById("kbPageNext");
+  const currPageEl = document.getElementById("kbPageCurr");
+  if (prevBtn) prevBtn.disabled = kbCurrentPage <= 1;
+  if (nextBtn) nextBtn.disabled = kbCurrentPage >= totalPages;
+  if (currPageEl) currPageEl.textContent = String(kbCurrentPage);
+
+  const unlocked = adminUnlocked === true;
+  const colCount = unlocked ? 4 : 3;
+
+  if (!filtered.length) {
+    list.innerHTML = `<tr><td colspan="${colCount}" class="kb-table-status-cell">No FAQs match this filter.</td></tr>`;
+    return;
+  }
+
+  const startIndex = (kbCurrentPage - 1) * KB_ITEMS_PER_PAGE;
+  const paginated = filtered.slice(startIndex, startIndex + KB_ITEMS_PER_PAGE);
+
+  list.innerHTML = paginated
+    .map(({ item, index }, localIdx) => {
+      const displayNum = startIndex + localIdx + 1;
+      const actionTd = unlocked
+        ? `<td class="action-cell">
+             <div class="kb-row-actions">
+               <button class="knowledge-edit-btn" data-edit-index="${index}" title="Edit FAQ" aria-label="Edit FAQ ${displayNum}" type="button">${ICONS.pencil}</button>
+               <button class="knowledge-delete-btn" data-delete-index="${index}" title="Delete FAQ" aria-label="Delete FAQ ${displayNum}" type="button">${ICONS.trash}</button>
+             </div>
+           </td>`
+        : "";
+      return `
+        <tr>
+          <td>${displayNum}</td>
+          <td><strong>${escapeHtml(item.question)}</strong></td>
+          <td>${escapeHtml(item.answer)}</td>
+          ${actionTd}
+        </tr>`;
+    })
+    .join("");
+}
+
+function initKnowledgeAndAdmin() {
+  const knowledgeList = document.getElementById("knowledgeTableBody");
+  const questionInput = document.getElementById("knowledgeQuestion");
+  const answerInput = document.getElementById("knowledgeAnswer");
+  const saveButton = document.getElementById("knowledgeSaveButton");
+  const cancelButton = document.getElementById("knowledgeCancelButton");
+  const closeIconBtn = document.getElementById("knowledgeCloseIconBtn");
+  const formTitle = document.getElementById("knowledgeFormTitle");
+  const messageBox = document.getElementById("knowledgeMessage");
+  const statusSummary = document.getElementById("knowledgeStatusMessage");
+  const knowledgeModal = document.getElementById("knowledgeModal");
+  const addBtn = document.getElementById("addKnowledgeBtn");
+
+  const adminAuthModal = document.getElementById("adminAuthModal");
+  const adminPassword = document.getElementById("adminPassword");
+  const adminLoginButton = document.getElementById("adminLoginButton");
+  const adminLogoutButton = document.getElementById("adminLogoutButton");
+  const adminMessage = document.getElementById("adminAuthMessage");
+  const openAdminModalBtn = document.getElementById("openAdminModalBtn");
+  const mobileAdminModalBtn = document.getElementById("mobileAdminModalBtn");
+  const closeAdminAuthBtn = document.getElementById("closeAdminAuthBtn");
+
+  attachLightDismissFallback(knowledgeModal);
+  attachLightDismissFallback(adminAuthModal);
+
+  const setModalMessage = (text, type = "") => {
+    if (!messageBox) return;
+    messageBox.textContent = text;
+    messageBox.className = `knowledge-message ${type}`.trim();
+  };
+
+  const showAdminMessage = (text, type = "") => {
+    if (!adminMessage) return;
+    adminMessage.textContent = text;
+    adminMessage.className = `knowledge-message ${type}`.trim();
+    adminMessage.hidden = !text;
+  };
+
+  const resetKnowledgeForm = () => {
+    editingQuestion = "";
+    if (questionInput) questionInput.value = "";
+    if (answerInput) answerInput.value = "";
+    if (saveButton) saveButton.textContent = "Add Question";
+    if (formTitle) formTitle.textContent = "Add New Q&A";
+    setModalMessage("");
+  };
+
+  const openKnowledgeDialog = () => {
+    if (!adminUnlocked) {
+      showToast("Admin access required. Unlock Faculty & Staff Portal first.", "error");
+      return;
+    }
+    knowledgeModal?.showModal();
+    questionInput?.focus();
+  };
+
+  const closeKnowledgeDialog = () => {
+    knowledgeModal?.close();
+    resetKnowledgeForm();
+  };
+
+  const apiRequest = async (url, options = {}) => {
+    const response = await fetch(url, {
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        ...getAdminHeaders(),
+        ...(options.headers || {}),
+      },
+    });
+    const data = await response.json().catch(() => null);
+    if (!data) throw new Error("The server returned an invalid response.");
+    if (!response.ok || !data.ok) throw new Error(data.error || `Request failed (${response.status}).`);
+    return data;
+  };
+
+  const loadKnowledge = async () => {
+    if (knowledgeList) {
+      knowledgeList.innerHTML = `<tr><td colspan="3" class="kb-table-status-cell">Loading knowledge...</td></tr>`;
+    }
+    try {
+      const response = await fetch("/api/knowledge", { headers: { Accept: "application/json" } });
+      const data = await response.json();
+      if (!response.ok || !data.ok) throw new Error(data?.error || `Could not load FAQs (${response.status}).`);
+      knowledgeItems = Array.isArray(data.items) ? data.items : [];
+      renderPaginatedKnowledge();
+      if (statusSummary) statusSummary.textContent = `${knowledgeItems.length} verified entries loaded.`;
+    } catch (error) {
+      const msg = error?.message || "Could not load knowledge.";
+      if (knowledgeList) {
+        knowledgeList.innerHTML = `<tr><td colspan="3" class="kb-table-status-cell error">${escapeHtml(msg)}</td></tr>`;
+      }
+      if (statusSummary) statusSummary.textContent = msg;
+    }
+  };
+
+  addBtn?.addEventListener("click", () => {
+    resetKnowledgeForm();
+    openKnowledgeDialog();
+  });
+  cancelButton?.addEventListener("click", closeKnowledgeDialog);
+  closeIconBtn?.addEventListener("click", closeKnowledgeDialog);
+  knowledgeModal?.addEventListener("close", () => {
+    knowledgeModal.returnValue = "";
+    resetKnowledgeForm();
+  });
+
+  saveButton?.addEventListener("click", async () => {
+    if (!adminUnlocked) {
+      showToast("Admin access required.", "error");
+      return;
+    }
+    const question = questionInput?.value.trim() || "";
+    const answer = answerInput?.value.trim() || "";
+    if (!question || !answer) {
+      setModalMessage("Please enter both a question and an answer.", "error");
       return;
     }
 
-    const row = editBtn.closest(".user-row");
-    if (!row) return;
-    if (row.dataset.hasFileAttachment === "true") return;
-
-    const bubble = row.querySelector(".user-bubble");
-    if (!bubble) return;
-
-    // Already in edit mode?
-    if (bubble.querySelector(".user-edit-container")) return;
-
-    // If another bubble is in edit mode, cancel that one first
-    const existingEdit = chatContainer.querySelector(".user-edit-container");
-    if (existingEdit) {
-      const cancelExisting = existingEdit.querySelector(".user-edit-cancel-btn");
-      if (cancelExisting) cancelExisting.click();
-      else existingEdit.remove();
+    saveButton.disabled = true;
+    try {
+      if (editingQuestion) {
+        await apiRequest("/api/knowledge/update", {
+          method: "POST",
+          body: JSON.stringify({ old_question: editingQuestion, question, answer }),
+        });
+        showToast("Question and answer updated.", "success");
+      } else {
+        await apiRequest("/api/knowledge/add", {
+          method: "POST",
+          body: JSON.stringify({ question, answer }),
+        });
+        showToast("Question and answer added.", "success");
+      }
+      closeKnowledgeDialog();
+      await loadKnowledge();
+    } catch (error) {
+      setModalMessage(error?.message || "Could not save the entry.", "error");
+    } finally {
+      saveButton.disabled = false;
     }
+  });
 
-    // Extract current question text
-    let contentEl = bubble.querySelector(".user-message-content");
-    let currentText = "";
-    if (contentEl) {
-      const clone = contentEl.cloneNode(true);
-      clone.innerHTML = clone.innerHTML.replace(/<br\s*[\/]?>/gi, "\n");
-      currentText = clone.textContent.trim();
-    } else {
-      currentText = getCleanBubbleText(bubble);
-    }
-
-    row.dataset.originalQuestion = currentText;
-
-    // Hide viewing elements
-    if (contentEl) contentEl.style.display = "none";
-    const metaEl = bubble.querySelector(".message-meta");
-    if (metaEl) metaEl.style.display = "none";
-    const actionsEl = bubble.querySelector(".user-reaction-actions");
-    if (actionsEl) actionsEl.style.display = "none";
-    bubble.classList.add("is-editing");
-
-    // Create edit container
-    const editContainer = document.createElement("div");
-    editContainer.className = "user-edit-container";
-    editContainer.innerHTML = `
-      <textarea class="user-edit-textarea" rows="1" aria-label="Edit your question"></textarea>
-      <div class="user-edit-actions">
-        <button type="button" class="user-edit-cancel-btn">Cancel</button>
-        <button type="button" class="user-edit-save-btn">
-          <i data-lucide="send" style="width: 13px; height: 13px;"></i>
-          <span>Save &amp; Submit</span>
-        </button>
-      </div>
-    `;
-    bubble.appendChild(editContainer);
-    if (typeof lucide !== "undefined" && typeof lucide.createIcons === "function") {
-      lucide.createIcons();
-    }
-
-    const textarea = editContainer.querySelector(".user-edit-textarea");
-    textarea.value = currentText;
-
-    const autoResize = () => {
-      textarea.style.height = "auto";
-      textarea.style.height = Math.max(38, Math.min(textarea.scrollHeight, 260)) + "px";
-    };
-    textarea.addEventListener("input", autoResize);
-
-    setTimeout(() => {
-      textarea.focus();
-      textarea.setSelectionRange(textarea.value.length, textarea.value.length);
-      autoResize();
-    }, 20);
-
-    const cancelEdit = () => {
-      editContainer.remove();
-      bubble.classList.remove("is-editing");
-      if (contentEl) contentEl.style.display = "";
-      if (metaEl) metaEl.style.display = "";
-      if (actionsEl) actionsEl.style.display = "";
-    };
-
-    editContainer.querySelector(".user-edit-cancel-btn").addEventListener("click", cancelEdit);
-
-    const submitEdit = async () => {
-      if (requestInProgress) {
+  knowledgeList?.addEventListener("click", (event) => {
+    const editButton = event.target.closest("[data-edit-index]");
+    if (editButton) {
+      if (!adminUnlocked) {
+        showToast("Admin access required.", "error");
         return;
       }
+      const item = knowledgeItems[Number.parseInt(editButton.dataset.editIndex, 10)];
+      if (!item) return;
+      editingQuestion = item.question;
+      if (questionInput) questionInput.value = item.question;
+      if (answerInput) answerInput.value = item.answer;
+      if (saveButton) saveButton.textContent = "Update Question";
+      if (formTitle) formTitle.textContent = "Update Question & Answer";
+      setModalMessage("");
+      openKnowledgeDialog();
+      return;
+    }
 
-      const newText = textarea.value.trim();
-      if (!newText) {
-        textarea.focus();
-        return;
-      }
+    const deleteButton = event.target.closest("[data-delete-index]");
+    if (!deleteButton) return;
+    if (!adminUnlocked) {
+      showToast("Admin access required.", "error");
+      return;
+    }
 
-      if (newText === currentText) {
-        cancelEdit();
-        return;
-      }
+    const item = knowledgeItems[Number.parseInt(deleteButton.dataset.deleteIndex, 10)];
+    if (!item) return;
 
-      const originalContentHtml = contentEl ? contentEl.innerHTML : null;
-      const originalQuestion = row.dataset.question;
-      const originalTime = bubble.querySelector(".message-meta.timestamp span")?.textContent;
-      const laterRows = [];
-      let laterRow = row.nextElementSibling;
-      while (laterRow) {
-        laterRows.push(laterRow);
-        laterRow = laterRow.nextElementSibling;
-      }
-
-      // Exit edit UI
-      editContainer.remove();
-      bubble.classList.remove("is-editing");
-      const assistantRow = row.nextElementSibling;
-      const editedEntryId =
-        assistantRow && assistantRow.classList.contains("assistant-row")
-          ? assistantRow.dataset.entryId || ""
-          : "";
-
-      if (!contentEl) {
-        contentEl = document.createElement("div");
-        contentEl.className = "user-message-content";
-        if (metaEl) bubble.insertBefore(contentEl, metaEl);
-        else bubble.appendChild(contentEl);
-      }
-      contentEl.innerHTML = escapeHtml(newText).replace(/\n/g, "<br>");
-      contentEl.style.display = "";
-      row.dataset.question = newText;
-
-      const timeSpan = bubble.querySelector(".message-meta.timestamp span");
-      if (timeSpan) {
-        timeSpan.textContent = getCurrentTime();
-      }
-      if (metaEl) metaEl.style.display = "";
-      if (actionsEl) actionsEl.style.display = "";
-
-      // Remove all sibling rows after this row (subsequent responses/turns)
-      let next = row.nextElementSibling;
-      while (next) {
-        const toRemove = next;
-        next = next.nextElementSibling;
-        toRemove.remove();
-      }
-
-      saveChatData();
-
-      const restoreEditedTurn = () => {
-        const connectionErrorRow = chatContainer.querySelector(".connection-error-message");
-        if (originalContentHtml === null) {
-          contentEl?.remove();
-        } else if (contentEl) {
-          contentEl.innerHTML = originalContentHtml;
-          contentEl.style.display = "";
+    createConfirmDialog({
+      title: "Delete FAQ entry?",
+      description: item.question,
+      confirmLabel: "Delete",
+      danger: true,
+      onConfirm: async () => {
+        try {
+          await apiRequest("/api/knowledge/delete", {
+            method: "POST",
+            body: JSON.stringify({ question: item.question }),
+          });
+          showToast("FAQ entry deleted.", "success");
+          await loadKnowledge();
+        } catch (error) {
+          showToast(error?.message || "Could not delete entry.", "error");
         }
-        if (originalQuestion === undefined) delete row.dataset.question;
-        else row.dataset.question = originalQuestion;
-        if (originalTime !== undefined) {
-          const timeSpan = bubble.querySelector(".message-meta.timestamp span");
-          if (timeSpan) timeSpan.textContent = originalTime;
-        }
-        if (metaEl) metaEl.style.display = "";
-        if (actionsEl) actionsEl.style.display = "";
+      },
+    });
+  });
 
-        let remainingRow = row.nextElementSibling;
-        while (remainingRow) {
-          const toRemove = remainingRow;
-          remainingRow = remainingRow.nextElementSibling;
-          toRemove.remove();
-        }
-        laterRows.forEach((savedRow) => chatContainer.appendChild(savedRow));
-        if (connectionErrorRow && !laterRows.includes(connectionErrorRow)) {
-          chatContainer.appendChild(connectionErrorRow);
-        }
-        saveChatData();
-      };
+  document.getElementById("kbPagePrev")?.addEventListener("click", () => {
+    if (kbCurrentPage > 1) {
+      kbCurrentPage--;
+      renderPaginatedKnowledge();
+    }
+  });
+  document.getElementById("kbPageNext")?.addEventListener("click", () => {
+    kbCurrentPage++;
+    renderPaginatedKnowledge();
+  });
+  document.getElementById("knowledgeSearch")?.addEventListener("input", () => {
+    kbCurrentPage = 1;
+    renderPaginatedKnowledge();
+  });
 
-      // Trigger response generation
-      requestInProgress = true;
-      const sendButton = form ? form.querySelector('button[type="submit"]') : null;
-      if (input) input.disabled = true;
-      if (sendButton) sendButton.disabled = true;
+  const openAuthDialog = () => {
+    if (adminUnlocked) {
+      const kbNavBtn = document.querySelector('.nav-item[data-section="knowledge-section"]');
+      if (kbNavBtn) navigateToSection(kbNavBtn);
+      showToast("Faculty & Staff Portal is already unlocked.", "normal");
+      return;
+    }
+    showAdminMessage("");
+    adminPassword?.classList.remove("input-error");
+    adminAuthModal?.showModal();
+    adminPassword?.focus();
+  };
 
-      let responseGenerated = false;
-      try {
-        responseGenerated = await generateResponse(newText, { editedEntryId });
-      } catch (err) {
-        console.error("Error generating response after edit:", err);
-        addErrorMessage(newText, err?.message);
-      } finally {
-        requestInProgress = false;
-        if (input) {
-          input.disabled = false;
-          input.focus();
-        }
-        if (sendButton) sendButton.disabled = false;
-      }
-      if (!responseGenerated && row.isConnected && chatContainer.contains(row)) {
-        restoreEditedTurn();
-      }
-    };
+  async function login() {
+    const password = adminPassword?.value.trim() || "";
+    if (!password) {
+      showAdminMessage("Enter the admin password.", "error");
+      adminPassword?.classList.add("input-error");
+      adminPassword?.focus();
+      return;
+    }
+    adminPassword?.classList.remove("input-error");
+    if (adminLoginButton) adminLoginButton.disabled = true;
 
-    editContainer.querySelector(".user-edit-save-btn").addEventListener("click", submitEdit);
+    try {
+      const response = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ password }),
+      });
+      const data = await response.json();
+      if (response.status === 429) throw new Error(data?.error || "Too many attempts. Please try again later.");
+      if (!response.ok || !data.authenticated) throw new Error(data?.message || "Invalid admin password.");
 
-    textarea.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        cancelEdit();
-      } else if (e.key === "Enter" && !e.shiftKey) {
-        e.preventDefault();
-        submitEdit();
-      }
+      setAdminToken(data.token || "");
+      if (adminPassword) adminPassword.value = "";
+      adminUnlocked = true;
+      applyAdminState();
+      adminAuthModal?.close();
+
+      const kbNavBtn = document.querySelector('.nav-item[data-section="knowledge-section"]');
+      if (kbNavBtn) navigateToSection(kbNavBtn);
+      showToast("Faculty & Staff Portal unlocked.", "success");
+    } catch (error) {
+      adminUnlocked = false;
+      applyAdminState();
+      showAdminMessage(error?.message || "Admin login failed.", "error");
+      adminPassword?.classList.add("input-error");
+      adminPassword?.focus();
+    } finally {
+      if (adminLoginButton) adminLoginButton.disabled = false;
+    }
+  }
+
+  openAdminModalBtn?.addEventListener("click", openAuthDialog);
+  mobileAdminModalBtn?.addEventListener("click", openAuthDialog);
+  closeAdminAuthBtn?.addEventListener("click", () => adminAuthModal?.close());
+  adminLoginButton?.addEventListener("click", login);
+  adminPassword?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      login();
+    }
+  });
+  adminPassword?.addEventListener("input", () => {
+    adminPassword.classList.remove("input-error");
+    if (adminMessage && !adminMessage.hidden) showAdminMessage("");
+  });
+
+  adminLogoutButton?.addEventListener("click", () => {
+    const token = getAdminToken();
+    if (token) {
+      fetch("/api/admin/logout", {
+        method: "POST",
+        headers: { "X-Admin-Token": token },
+      }).catch(() => {});
+    }
+    adminUnlocked = false;
+    setAdminToken("");
+    applyAdminState();
+    showToast("Admin mode locked.", "normal");
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.ctrlKey && e.shiftKey && (e.key === "A" || e.key === "a")) {
+      e.preventDefault();
+      if (adminAuthModal?.open) adminAuthModal.close();
+      else openAuthDialog();
+    }
+  });
+
+  const toggleBtn = document.getElementById("toggleAdminPassword");
+  if (toggleBtn && adminPassword) {
+    toggleBtn.addEventListener("click", () => {
+      const show = adminPassword.type === "password";
+      adminPassword.type = show ? "text" : "password";
+      toggleBtn.innerHTML = show ? ICONS.eyeOff : ICONS.eye;
+      toggleBtn.setAttribute("aria-label", show ? "Hide password" : "Show password");
     });
   }
 
-  // Delegated click handler for user edit button
-  document.addEventListener("click", function (e) {
-    const editBtn = e.target.closest(".user-edit-btn");
-    if (editBtn) {
-      e.preventDefault();
-      handleUserMessageEdit(editBtn);
-    }
-  });
-})();
+  if (getAdminToken()) {
+    adminUnlocked = true;
+  }
+  applyAdminState();
+  loadKnowledge();
+}
 
 /* ============================================================
-   WELCOME SCREEN HANDLER
-============================================================ */
-(() => {
-  const dismissWelcomeScreen = () => {
-    const welcomeScreen = document.getElementById("entryWelcomeScreen");
-    if (!welcomeScreen) return;
-    welcomeScreen.style.opacity = '0';
-    welcomeScreen.style.pointerEvents = 'none';
-    welcomeScreen.style.transition = 'opacity 0.3s ease';
-    setTimeout(() => {
-      welcomeScreen.classList.add("hide");
-      if (welcomeScreen.parentNode) {
-        welcomeScreen.parentNode.removeChild(welcomeScreen);
-      }
-    }, 320);
-    
-    const input = document.getElementById("promptInput");
-    if (input) input.focus();
+   USER MESSAGE EDITING
+   ============================================================ */
+
+function handleUserMessageEdit(editBtn) {
+  if (!editBtn || !chat || !chat.contains(editBtn)) return;
+  if (requestInProgress) {
+    showToast("Please wait for the current response to finish before editing.", "normal");
+    return;
+  }
+
+  const row = editBtn.closest(".user-row");
+  if (!row || row.dataset.hasFileAttachment === "true") return;
+
+  const bubble = row.querySelector(".user-bubble");
+  if (!bubble || bubble.querySelector(".user-edit-container")) return;
+
+  const existingEdit = chat.querySelector(".user-edit-container .user-edit-cancel-btn");
+  existingEdit?.click();
+
+  let contentEl = bubble.querySelector(".user-message-content");
+  let currentText = "";
+  if (contentEl) {
+    const clone = contentEl.cloneNode(true);
+    clone.innerHTML = clone.innerHTML.replace(/<br\s*\/?>/gi, "\n");
+    currentText = clone.textContent.trim();
+  } else {
+    currentText = getCleanBubbleText(bubble);
+  }
+
+  if (contentEl) contentEl.style.display = "none";
+  const metaEl = bubble.querySelector(".message-meta");
+  const actionsEl = bubble.querySelector(".user-reaction-actions");
+  if (metaEl) metaEl.style.display = "none";
+  if (actionsEl) actionsEl.style.display = "none";
+  bubble.classList.add("is-editing");
+
+  const editContainer = document.createElement("div");
+  editContainer.className = "user-edit-container";
+  editContainer.innerHTML = `
+    <textarea class="user-edit-textarea" rows="1" aria-label="Edit your question"></textarea>
+    <div class="user-edit-actions">
+      <button type="button" class="user-edit-cancel-btn">Cancel</button>
+      <button type="button" class="user-edit-save-btn">${ICONS.send}<span>Save &amp; Submit</span></button>
+    </div>`;
+  bubble.appendChild(editContainer);
+
+  const textarea = editContainer.querySelector(".user-edit-textarea");
+  textarea.value = currentText;
+  const autoResize = () => {
+    textarea.style.height = "auto";
+    textarea.style.height = `${Math.max(44, Math.min(textarea.scrollHeight, 240))}px`;
+  };
+  textarea.addEventListener("input", autoResize);
+  window.setTimeout(() => {
+    textarea.focus();
+    textarea.setSelectionRange(textarea.value.length, textarea.value.length);
+    autoResize();
+  }, 20);
+
+  const cancelEdit = () => {
+    editContainer.remove();
+    bubble.classList.remove("is-editing");
+    if (contentEl) contentEl.style.display = "";
+    if (metaEl) metaEl.style.display = "";
+    if (actionsEl) actionsEl.style.display = "";
   };
 
-  const enterBtn = document.getElementById("enterChatbotButton");
-  if (enterBtn) {
-    enterBtn.addEventListener("click", dismissWelcomeScreen);
-  }
-  document.addEventListener("click", (e) => {
-    if (e.target.closest("#enterChatbotButton")) {
-      dismissWelcomeScreen();
+  editContainer.querySelector(".user-edit-cancel-btn").addEventListener("click", cancelEdit);
+
+  const submitEdit = async () => {
+    if (requestInProgress) return;
+    const newText = textarea.value.trim();
+    if (!newText) {
+      textarea.focus();
+      return;
+    }
+    if (newText === currentText) {
+      cancelEdit();
+      return;
+    }
+
+    const originalContentHtml = contentEl ? contentEl.innerHTML : null;
+    const originalQuestion = row.dataset.question;
+    const originalTime = bubble.querySelector(".message-meta.timestamp span")?.textContent;
+    const laterRows = [];
+    let laterRow = row.nextElementSibling;
+    while (laterRow) {
+      laterRows.push(laterRow);
+      laterRow = laterRow.nextElementSibling;
+    }
+
+    const assistantRow = row.nextElementSibling;
+    const editedEntryId =
+      assistantRow?.classList.contains("assistant-row") ? assistantRow.dataset.entryId || "" : "";
+
+    editContainer.remove();
+    bubble.classList.remove("is-editing");
+
+    if (!contentEl) {
+      contentEl = document.createElement("div");
+      contentEl.className = "user-message-content";
+      if (metaEl) bubble.insertBefore(contentEl, metaEl);
+      else bubble.appendChild(contentEl);
+    }
+    contentEl.innerHTML = escapeHtml(newText).replace(/\n/g, "<br>");
+    contentEl.style.display = "";
+    row.dataset.question = newText;
+
+    const timeSpan = bubble.querySelector(".message-meta.timestamp span");
+    if (timeSpan) timeSpan.textContent = getCurrentTime();
+    if (metaEl) metaEl.style.display = "";
+    if (actionsEl) actionsEl.style.display = "";
+
+    let next = row.nextElementSibling;
+    while (next) {
+      const toRemove = next;
+      next = next.nextElementSibling;
+      toRemove.remove();
+    }
+    saveChatData();
+
+    requestInProgress = true;
+    const sendButton = form?.querySelector('button[type="submit"]');
+    if (input) input.disabled = true;
+    if (sendButton) sendButton.disabled = true;
+
+    let ok = false;
+    try {
+      ok = await generateResponse(newText, { editedEntryId });
+    } finally {
+      requestInProgress = false;
+      if (input) {
+        input.disabled = false;
+        input.focus();
+      }
+      if (sendButton) sendButton.disabled = false;
+    }
+
+    if (!ok && row.isConnected && chat.contains(row)) {
+      if (originalContentHtml !== null && contentEl) {
+        contentEl.innerHTML = originalContentHtml;
+      }
+      if (originalQuestion === undefined) delete row.dataset.question;
+      else row.dataset.question = originalQuestion;
+      if (originalTime !== undefined && timeSpan) timeSpan.textContent = originalTime;
+      let rem = row.nextElementSibling;
+      while (rem) {
+        const toRem = rem;
+        rem = rem.nextElementSibling;
+        toRem.remove();
+      }
+      laterRows.forEach((savedRow) => chat.appendChild(savedRow));
+      saveChatData();
+    }
+  };
+
+  editContainer.querySelector(".user-edit-save-btn").addEventListener("click", submitEdit);
+  textarea.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      cancelEdit();
+    } else if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      submitEdit();
     }
   });
-})();
+}
+
+/* ============================================================
+   THEME MANAGEMENT (Light Apple Default + Dark Override)
+   ============================================================ */
+
+function applyTheme(isDark) {
+  document.body.classList.toggle("dark-mode", isDark);
+  const metaScheme = document.querySelector('meta[name="color-scheme"]');
+  if (metaScheme) metaScheme.content = isDark ? "dark" : "light";
+
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeColorMeta) themeColorMeta.content = isDark ? "#000000" : "#F5F5F7";
+
+  const globalThemeBtn = document.getElementById("globalThemeToggleBtn");
+  if (globalThemeBtn) {
+    globalThemeBtn.setAttribute("aria-pressed", String(isDark));
+    globalThemeBtn.setAttribute("aria-label", isDark ? "Switch to Light Mode" : "Switch to Dark Mode");
+    globalThemeBtn.innerHTML = isDark
+      ? `${ICONS.sun}<span>Light Mode</span>`
+      : `${ICONS.moon}<span>Dark Mode</span>`;
+  }
+}
+
+function loadSettings() {
+  let saved = {};
+  try {
+    saved = JSON.parse(getStorageItem("chatbotSettings") || "{}");
+  } catch (_) {}
+  applyTheme(Boolean(saved.darkMode));
+}
+
+/* ============================================================
+   GLOBAL EVENT LISTENERS & INITIALIZATION
+   ============================================================ */
+
+if (form && input) {
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (requestInProgress) return;
+    const value = input.value.trim();
+    if (!value) {
+      input.focus();
+      return;
+    }
+
+    requestInProgress = true;
+    const sendButton = form.querySelector('button[type="submit"]');
+    try {
+      addUserMessage(value);
+      input.value = "";
+      input.disabled = true;
+      if (sendButton) sendButton.disabled = true;
+      await generateResponse(value);
+    } finally {
+      requestInProgress = false;
+      input.disabled = false;
+      if (sendButton) sendButton.disabled = false;
+      input.focus();
+    }
+  });
+
+  input.addEventListener("input", () => {
+    if (!chat) return;
+    if (input.value.trim().length > 0) {
+      if (!userTypingRow) {
+        userTypingRow = document.createElement("div");
+        userTypingRow.className = "message-row user-row typing-indicator-row";
+        userTypingRow.innerHTML = `<div class="typing-indicator-text">Typing...</div>`;
+      }
+      if (!userTypingRow.isConnected) {
+        const wasNearBottom = chat.scrollHeight - chat.scrollTop - chat.clientHeight < 150;
+        chat.appendChild(userTypingRow);
+        if (wasNearBottom) chat.scrollTop = chat.scrollHeight;
+      }
+    } else {
+      hideUserTyping();
+    }
+  });
+}
+
+document.addEventListener("click", (event) => {
+  if (!(event.target instanceof Element)) return;
+
+  const recentBtn = event.target.closest(".sidebar-recent-item[data-history-id]");
+  if (recentBtn) {
+    event.preventDefault();
+    openConversationFromHistory(recentBtn.dataset.historyId);
+    return;
+  }
+
+  const deleteHistoryBtn = event.target.closest(".delete-history-btn[data-history-id]");
+  if (deleteHistoryBtn) {
+    event.preventDefault();
+    deleteHistoryConversation(deleteHistoryBtn.dataset.historyId);
+    return;
+  }
+
+  const historyTrigger = event.target.closest(".history-item-trigger[data-history-id]");
+  if (historyTrigger) {
+    event.preventDefault();
+    openPreviewFromHistory(historyTrigger.dataset.historyId);
+    return;
+  }
+
+  if (event.target.closest("#historyPreviewLoadBtn")) {
+    const id = event.target.closest("#historyPreviewLoadBtn")?.dataset.historyId;
+    if (id) openConversationFromHistory(id);
+    return;
+  }
+
+  const refreshBtn = event.target.closest(".chatbot-refresh-btn");
+  if (refreshBtn) {
+    const row = refreshBtn.closest(".assistant-row");
+    if (row) refreshAnswer(row, refreshBtn);
+    return;
+  }
+
+  const editBtn = event.target.closest(".user-edit-btn");
+  if (editBtn) {
+    event.preventDefault();
+    handleUserMessageEdit(editBtn);
+    return;
+  }
+
+  const copyBtn = event.target.closest(".copy-btn");
+  if (copyBtn) {
+    const assistantBubble = copyBtn.closest(".assistant-bubble");
+    const userBubble = copyBtn.closest(".user-bubble");
+    let textToCopy = "";
+    if (assistantBubble) {
+      textToCopy = assistantBubble.querySelector(".assistant-content")?.textContent.trim() || "";
+    } else if (userBubble) {
+      const content = userBubble.querySelector(".user-message-content");
+      if (content) {
+        const clone = content.cloneNode(true);
+        clone.innerHTML = clone.innerHTML.replace(/<br\s*\/?>/gi, "\n");
+        textToCopy = clone.textContent.trim();
+      } else {
+        textToCopy = getCleanBubbleText(userBubble);
+      }
+    }
+    if (textToCopy && navigator.clipboard) {
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        copyBtn.innerHTML = ICONS.check;
+        window.setTimeout(() => {
+          if (copyBtn.isConnected) copyBtn.innerHTML = ICONS.copy;
+        }, 1800);
+      }).catch(() => {});
+    }
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
+  const target = event.target instanceof Element ? event.target : document.activeElement;
+  if (
+    target &&
+    (target.matches("input, textarea, select") ||
+      target.isContentEditable ||
+      document.querySelector("dialog[open]"))
+  ) {
+    return;
+  }
+  event.preventDefault();
+  if (input && !input.disabled) input.focus();
+});
+
+clearHistoryButton?.addEventListener("click", (e) => {
+  e.preventDefault();
+  if (!mergedHistoryItems().length && !chat?.querySelector(".user-bubble")) {
+    showToast("No conversation history is currently present.", "normal");
+    return;
+  }
+  createConfirmDialog({
+    title: "Clear all conversation history?",
+    description: "This removes saved conversations from the active workspace.",
+    confirmLabel: "Clear All",
+    danger: true,
+    onConfirm: executeClearAllHistory,
+  });
+});
+
+document.getElementById("exportHistoryButtonUI")?.addEventListener("click", () => {
+  confirmExportHistoryUI();
+});
+
+document.getElementById("historySearchInput")?.addEventListener("input", filterHistoryItems);
+
+document.getElementById("globalThemeToggleBtn")?.addEventListener("click", (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+  const nextDark = !document.body.classList.contains("dark-mode");
+  applyTheme(nextDark);
+  setStorageItem("chatbotSettings", JSON.stringify({ darkMode: nextDark }));
+});
+
+window.addEventListener("storage", (e) => {
+  if (e.key === "chatbotSettings") {
+    loadSettings();
+  }
+});
+
+const engineModeSelect = document.getElementById("engineModeSelect");
+const engineStatusPill = document.getElementById("engineStatusPill");
+const engineStatusText = document.getElementById("engineStatusText");
+if (engineModeSelect && engineStatusPill && engineStatusText) {
+  engineModeSelect.addEventListener("change", () => {
+    const mode = engineModeSelect.value;
+    const label =
+      mode === "offline"
+        ? "Offline Core"
+        : mode === "web"
+          ? "Web Search AI"
+          : "Hybrid Active";
+    engineStatusPill.className = `engine-status-pill ${mode}`;
+    engineStatusPill.title = label;
+    engineStatusText.textContent = label;
+  });
+}
+
+exitBtn?.addEventListener("click", () => {
+  createConfirmDialog({
+    title: "Exit Chatbot Assistant?",
+    description: "You can return to the workspace at any time.",
+    confirmLabel: "Exit",
+    danger: true,
+    onConfirm: () => {
+      const overlay = document.createElement("div");
+      overlay.style.cssText =
+        "position:fixed;inset:0;z-index:999999;display:flex;align-items:center;justify-content:center;background:var(--bg-main);padding:20px;";
+      overlay.innerHTML = `
+        <div style="text-align:center;color:var(--text-primary);background:var(--surface-container);border:1px solid var(--border);border-radius:11px;padding:37px;max-width:420px;width:100%;">
+          <h1 style="font-family:var(--font-display);font-size:28px;font-weight:600;margin-bottom:8px;">Session Ended</h1>
+          <p style="color:var(--text-muted);font-size:15px;margin-bottom:24px;">Thank you for using CTC Chatbot Assistant.</p>
+          <button id="exitReloadBtn" type="button" class="btn-primary">Return to Chat</button>
+        </div>`;
+      document.body.appendChild(overlay);
+      overlay.querySelector("#exitReloadBtn")?.addEventListener("click", () => window.location.reload());
+      const shell = document.querySelector(".app-shell");
+      if (shell) shell.style.display = "none";
+    },
+  });
+});
+
+document.getElementById("enterChatbotButton")?.addEventListener("click", () => {
+  const welcomeScreen = document.getElementById("entryWelcomeScreen");
+  if (!welcomeScreen) return;
+  welcomeScreen.classList.add("hide");
+  window.setTimeout(() => welcomeScreen.remove(), 300);
+  if (input && !input.disabled) input.focus();
+});
+
+window.addEventListener("beforeunload", () => {
+  if (activeRequestController) {
+    try {
+      activeRequestController.abort();
+    } catch (_) {}
+    activeRequestController = null;
+  }
+});
+
+window.addEventListener("offline", markApiOffline);
+window.addEventListener("online", markApiChecking);
+
+function initializeChatbot() {
+  markApiChecking();
+  loadSettings();
+  loadChatData();
+  renderHistory();
+  if (chat && !chat.querySelector(".message-row")) {
+    restoreChatWelcomeState();
+  }
+  repairChatAvatars(document);
+  initFileAttachment();
+  initKnowledgeAndAdmin();
+  loadBackendHistory();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initializeChatbot, { once: true });
+} else {
+  initializeChatbot();
+}
