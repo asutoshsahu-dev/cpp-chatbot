@@ -779,6 +779,7 @@ std::string extractDocxText(
     std::string &error)
 {
 #if !defined(_WIN32)
+    (void)docxBytes;
     error = "DOCX reading in this version requires Windows.";
     return "";
 #else
@@ -2491,7 +2492,7 @@ int main()
                 if (origin.rfind(prefix + ":", 0) == 0)
                 {
                     std::string portPart = origin.substr(prefix.length() + 1);
-                    return !portPart.empty() && std::all_of(portPart.begin(), portPart.end(), ::isdigit);
+                    return !portPart.empty() && std::all_of(portPart.begin(), portPart.end(), [](unsigned char ch) { return std::isdigit(ch) != 0; });
                 }
                 return false;
             };
