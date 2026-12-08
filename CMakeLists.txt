@@ -1,0 +1,27 @@
+cmake_minimum_required(VERSION 3.16)
+project(cpp_chatbot VERSION 1.1.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+find_package(Threads REQUIRED)
+find_package(CURL REQUIRED)
+
+add_executable(chatbot_server Source/chatbot.cpp)
+target_include_directories(chatbot_server PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Source")
+target_link_libraries(chatbot_server PRIVATE Threads::Threads CURL::libcurl)
+if(WIN32)
+    target_link_libraries(chatbot_server PRIVATE ws2_32)
+endif()
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(chatbot_server PRIVATE -Wall -Wextra)
+endif()
+
+enable_testing()
+add_executable(chatbot_tests tests/test_chatbot.cpp)
+target_include_directories(chatbot_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Source")
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(chatbot_tests PRIVATE -Wall -Wextra -Werror)
+endif()
+add_test(NAME ChatbotCoreTests COMMAND chatbot_tests)

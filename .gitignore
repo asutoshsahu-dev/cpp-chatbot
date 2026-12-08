@@ -7,5 +7,7 @@ Source/.env.*
 *.bak
 *.old.exe
 *_old.exe
+*.exe
+build/
 Docs/
 Notice/

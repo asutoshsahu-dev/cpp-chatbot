@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test-linux:
+    name: C++17 Build & Unit Tests (Ubuntu)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install libcurl development headers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake g++ libcurl4-openssl-dev
+      - name: Configure CMake
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build server and unit tests
+        run: cmake --build build --parallel
+      - name: Run CTest unit tests
+        run: ctest --test-dir build --output-on-failure
+      - name: Verify strict zero-warning server syntax
+        run: g++ -std=c++17 -fsyntax-only -Wall -Wextra -Werror -ISource Source/chatbot.cpp
