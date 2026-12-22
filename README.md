@@ -1,11 +1,15 @@
 # ChatBot Assistant — C++17 Hybrid Local-RAG & Cloud AI Server
 
-[![CI](https://github.com/asutoshsahu-dev/cpp-chatbot/actions/workflows/ci.yml/badge.svg)](https://github.com/asutoshsahu-dev/cpp-chatbot/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-cpp--chatbot.vercel.app-0071E3?logo=vercel&logoColor=white)](https://cpp-chatbot.vercel.app)
+[![CI](https://github.com/asutoshsahuofficial-png/cpp-chatbot/actions/workflows/ci.yml/badge.svg)](https://github.com/asutoshsahuofficial-png/cpp-chatbot/actions/workflows/ci.yml)
 [![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C)](#technology-stack)
 [![Security](https://img.shields.io/badge/Security-Threat%20Model-green)](SECURITY.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-A multithreaded **C++17 HTTP server (`cpp-httplib` + `libcurl` + `nlohmann/json`)** paired with a zero-framework SPA web frontend combining **sub-5 ms deterministic local knowledge retrieval**, **Groq Cloud LLM/Vision inference**, **hardened security middleware**, and **offline-resilient document/conversation persistence**.
+> **🌐 Try It Live:** **[https://cpp-chatbot.vercel.app](https://cpp-chatbot.vercel.app)**  
+> Deployed on **Vercel Container Runtime** (`Dockerfile.vercel`) running the real C++17 server on Linux with stateless browser-local chat privacy, Groq AI, Linux `libzip` `.docx` extraction, and **297 verified Campus FAQs** synced with [`creativecollege.in`](https://creativecollege.in/) and AICTE EoA 2026–27 (read-only demo, 3 MB upload limit on cloud).
+
+A multithreaded **C++17 HTTP server (`cpp-httplib` + `libcurl` + `nlohmann/json`)** created by **Asutosh Sahu**, paired with a zero-framework SPA web frontend combining **sub-5 ms deterministic local knowledge retrieval**, **Groq Cloud LLM/Vision inference**, **hardened security middleware**, and **offline-resilient document/conversation persistence**.
 
 ---
 
@@ -81,13 +85,15 @@ sequenceDiagram
 cpp-chatbot/
 ├── .github/workflows/ci.yml       # Ubuntu Linux CMake + CTest + zero-warning g++ CI pipeline
 ├── CMakeLists.txt                 # Cross-platform build for server executable & unit test binary
+├── Dockerfile.vercel              # Multi-stage Linux build for Vercel Container Runtime (runs C++ tests + libzip)
+├── .dockerignore                  # Excludes secrets, binaries, git metadata & local docs from container context
 ├── Source/
 │   ├── chatbot_core.hpp           # Extracted pure C++17 RAG retrieval, crypto/base64, sanitize & atomic I/O
 │   ├── chatbot.cpp                # Multithreaded cpp-httplib HTTP server, libcurl Groq client & DOCX runner
 │   ├── httplib.h / json.hpp       # Header-only cpp-httplib (v0.69.0) & nlohmann/json (v3.12.0)
 │   ├── index.html / style.css / script.js
 │   ├── vendor/                    # Locally bundled Marked, Highlight.js, and DOMPurify (zero CDN leaks)
-│   ├── knowledge.json             # Local institutional & technical FAQ dataset
+│   ├── knowledge.json             # 297 verified institutional & technical FAQs (creativecollege.in + EoA 2026–27)
 │   ├── .env.example               # Template for local GROQ_API_KEY, ADMIN_PASSWORD, and PORT
 │   ├── build_updated.bat / run_updated.bat
 │   └── README.md                  # Source directory reference
@@ -148,7 +154,7 @@ g++ -std=c++17 -Wall -Wextra -Werror -ISource tests/test_chatbot.cpp -o chatbot_
 | Method | Endpoint | Access | Purpose |
 | :--- | :--- | :--- | :--- |
 | `POST` | `/api/chat` | Rate-limited | Hybrid conversational endpoint (local RAG match + Groq fallback) |
-| `POST` | `/api/file-read` | Rate-limited | Upload and extract `.txt`, `.docx` (Windows), or image payloads (`<= 15 MiB`) |
+| `POST` | `/api/file-read` | Rate-limited | Upload and extract `.txt`, `.docx` (Windows PowerShell or Linux `libzip`), or image payloads (`<= 15 MiB` local, `<= 3 MiB` Vercel) |
 | `POST` | `/api/refresh` | Rate-limited | Regenerate a response turn using cached conversation/file context |
 | `GET` | `/api/history` | Public | Fetch active conversation sessions from RAM/disk cache |
 | `POST` | `/api/history/clear` | Admin Token | Clear stored chat history atomically |
@@ -164,9 +170,17 @@ g++ -std=c++17 -Wall -Wextra -Werror -ISource tests/test_chatbot.cpp -o chatbot_
 
 ## Known Limitations & Roadmap
 
-- **Windows-Coupled `.docx` Extraction:** `extractDocxText` delegates ZIP + XML parsing to an isolated PowerShell `.NET ZipArchive` subprocess (`$xml.XmlResolver = $null`, `50 MiB` uncompressed limit); Linux/macOS server builds return an explicit unsupported notice until replaced with an embedded ZIP/XML library (`miniz` + lightweight XML parser).
+- **Cloud Demo Constraints (Vercel):** Runs in `STATELESS_MODE=1` (browser-local history only for cross-visitor privacy, read-only FAQ store, 3 MB upload cap under Vercel's 4.5 MB request body limit) and scales to zero when idle. Adding external persistence (Postgres/Turso/Redis) and Blob uploads would remove those demo constraints.
 - **Further Modular Decomposition:** Core pure functions (`Source/chatbot_core.hpp`) are separated and unit-tested, while HTTP routing (`Source/chatbot.cpp`) and frontend UI (`Source/script.js`) can be further split into per-domain modules cleanly over time.
 - **Live Cloud End-to-End Tests:** CI verifies core C++ logic, security primitives, atomic writes, and zero-warning server builds offline; live Groq API HTTP integration relies on external credentials.
+
+---
+
+## Live Links & Author
+
+- **Live Demo:** [https://cpp-chatbot.vercel.app](https://cpp-chatbot.vercel.app)
+- **College Portal (RAG Source):** [https://creativecollege.in](https://creativecollege.in)
+- **Developer:** Asutosh Sahu (Creative Techno College, Angul — UG: Utkal University | PG MBA/MCA: BPUT, Bhubaneswar)
 
 ---
 

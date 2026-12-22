@@ -46,6 +46,52 @@ let selectedFile = null;
 let fileRequestBusy = false;
 let refreshRequestBusy = false;
 let userTypingRow = null;
+let maxUploadBytes = 15 * 1024 * 1024;
+let statelessMode = false;
+
+function formatUploadLimitLabel(bytes) {
+  const mb = bytes / (1024 * 1024);
+  return Number.isInteger(mb) ? `${mb} MB` : `${mb.toFixed(1)} MB`;
+}
+
+async function loadServerConfig() {
+  try {
+    const response = await fetch("/api/rag/status", { headers: { Accept: "application/json" } });
+    if (!response.ok) return;
+    const data = await response.json();
+    if (data && typeof data.max_upload_bytes === "number" && data.max_upload_bytes > 0) {
+      maxUploadBytes = data.max_upload_bytes;
+    }
+    if (data && typeof data.stateless_mode === "boolean") {
+      statelessMode = data.stateless_mode;
+    }
+  } catch (error) {
+    console.warn("Server config check skipped:", error);
+  }
+}
+
+function collectConversationHistory(editedEntryId = "") {
+  if (!chat) return [];
+  const rows = chat.querySelectorAll(".message-row.assistant-row[data-question]");
+  const records = [];
+  for (const row of rows) {
+    if (row.classList.contains("loading-message") || row.classList.contains("connection-error-message")) {
+      continue;
+    }
+    if (editedEntryId && String(row.dataset.entryId || "") === String(editedEntryId)) {
+      break;
+    }
+    const question = String(row.dataset.question || "").trim();
+    const answer = String(row.querySelector(".assistant-content")?.innerText || "").trim();
+    if (question && answer) {
+      records.push({
+        question: question.slice(0, 4000),
+        answer: answer.slice(0, 4000),
+      });
+    }
+  }
+  return records.slice(-10);
+}
 
 /* ============================================================
    STORAGE & SAFE UTILITIES
@@ -1173,6 +1219,7 @@ async function generateResponse(message, options = {}) {
         conversation_id: activeConversationId || "",
         edited_entry_id: options.editedEntryId || "",
         mode: document.getElementById("engineModeSelect")?.value || "auto",
+        history: collectConversationHistory(options.editedEntryId || ""),
       }),
       signal: controller.signal,
     });
@@ -1306,7 +1353,6 @@ function initFileAttachment() {
   const filePill = document.getElementById("hardcodedFilePill");
   if (!fileInput || !attachButton || !filePill || !form || !input) return;
 
-  const MAX_FILE_SIZE = 15 * 1024 * 1024;
   const SUPPORTED_EXTENSIONS = new Set([".txt", ".docx", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp"]);
 
   const getExtension = (name) => {
@@ -1362,9 +1408,9 @@ function initFileAttachment() {
       showToast("The selected file is empty.", "error");
       return;
     }
-    if (file.size > MAX_FILE_SIZE) {
+    if (file.size > maxUploadBytes) {
       clearFile();
-      showToast("File is too large. Maximum allowed size is 15 MB.", "error");
+      showToast(`File is too large. Maximum allowed size is ${formatUploadLimitLabel(maxUploadBytes)}.`, "error");
       return;
     }
     setFile(file);
@@ -1448,6 +1494,9 @@ function initFileAttachment() {
           }),
         });
         const data = await response.json().catch(() => null);
+        if (response.status === 413) {
+          throw new Error(`File is too large for the cloud deployment (maximum ${formatUploadLimitLabel(maxUploadBytes)}).`);
+        }
         if (!response.ok || !data || data.ok !== true) {
           throw new Error(data?.error || `File processing failed (${response.status}).`);
         }
@@ -2557,7 +2606,9 @@ function initializeChatbot() {
   repairChatAvatars(document);
   initFileAttachment();
   initKnowledgeAndAdmin();
-  loadBackendHistory();
+  loadServerConfig().then(() => {
+    if (!statelessMode) loadBackendHistory();
+  });
 }
 
 if (document.readyState === "loading") {

@@ -25,7 +25,10 @@
 #endif
 
 #include <algorithm>
+#include <atomic>
 #include <chrono>
+#include <cmath>
+#include <csignal>
 #include <cstdint>
 #include <cctype>
 #include <cstdlib>
@@ -43,10 +46,14 @@
 #include <sstream>
 #include <string>
 #include <system_error>
+#include <thread>
 #include <unordered_map>
 #include <utility>
 #include <vector>
 #include <curl/curl.h>
+#if !defined(_WIN32) && defined(ENABLE_LIBZIP)
+#include <zip.h>
+#endif
 
 #include "httplib.h"
 #include "json.hpp"
@@ -147,6 +154,13 @@ std::vector<KnowledgeItem> defaultKnowledgeItems()
         {"what is file handling", "File handling means creating, reading, writing, and updating data stored in files."}};
 }
 
+// Forward declaration for runtime stateless flag (defined with config globals below)
+extern bool g_statelessMode;
+
+// In-memory cache for Knowledge Base
+static std::vector<KnowledgeItem> g_cachedKnowledge;
+static bool g_knowledgeCacheValid = false;
+
 void ensureKnowledgeFile()
 {
     std::lock_guard<std::mutex> lock(knowledgeMutex);
@@ -155,6 +169,16 @@ void ensureKnowledgeFile()
     if (existing.is_open())
     {
         existing.close();
+        return;
+    }
+
+    if (g_statelessMode)
+    {
+        if (!g_knowledgeCacheValid)
+        {
+            g_cachedKnowledge = defaultKnowledgeItems();
+            g_knowledgeCacheValid = true;
+        }
         return;
     }
 
@@ -172,10 +196,6 @@ void ensureKnowledgeFile()
     }
     file << arr.dump(4);
 }
-
-// In-memory cache for Knowledge Base
-static std::vector<KnowledgeItem> g_cachedKnowledge;
-static bool g_knowledgeCacheValid = false;
 
 std::vector<KnowledgeItem> readKnowledgeItemsUnlocked()
 {
@@ -400,6 +420,123 @@ const std::size_t MAX_REFRESH_CONTEXTS = 50;
 std::string currentApiKey = "";
 std::string currentAdminPassword = "admin";
 int currentPort = 8080;
+std::string g_bindHost = "127.0.0.1";
+bool g_trustProxy = false;
+bool g_statelessMode = false;
+std::size_t g_maxFileSize = MAX_FILE_SIZE;
+std::vector<std::string> g_allowedHosts;
+volatile std::sig_atomic_t g_shutdownRequested = 0;
+
+void handleShutdownSignal(int)
+{
+    g_shutdownRequested = 1;
+}
+
+bool parseBoolFlag(const std::string &raw, bool fallback)
+{
+    const std::string v = toLower(trim(raw));
+    if (v == "1" || v == "true" || v == "yes" || v == "on")
+        return true;
+    if (v == "0" || v == "false" || v == "no" || v == "off")
+        return false;
+    return fallback;
+}
+
+std::string normalizeHostHeader(const std::string &rawHost)
+{
+    std::string host = trim(rawHost);
+    if (host.empty())
+        return "";
+    for (unsigned char ch : host)
+    {
+        if (ch <= 32 || ch == '/' || ch == '\\' || ch == '@')
+            return "";
+    }
+    if (host.front() == '[')
+    {
+        const auto closeBracket = host.find(']');
+        if (closeBracket == std::string::npos)
+            return "";
+        return toLower(host.substr(0, closeBracket + 1));
+    }
+    const auto colonPos = host.find(':');
+    return toLower((colonPos == std::string::npos) ? host : host.substr(0, colonPos));
+}
+
+bool extractOriginHost(const std::string &origin, std::string &schemeOut, std::string &hostOut)
+{
+    const std::string clean = trim(origin);
+    const auto schemeEnd = clean.find("://");
+    if (schemeEnd == std::string::npos)
+        return false;
+    schemeOut = toLower(clean.substr(0, schemeEnd));
+    if (schemeOut != "http" && schemeOut != "https")
+        return false;
+    const auto hostStart = schemeEnd + 3;
+    const auto pathStart = clean.find_first_of("/?#", hostStart);
+    const std::string authority = (pathStart == std::string::npos)
+                                      ? clean.substr(hostStart)
+                                      : clean.substr(hostStart, pathStart - hostStart);
+    hostOut = normalizeHostHeader(authority);
+    return !hostOut.empty();
+}
+
+void addAllowedHostEntry(const std::string &rawEntry)
+{
+    std::string entry = trim(rawEntry);
+    if (entry.empty())
+        return;
+    std::string scheme;
+    std::string host;
+    if (extractOriginHost(entry, scheme, host))
+        entry = host;
+    else
+        entry = normalizeHostHeader(entry);
+    if (entry.empty())
+        return;
+    if (std::find(g_allowedHosts.begin(), g_allowedHosts.end(), entry) == g_allowedHosts.end())
+    {
+        g_allowedHosts.push_back(entry);
+    }
+}
+
+bool isLocalHostName(const std::string &hostName)
+{
+    return hostName == "localhost" || hostName == "127.0.0.1" || hostName == "[::1]";
+}
+
+std::string getClientIp(const httplib::Request &req)
+{
+    if (g_trustProxy)
+    {
+        std::string realIp = trim(req.get_header_value("X-Real-IP"));
+        if (!realIp.empty())
+            return realIp;
+        for (const char *hdr : {"X-Vercel-Forwarded-For", "X-Forwarded-For"})
+        {
+            std::string value = req.get_header_value(hdr);
+            if (!value.empty())
+            {
+                const auto comma = value.find(',');
+                std::string first = trim(comma == std::string::npos ? value : value.substr(0, comma));
+                if (!first.empty())
+                    return first;
+            }
+        }
+    }
+    return req.remote_addr;
+}
+
+std::string formatMaxFileSizeMb()
+{
+    const double mb = static_cast<double>(g_maxFileSize) / (1024.0 * 1024.0);
+    std::ostringstream oss;
+    if (std::abs(mb - std::round(mb)) < 0.01)
+        oss << static_cast<long long>(std::llround(mb)) << " MB";
+    else
+        oss << std::fixed << std::setprecision(1) << mb << " MB";
+    return oss.str();
+}
 
 void loadEnvFile()
 {
@@ -484,6 +621,62 @@ void loadEnvFile()
             }
         }
     }
+
+    const bool isVercel = (std::getenv("VERCEL") != nullptr) &&
+                          parseBoolFlag(stripSurroundingQuotes(std::getenv("VERCEL")), false);
+    if (isVercel)
+    {
+        g_bindHost = "0.0.0.0";
+        g_trustProxy = true;
+        g_statelessMode = true;
+        g_maxFileSize = 3ULL * 1024ULL * 1024ULL;
+    }
+
+    if (const char *envBind = std::getenv("BIND_HOST"))
+    {
+        const std::string bindCandidate = stripSurroundingQuotes(envBind);
+        if (!bindCandidate.empty())
+            g_bindHost = bindCandidate;
+    }
+    if (const char *envTrustProxy = std::getenv("TRUST_PROXY"))
+    {
+        g_trustProxy = parseBoolFlag(stripSurroundingQuotes(envTrustProxy), g_trustProxy);
+    }
+    if (const char *envStateless = std::getenv("STATELESS_MODE"))
+    {
+        g_statelessMode = parseBoolFlag(stripSurroundingQuotes(envStateless), g_statelessMode);
+    }
+    if (const char *envMaxUpload = std::getenv("MAX_UPLOAD_BYTES"))
+    {
+        try
+        {
+            const unsigned long long parsed = std::stoull(stripSurroundingQuotes(envMaxUpload));
+            if (parsed >= 1024ULL && parsed <= MAX_FILE_SIZE)
+            {
+                g_maxFileSize = static_cast<std::size_t>(parsed);
+            }
+        }
+        catch (...)
+        {
+        }
+    }
+
+    for (const char *vercelHostEnv : {"VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODUCTION_URL"})
+    {
+        if (const char *val = std::getenv(vercelHostEnv))
+        {
+            addAllowedHostEntry(stripSurroundingQuotes(val));
+        }
+    }
+    if (const char *envAllowed = std::getenv("ALLOWED_HOSTS"))
+    {
+        std::istringstream iss(stripSurroundingQuotes(envAllowed));
+        std::string item;
+        while (std::getline(iss, item, ','))
+        {
+            addAllowedHostEntry(item);
+        }
+    }
 }
 
 std::string getGroqApiKey()
@@ -560,6 +753,10 @@ std::string jsonString(
 
 void setSecurityHeaders(httplib::Response &res)
 {
+    if (res.has_header("Content-Security-Policy"))
+    {
+        return;
+    }
     res.set_header("Cache-Control", "no-cache, must-revalidate");
     res.set_header("X-Frame-Options", "DENY");
     res.set_header("X-Content-Type-Options", "nosniff");
@@ -774,14 +971,296 @@ std::string quoteWindowsArgument(const std::string &value)
 // DOCX TEXT EXTRACTION
 // ============================================================
 
+#if !defined(_WIN32) && defined(ENABLE_LIBZIP)
+static void appendUtf8Codepoint(std::string &out, unsigned int cp)
+{
+    if (cp <= 0x7Fu)
+    {
+        out.push_back(static_cast<char>(cp));
+    }
+    else if (cp <= 0x7FFu)
+    {
+        out.push_back(static_cast<char>(0xC0u | (cp >> 6)));
+        out.push_back(static_cast<char>(0x80u | (cp & 0x3Fu)));
+    }
+    else if (cp <= 0xFFFFu)
+    {
+        out.push_back(static_cast<char>(0xE0u | (cp >> 12)));
+        out.push_back(static_cast<char>(0x80u | ((cp >> 6) & 0x3Fu)));
+        out.push_back(static_cast<char>(0x80u | (cp & 0x3Fu)));
+    }
+    else if (cp <= 0x10FFFFu)
+    {
+        out.push_back(static_cast<char>(0xF0u | (cp >> 18)));
+        out.push_back(static_cast<char>(0x80u | ((cp >> 12) & 0x3Fu)));
+        out.push_back(static_cast<char>(0x80u | ((cp >> 6) & 0x3Fu)));
+        out.push_back(static_cast<char>(0x80u | (cp & 0x3Fu)));
+    }
+}
+
+static std::string decodeXmlEntities(const std::string &input)
+{
+    std::string out;
+    out.reserve(input.size());
+    for (std::size_t i = 0; i < input.size(); ++i)
+    {
+        if (input[i] != '&')
+        {
+            out.push_back(input[i]);
+            continue;
+        }
+        const std::size_t semi = input.find(';', i + 1);
+        if (semi == std::string::npos || semi - i > 12)
+        {
+            out.push_back(input[i]);
+            continue;
+        }
+        const std::string ent = input.substr(i + 1, semi - i - 1);
+        if (ent == "amp")
+            out.push_back('&');
+        else if (ent == "lt")
+            out.push_back('<');
+        else if (ent == "gt")
+            out.push_back('>');
+        else if (ent == "quot")
+            out.push_back('"');
+        else if (ent == "apos")
+            out.push_back('\'');
+        else if (ent.size() >= 2 && ent[0] == '#')
+        {
+            try
+            {
+                unsigned long cp = 0;
+                if (ent[1] == 'x' || ent[1] == 'X')
+                    cp = std::stoul(ent.substr(2), nullptr, 16);
+                else
+                    cp = std::stoul(ent.substr(1), nullptr, 10);
+                if (cp > 0 && cp <= 0x10FFFFul)
+                    appendUtf8Codepoint(out, static_cast<unsigned int>(cp));
+            }
+            catch (...)
+            {
+                out.append(input, i, semi - i + 1);
+            }
+        }
+        else
+        {
+            out.append(input, i, semi - i + 1);
+        }
+        i = semi;
+    }
+    return out;
+}
+
+static std::string extractWordXmlParagraphText(const std::string &xmlText)
+{
+    std::vector<std::string> lines;
+    std::string currentLine;
+    bool inParagraph = false;
+    bool inTextRun = false;
+
+    std::size_t pos = 0;
+    const std::size_t len = xmlText.size();
+    while (pos < len)
+    {
+        const std::size_t lt = xmlText.find('<', pos);
+        if (lt == std::string::npos)
+        {
+            if (inParagraph && inTextRun)
+                currentLine.append(decodeXmlEntities(xmlText.substr(pos)));
+            break;
+        }
+        if (inParagraph && inTextRun && lt > pos)
+        {
+            currentLine.append(decodeXmlEntities(xmlText.substr(pos, lt - pos)));
+        }
+        const std::size_t gt = xmlText.find('>', lt + 1);
+        if (gt == std::string::npos)
+            break;
+
+        const std::string rawTag = xmlText.substr(lt + 1, gt - lt - 1);
+        pos = gt + 1;
+        if (rawTag.empty() || rawTag[0] == '?' || rawTag[0] == '!')
+            continue;
+
+        bool isClosing = false;
+        bool isSelfClosing = false;
+        std::size_t nameStart = 0;
+        if (rawTag[0] == '/')
+        {
+            isClosing = true;
+            nameStart = 1;
+        }
+        std::size_t endIdx = rawTag.size();
+        while (endIdx > nameStart && std::isspace(static_cast<unsigned char>(rawTag[endIdx - 1])))
+            --endIdx;
+        if (!isClosing && endIdx > nameStart && rawTag[endIdx - 1] == '/')
+        {
+            isSelfClosing = true;
+            --endIdx;
+        }
+
+        std::size_t nameEnd = nameStart;
+        while (nameEnd < endIdx && !std::isspace(static_cast<unsigned char>(rawTag[nameEnd])))
+            ++nameEnd;
+        const std::string tagName = rawTag.substr(nameStart, nameEnd - nameStart);
+        const std::size_t colon = tagName.find(':');
+        const std::string localName = (colon == std::string::npos) ? tagName : tagName.substr(colon + 1);
+
+        if (localName == "p")
+        {
+            if (!isClosing && !isSelfClosing)
+            {
+                inParagraph = true;
+                currentLine.clear();
+            }
+            else if (isClosing)
+            {
+                if (inParagraph)
+                    lines.push_back(currentLine);
+                currentLine.clear();
+                inParagraph = false;
+                inTextRun = false;
+            }
+            else if (isSelfClosing)
+            {
+                lines.push_back("");
+            }
+        }
+        else if (inParagraph && localName == "t")
+        {
+            if (!isClosing && !isSelfClosing)
+                inTextRun = true;
+            else if (isClosing)
+                inTextRun = false;
+        }
+        else if (inParagraph && localName == "tab" && !isClosing)
+        {
+            currentLine.push_back('\t');
+        }
+        else if (inParagraph && (localName == "br" || localName == "cr") && !isClosing)
+        {
+            currentLine.push_back('\n');
+        }
+    }
+
+    std::ostringstream joined;
+    for (std::size_t i = 0; i < lines.size(); ++i)
+    {
+        if (i > 0)
+            joined << '\n';
+        joined << lines[i];
+    }
+    return trim(joined.str());
+}
+#endif
+
 std::string extractDocxText(
     const std::string &docxBytes,
     std::string &error)
 {
 #if !defined(_WIN32)
+#if defined(ENABLE_LIBZIP)
+    try
+    {
+        if (!looksLikeZip(docxBytes))
+        {
+            error = "The selected file is not a valid DOCX ZIP package.";
+            return "";
+        }
+
+        const std::size_t MAX_DOCX_XML_BYTES = 52428800ULL;
+        zip_error_t zerr;
+        zip_error_init(&zerr);
+        zip_source_t *src = zip_source_buffer_create(docxBytes.data(), docxBytes.size(), 0, &zerr);
+        if (!src)
+        {
+            error = std::string("Could not open DOCX buffer: ") + zip_error_strerror(&zerr);
+            zip_error_fini(&zerr);
+            return "";
+        }
+
+        zip_t *za = zip_open_from_source(src, ZIP_RDONLY, &zerr);
+        if (!za)
+        {
+            error = "The selected file could not be opened as a valid DOCX archive.";
+            zip_source_free(src);
+            zip_error_fini(&zerr);
+            return "";
+        }
+        zip_error_fini(&zerr);
+
+        zip_stat_t st;
+        zip_stat_init(&st);
+        if (zip_stat(za, "word/document.xml", 0, &st) != 0)
+        {
+            zip_close(za);
+            error = "word/document.xml was not found in the DOCX package.";
+            return "";
+        }
+        if ((st.valid & ZIP_STAT_SIZE) && st.size > MAX_DOCX_XML_BYTES)
+        {
+            zip_close(za);
+            error = "word/document.xml exceeds maximum safe uncompressed size.";
+            return "";
+        }
+
+        zip_file_t *zf = zip_fopen(za, "word/document.xml", 0);
+        if (!zf)
+        {
+            zip_close(za);
+            error = "Could not read word/document.xml from the DOCX package.";
+            return "";
+        }
+
+        std::string xmlText;
+        char buffer[65536];
+        while (true)
+        {
+            const zip_int64_t n = zip_fread(zf, buffer, sizeof(buffer));
+            if (n < 0)
+            {
+                zip_fclose(zf);
+                zip_close(za);
+                error = "Failed while reading word/document.xml from the DOCX package.";
+                return "";
+            }
+            if (n == 0)
+                break;
+            if (xmlText.size() + static_cast<std::size_t>(n) > MAX_DOCX_XML_BYTES)
+            {
+                zip_fclose(zf);
+                zip_close(za);
+                error = "word/document.xml exceeds maximum safe uncompressed size.";
+                return "";
+            }
+            xmlText.append(buffer, static_cast<std::size_t>(n));
+        }
+        zip_fclose(zf);
+        zip_close(za);
+
+        std::string extracted = extractWordXmlParagraphText(xmlText);
+        if (extracted.empty())
+        {
+            error = "The DOCX was opened successfully, but it does not contain readable paragraph text.";
+            return "";
+        }
+        if (extracted.size() > MAX_TEXT_FOR_PROMPT)
+        {
+            extracted.resize(MAX_TEXT_FOR_PROMPT);
+        }
+        return extracted;
+    }
+    catch (const std::exception &exception)
+    {
+        error = std::string("DOCX extraction failed: ") + exception.what();
+        return "";
+    }
+#else
     (void)docxBytes;
-    error = "DOCX reading in this version requires Windows.";
+    error = "DOCX reading in this build requires Windows or libzip support.";
     return "";
+#endif
 #else
     try
     {
@@ -1361,11 +1840,11 @@ json analyzeUploadedFile(
     const std::string extension = extensionOf(filename);
 
     // Reject oversized base64 data before decoding to prevent memory exhaustion
-    if (base64Data.size() > (MAX_FILE_SIZE * 4 / 3 + 4096))
+    if (base64Data.size() > (g_maxFileSize * 4 / 3 + 4096))
     {
         return {
             {"ok", false},
-            {"error", "File is too large. Maximum allowed size is 15 MB."}};
+            {"error", "File is too large. Maximum allowed size is " + formatMaxFileSizeMb() + "."}};
     }
 
     bool decodedOk = false;
@@ -1385,11 +1864,11 @@ json analyzeUploadedFile(
             {"error", "The uploaded file is empty."}};
     }
 
-    if (decoded.size() > MAX_FILE_SIZE)
+    if (decoded.size() > g_maxFileSize)
     {
         return {
             {"ok", false},
-            {"error", "File is too large. Maximum allowed size is 15 MB."}};
+            {"error", "File is too large. Maximum allowed size is " + formatMaxFileSizeMb() + "."}};
     }
 
     storedQuestion =
@@ -1580,6 +2059,11 @@ void ensureHistoryCacheLoadedUnlocked()
 
 void ensureHistoryFile()
 {
+    if (g_statelessMode)
+    {
+        return;
+    }
+
     std::ifstream existing(CHAT_HISTORY_FILE, std::ios::in | std::ios::binary);
     if (existing.is_open())
     {
@@ -1995,11 +2479,39 @@ std::vector<WebSearchResult> fetchWebSearchResults(const std::string &query, int
     return results;
 }
 
+std::vector<HistoryMessage> extractRequestHistory(const json &request)
+{
+    std::vector<HistoryMessage> records;
+    if (!request.contains("history") || !request["history"].is_array())
+        return records;
+
+    const auto &arr = request["history"];
+    const std::size_t MAX_HISTORY_ITEM_CHARS = 4000;
+    const std::size_t startIdx = (arr.size() > MAX_CONTEXT_RECORDS) ? (arr.size() - MAX_CONTEXT_RECORDS) : 0;
+    for (std::size_t i = startIdx; i < arr.size(); ++i)
+    {
+        const auto &el = arr[i];
+        if (!el.is_object())
+            continue;
+        HistoryMessage msg;
+        msg.question = trim(jsonString(el, "question"));
+        msg.answer = trim(jsonString(el, "answer"));
+        if (msg.question.size() > MAX_HISTORY_ITEM_CHARS)
+            msg.question.resize(MAX_HISTORY_ITEM_CHARS);
+        if (msg.answer.size() > MAX_HISTORY_ITEM_CHARS)
+            msg.answer.resize(MAX_HISTORY_ITEM_CHARS);
+        if (!msg.question.empty() || !msg.answer.empty())
+            records.push_back(std::move(msg));
+    }
+    return records;
+}
+
 json askGroqWithWebGroundingAndConversation(
     const std::string &userMessage,
     const std::string &conversationId,
     const std::vector<WebSearchResult> &webResults,
-    const std::string &excludedEntryId = "")
+    const std::string &excludedEntryId = "",
+    const std::vector<HistoryMessage> *overrideHistory = nullptr)
 {
     const json systemMessage = {
         {"role", "system"},
@@ -2030,38 +2542,45 @@ json askGroqWithWebGroundingAndConversation(
     json messages = json::array();
     messages.push_back(systemMessage);
 
-    const std::vector<HistoryMessage> history = readHistoryMessages();
     std::vector<HistoryMessage> conversationRecords;
-    std::size_t matchedRecords = 0;
-    bool reachedExcludedEntry = excludedEntryId.empty();
-
-    for (auto it = history.rbegin(); it != history.rend(); ++it)
+    if (overrideHistory != nullptr)
     {
-        if (!reachedExcludedEntry)
-        {
-            if (it->id == excludedEntryId)
-            {
-                reachedExcludedEntry = true;
-            }
-            continue;
-        }
-
-        const std::string historyConversationId =
-            it->conversationId.empty() ? it->id : it->conversationId;
-
-        if (historyConversationId == conversationId)
-        {
-            conversationRecords.push_back(*it);
-            ++matchedRecords;
-
-            if (matchedRecords >= MAX_CONTEXT_RECORDS)
-            {
-                break;
-            }
-        }
+        conversationRecords = *overrideHistory;
     }
+    else
+    {
+        const std::vector<HistoryMessage> history = readHistoryMessages();
+        std::size_t matchedRecords = 0;
+        bool reachedExcludedEntry = excludedEntryId.empty();
 
-    std::reverse(conversationRecords.begin(), conversationRecords.end());
+        for (auto it = history.rbegin(); it != history.rend(); ++it)
+        {
+            if (!reachedExcludedEntry)
+            {
+                if (it->id == excludedEntryId)
+                {
+                    reachedExcludedEntry = true;
+                }
+                continue;
+            }
+
+            const std::string historyConversationId =
+                it->conversationId.empty() ? it->id : it->conversationId;
+
+            if (historyConversationId == conversationId)
+            {
+                conversationRecords.push_back(*it);
+                ++matchedRecords;
+
+                if (matchedRecords >= MAX_CONTEXT_RECORDS)
+                {
+                    break;
+                }
+            }
+        }
+
+        std::reverse(conversationRecords.begin(), conversationRecords.end());
+    }
 
     for (const HistoryMessage &item : conversationRecords)
     {
@@ -2097,13 +2616,14 @@ json askGroqWithWebGroundingAndConversation(
 json askGroqWithConversation(
     const std::string &userMessage,
     const std::string &conversationId,
-    const std::string &excludedEntryId = "")
+    const std::string &excludedEntryId = "",
+    const std::vector<HistoryMessage> *overrideHistory = nullptr)
 {
     const json systemMessage = {
         {"role", "system"},
         {"content",
          "You are the official AI Chatbot Assistant for Creative Techno College (CTC), Angul, Odisha (Official Website: https://creativecollege.in). "
-         "You assist students, applicants, and visitors with accurate information about academic programs (BCA, BBA, B.Sc CS, B.Sc Data Science, MCA, MBA), "
+         "You assist students, applicants, and visitors with accurate information about academic programs (4-year UG: BCA, BBA, B.Sc CS Hons., B.Sc Data Science affiliated with Utkal University; 2-year PG: MCA, MBA affiliated with BPUT Bhubaneswar as per AICTE EoA 2026-27), "
          "admissions, eligibility, fees, campus facilities, hostel, placements, and college events. "
          "In addition to college information, you are capable of answering general knowledge, sports, technical, and academic questions with high factual accuracy. "
          "For Indian domestic sports, recognize tournaments like the Syed Mushtaq Ali Trophy, Ranji Trophy, Vijay Hazare, and IPL. Understand Mumbai's captains (Suryakumar Yadav, Ajinkya Rahane, Shreyas Iyer). "
@@ -2121,43 +2641,49 @@ json askGroqWithConversation(
     json messages = json::array();
     messages.push_back(systemMessage);
 
-    const std::vector<HistoryMessage> history = readHistoryMessages();
-
     std::vector<HistoryMessage> conversationRecords;
-    std::size_t matchedRecords = 0;
-    bool reachedExcludedEntry = excludedEntryId.empty();
-
-    // Read the newest saved records first, but keep only this conversation.
-    for (auto it = history.rbegin(); it != history.rend(); ++it)
+    if (overrideHistory != nullptr)
     {
-        if (!reachedExcludedEntry)
-        {
-            if (it->id == excludedEntryId)
-            {
-                reachedExcludedEntry = true;
-            }
-            continue;
-        }
-
-        const std::string historyConversationId =
-            it->conversationId.empty() ? it->id : it->conversationId;
-
-        if (historyConversationId == conversationId)
-        {
-            conversationRecords.push_back(*it);
-            ++matchedRecords;
-
-            if (matchedRecords >= MAX_CONTEXT_RECORDS)
-            {
-                break;
-            }
-        }
+        conversationRecords = *overrideHistory;
     }
+    else
+    {
+        const std::vector<HistoryMessage> history = readHistoryMessages();
+        std::size_t matchedRecords = 0;
+        bool reachedExcludedEntry = excludedEntryId.empty();
 
-    // Put the selected records back into chronological order.
-    std::reverse(
-        conversationRecords.begin(),
-        conversationRecords.end());
+        // Read the newest saved records first, but keep only this conversation.
+        for (auto it = history.rbegin(); it != history.rend(); ++it)
+        {
+            if (!reachedExcludedEntry)
+            {
+                if (it->id == excludedEntryId)
+                {
+                    reachedExcludedEntry = true;
+                }
+                continue;
+            }
+
+            const std::string historyConversationId =
+                it->conversationId.empty() ? it->id : it->conversationId;
+
+            if (historyConversationId == conversationId)
+            {
+                conversationRecords.push_back(*it);
+                ++matchedRecords;
+
+                if (matchedRecords >= MAX_CONTEXT_RECORDS)
+                {
+                    break;
+                }
+            }
+        }
+
+        // Put the selected records back into chronological order.
+        std::reverse(
+            conversationRecords.begin(),
+            conversationRecords.end());
+    }
 
     for (const HistoryMessage &item : conversationRecords)
     {
@@ -2195,7 +2721,8 @@ json askGroqRAGWithConversation(
     const std::string &userMessage,
     const std::string &conversationId,
     const std::vector<RetrievedChunk> &chunks,
-    const std::string &excludedEntryId = "")
+    const std::string &excludedEntryId = "",
+    const std::vector<HistoryMessage> *overrideHistory = nullptr)
 {
     std::ostringstream contextStream;
     contextStream << "You are a helpful assistant for Creative Techno College (CTC), Angul, Odisha (Official Website: https://creativecollege.in).\n"
@@ -2226,38 +2753,45 @@ json askGroqRAGWithConversation(
     json messages = json::array();
     messages.push_back(systemMessage);
 
-    const std::vector<HistoryMessage> history = readHistoryMessages();
     std::vector<HistoryMessage> conversationRecords;
-    std::size_t matchedRecords = 0;
-    bool reachedExcludedEntry = excludedEntryId.empty();
-
-    for (auto it = history.rbegin(); it != history.rend(); ++it)
+    if (overrideHistory != nullptr)
     {
-        if (!reachedExcludedEntry)
-        {
-            if (it->id == excludedEntryId)
-            {
-                reachedExcludedEntry = true;
-            }
-            continue;
-        }
-
-        const std::string historyConversationId =
-            it->conversationId.empty() ? it->id : it->conversationId;
-
-        if (historyConversationId == conversationId)
-        {
-            conversationRecords.push_back(*it);
-            ++matchedRecords;
-
-            if (matchedRecords >= MAX_CONTEXT_RECORDS)
-            {
-                break;
-            }
-        }
+        conversationRecords = *overrideHistory;
     }
+    else
+    {
+        const std::vector<HistoryMessage> history = readHistoryMessages();
+        std::size_t matchedRecords = 0;
+        bool reachedExcludedEntry = excludedEntryId.empty();
 
-    std::reverse(conversationRecords.begin(), conversationRecords.end());
+        for (auto it = history.rbegin(); it != history.rend(); ++it)
+        {
+            if (!reachedExcludedEntry)
+            {
+                if (it->id == excludedEntryId)
+                {
+                    reachedExcludedEntry = true;
+                }
+                continue;
+            }
+
+            const std::string historyConversationId =
+                it->conversationId.empty() ? it->id : it->conversationId;
+
+            if (historyConversationId == conversationId)
+            {
+                conversationRecords.push_back(*it);
+                ++matchedRecords;
+
+                if (matchedRecords >= MAX_CONTEXT_RECORDS)
+                {
+                    break;
+                }
+            }
+        }
+
+        std::reverse(conversationRecords.begin(), conversationRecords.end());
+    }
 
     for (const HistoryMessage &item : conversationRecords)
     {
@@ -2444,8 +2978,11 @@ int main()
     }
     httplib::Server server;
 
-    // Allow a 15 MiB file's base64 payload plus JSON request overhead.
-    server.set_payload_max_length(22 * 1024 * 1024);
+    // Allow payload size based on active upload cap plus base64 and JSON overhead.
+    const std::size_t maxPayloadBytes = std::min<std::size_t>(
+        22ULL * 1024ULL * 1024ULL,
+        (g_maxFileSize * 4ULL) / 3ULL + 1024ULL * 1024ULL);
+    server.set_payload_max_length(maxPayloadBytes);
 
     // Security: Pre-routing filter enforcing security headers, DNS Rebinding defense, and Origin verification
     server.set_pre_routing_handler([](const httplib::Request &req, httplib::Response &res) -> httplib::Server::HandlerResponse {
@@ -2459,46 +2996,32 @@ int main()
             return httplib::Server::HandlerResponse::Handled;
         }
 
-        // DNS Rebinding Protection: Host header is mandatory and must be localhost / 127.0.0.1 / [::1]
-        std::string host = trim(req.get_header_value("Host"));
-        std::string hostName;
-        if (!host.empty() && host.front() == '[')
-        {
-            auto closeBracket = host.find(']');
-            if (closeBracket != std::string::npos)
-            {
-                hostName = toLower(host.substr(0, closeBracket + 1));
-            }
-        }
-        else
-        {
-            auto colonPos = host.find(':');
-            hostName = toLower((colonPos == std::string::npos) ? host : host.substr(0, colonPos));
-        }
-        if (hostName.empty() || (hostName != "localhost" && hostName != "127.0.0.1" && hostName != "[::1]"))
+        // DNS Rebinding Protection: strict localhost locally; allow proxy-routed host when behind Vercel/TRUST_PROXY
+        const std::string hostName = normalizeHostHeader(req.get_header_value("Host"));
+        const std::string forwardedHost = g_trustProxy ? normalizeHostHeader(req.get_header_value("X-Forwarded-Host")) : "";
+        const bool isAllowedConfiguredHost = [&hostName]() {
+            return std::find(g_allowedHosts.begin(), g_allowedHosts.end(), hostName) != g_allowedHosts.end();
+        }();
+        if (hostName.empty() || (!g_trustProxy && !isLocalHostName(hostName) && !isAllowedConfiguredHost))
         {
             res.status = 403;
             res.set_content("Forbidden: Invalid or missing Host header.", "text/plain; charset=UTF-8");
             return httplib::Server::HandlerResponse::Handled;
         }
 
-        // Cross-Origin (CSRF) Protection for local server APIs
-        auto isAllowedOrigin = [](const std::string &origin) -> bool {
+        // Cross-Origin (CSRF) Protection: same-origin match or localhost / ALLOWED_HOSTS
+        auto isAllowedOrigin = [&](const std::string &origin) -> bool {
             if (origin.empty())
                 return true;
-            auto matchesHost = [&](const std::string &prefix) {
-                if (origin == prefix)
-                    return true;
-                if (origin.rfind(prefix + ":", 0) == 0)
-                {
-                    std::string portPart = origin.substr(prefix.length() + 1);
-                    return !portPart.empty() && std::all_of(portPart.begin(), portPart.end(), [](unsigned char ch) { return std::isdigit(ch) != 0; });
-                }
+            std::string originScheme;
+            std::string originHost;
+            if (!extractOriginHost(origin, originScheme, originHost))
                 return false;
-            };
-            return matchesHost("http://localhost") ||
-                   matchesHost("http://127.0.0.1") ||
-                   matchesHost("http://[::1]");
+            if (isLocalHostName(originHost))
+                return originScheme == "http" || (g_trustProxy && originScheme == "https");
+            if (g_trustProxy && (originHost == hostName || (!forwardedHost.empty() && originHost == forwardedHost)))
+                return true;
+            return std::find(g_allowedHosts.begin(), g_allowedHosts.end(), originHost) != g_allowedHosts.end();
         };
 
         if (req.has_header("Origin"))
@@ -2514,17 +3037,11 @@ int main()
         else if (req.method != "GET" && req.method != "HEAD" && req.has_header("Referer"))
         {
             std::string referer = req.get_header_value("Referer");
-            auto schemeEnd = referer.find("://");
-            if (schemeEnd != std::string::npos)
+            if (!isAllowedOrigin(referer))
             {
-                auto pathStart = referer.find('/', schemeEnd + 3);
-                std::string refOrigin = (pathStart == std::string::npos) ? referer : referer.substr(0, pathStart);
-                if (!isAllowedOrigin(refOrigin))
-                {
-                    res.status = 403;
-                    res.set_content("Forbidden: Cross-origin request blocked.", "text/plain; charset=UTF-8");
-                    return httplib::Server::HandlerResponse::Handled;
-                }
+                res.status = 403;
+                res.set_content("Forbidden: Cross-origin request blocked.", "text/plain; charset=UTF-8");
+                return httplib::Server::HandlerResponse::Handled;
             }
         }
 
@@ -2618,7 +3135,7 @@ int main()
         {
             try
             {
-                std::string ip = req.remote_addr;
+                std::string ip = getClientIp(req);
                 if (isRateLimited(ip))
                 {
                     sendJson(res, 429, {{"ok", false}, {"error", "Too many attempts. Please try again later."}});
@@ -2659,6 +3176,11 @@ int main()
         "/api/history",
         [](const httplib::Request &, httplib::Response &res)
         {
+            if (g_statelessMode)
+            {
+                sendJson(res, 200, {{"ok", true}, {"sessions", json::array()}, {"stateless", true}});
+                return;
+            }
             sendJson(res, 200, {{"ok", true}, {"sessions", listConversationSessions()}});
         });
 
@@ -2673,6 +3195,11 @@ int main()
                 return;
             }
             res.set_header("Content-Disposition", "attachment; filename=\"chat_history.json\"");
+            if (g_statelessMode)
+            {
+                res.set_content("[]", "application/json; charset=UTF-8");
+                return;
+            }
             const std::string text = readFile(CHAT_HISTORY_FILE);
             res.set_content(text.empty() ? "[]" : text, "application/json; charset=UTF-8");
         });
@@ -2684,6 +3211,11 @@ int main()
             if (!isAdminAuthorized(req))
             {
                 sendJson(res, 401, {{"ok", false}, {"error", "Admin authentication required."}});
+                return;
+            }
+            if (g_statelessMode)
+            {
+                sendJson(res, 200, {{"ok", true}, {"stateless", true}});
                 return;
             }
             std::string error;
@@ -2698,6 +3230,11 @@ int main()
             if (!isAdminAuthorized(req))
             {
                 sendJson(res, 401, {{"ok", false}, {"error", "Admin authentication required."}});
+                return;
+            }
+            if (g_statelessMode)
+            {
+                sendJson(res, 200, {{"ok", true}, {"stateless", true}});
                 return;
             }
             try
@@ -2735,6 +3272,11 @@ int main()
                 sendJson(res, 401, {{"ok", false}, {"error", "Admin authentication required."}});
                 return;
             }
+            if (g_statelessMode)
+            {
+                sendJson(res, 403, {{"ok", false}, {"error", "Editing Campus FAQs is disabled in this read-only cloud demo."}});
+                return;
+            }
 
             try
             {
@@ -2768,6 +3310,11 @@ int main()
             if (!isAdminAuthorized(req))
             {
                 sendJson(res, 401, {{"ok", false}, {"error", "Admin authentication required."}});
+                return;
+            }
+            if (g_statelessMode)
+            {
+                sendJson(res, 403, {{"ok", false}, {"error", "Editing Campus FAQs is disabled in this read-only cloud demo."}});
                 return;
             }
 
@@ -2804,6 +3351,11 @@ int main()
             if (!isAdminAuthorized(req))
             {
                 sendJson(res, 401, {{"ok", false}, {"error", "Admin authentication required."}});
+                return;
+            }
+            if (g_statelessMode)
+            {
+                sendJson(res, 403, {{"ok", false}, {"error", "Editing Campus FAQs is disabled in this read-only cloud demo."}});
                 return;
             }
 
@@ -2854,6 +3406,8 @@ int main()
                 {"web_grounding", "Active (Live DuckDuckGo + Wikipedia Real-Time Search)"},
                 {"knowledge_file", KNOWLEDGE_FILE},
                 {"status", "active"},
+                {"stateless_mode", g_statelessMode},
+                {"max_upload_bytes", g_maxFileSize},
                 {"offline_resilience", "100% Autonomous Local RAM Fallback"}
             });
         });
@@ -2868,7 +3422,7 @@ int main()
             const httplib::Request &req,
             httplib::Response &res)
         {
-            if (isApiRateLimited(req.remote_addr))
+            if (isApiRateLimited(getClientIp(req)))
             {
                 res.set_header("Retry-After", "60");
                 sendJson(res, 429, {{"ok", false}, {"error", "Too many requests. Please wait a moment before sending another message."}});
@@ -2878,6 +3432,9 @@ int main()
             try
             {
                 const json request = json::parse(req.body);
+                const std::vector<HistoryMessage> requestHistory = extractRequestHistory(request);
+                const std::vector<HistoryMessage> *historyOverride =
+                    (g_statelessMode || request.contains("history")) ? &requestHistory : nullptr;
                 const std::string message = trim(
                     jsonString(request, "message"));
                 std::string conversationId = trim(
@@ -2997,7 +3554,7 @@ int main()
                     if (!retrievedChunks.empty())
                     {
                         answer = askGroqRAGWithConversation(
-                            message, conversationId, retrievedChunks, editedEntryId);
+                            message, conversationId, retrievedChunks, editedEntryId, historyOverride);
                         if (answer.value("ok", false))
                         {
                             usedSource = "rag_ai";
@@ -3041,7 +3598,7 @@ int main()
                         {
                             std::cout << "[Web Grounding] Found " << webResults.size() << " snippets. Calling Groq AI (" << GROQ_MODEL << ")..." << std::endl;
                             answer = askGroqWithWebGroundingAndConversation(
-                                message, conversationId, webResults, editedEntryId);
+                                message, conversationId, webResults, editedEntryId, historyOverride);
                             if (answer.value("ok", false))
                             {
                                 usedSource = "web_grounded_ai";
@@ -3065,7 +3622,7 @@ int main()
                     if (!answered)
                     {
                         answer = askGroqWithConversation(
-                            message, conversationId, editedEntryId);
+                            message, conversationId, editedEntryId, historyOverride);
                         if (answer.value("ok", false))
                         {
                             usedSource = "groq_ai";
@@ -3122,7 +3679,11 @@ int main()
                 std::string historyError;
 
                 bool saved = false;
-                if (!editedEntryId.empty())
+                if (g_statelessMode)
+                {
+                    answer["stateless"] = true;
+                }
+                else if (!editedEntryId.empty())
                 {
                     const HistoryEditResult editResult =
                         replaceEditedConversationHistory(
@@ -3177,7 +3738,7 @@ int main()
                 answer["conversation_id"] = conversationId;
                 answer["history_saved"] = saved;
 
-                if (!saved)
+                if (!saved && !g_statelessMode)
                 {
                     answer["history_warning"] = historyError;
                 }
@@ -3237,7 +3798,7 @@ int main()
             const httplib::Request &req,
             httplib::Response &res)
         {
-            if (isApiRateLimited(req.remote_addr))
+            if (isApiRateLimited(getClientIp(req)))
             {
                 res.set_header("Retry-After", "60");
                 sendJson(res, 429, {{"ok", false}, {"error", "Too many requests. Please wait a moment before regenerating."}});
@@ -3395,11 +3956,19 @@ int main()
                 }
 
                 std::string historyError;
-                const bool historyUpdated = replaceHistoryRecord(
-                    entryId,
-                    answer.value("answer", ""),
-                    answer.value("source", "groq_ai"),
-                    historyError);
+                bool historyUpdated = false;
+                if (g_statelessMode)
+                {
+                    answer["stateless"] = true;
+                }
+                else
+                {
+                    historyUpdated = replaceHistoryRecord(
+                        entryId,
+                        answer.value("answer", ""),
+                        answer.value("source", "groq_ai"),
+                        historyError);
+                }
 
                 answer["entry_id"] = entryId;
                 answer["history_saved"] = historyUpdated;
@@ -3408,7 +3977,7 @@ int main()
                     answer["source"] = "groq_ai";
                 }
 
-                if (!historyUpdated)
+                if (!historyUpdated && !g_statelessMode)
                 {
                     answer["history_warning"] = historyError;
                 }
@@ -3440,7 +4009,7 @@ int main()
             const httplib::Request &req,
             httplib::Response &res)
         {
-            if (isApiRateLimited(req.remote_addr))
+            if (isApiRateLimited(getClientIp(req)))
             {
                 res.set_header("Retry-After", "60");
                 sendJson(res, 429, {{"ok", false}, {"error", "Too many file requests. Please wait a moment before uploading another file."}});
@@ -3513,13 +4082,21 @@ int main()
                 std::string historyError;
 
                 const std::string fileSource = answer.value("source", (kind == "image" ? "groq_vision" : "rag_document"));
-                const bool saved = appendHistoryRecord(
-                    entryId,
-                    conversationId,
-                    storedQuestion,
-                    answer.value("answer", ""),
-                    fileSource,
-                    historyError);
+                bool saved = false;
+                if (g_statelessMode)
+                {
+                    answer["stateless"] = true;
+                }
+                else
+                {
+                    saved = appendHistoryRecord(
+                        entryId,
+                        conversationId,
+                        storedQuestion,
+                        answer.value("answer", ""),
+                        fileSource,
+                        historyError);
+                }
 
                 RefreshContext context;
                 context.kind = kind;
@@ -3533,7 +4110,7 @@ int main()
                     context.documentText = extractedText;
                 }
                 else if (kind == "image" &&
-                         base64Data.size() <= (MAX_INLINE_IMAGE_BYTES * 2ULL))
+                         base64Data.size() <= (g_maxFileSize * 2ULL))
                 {
                     // Keep the image available for refresh while this server
                     // process is running. This does not alter the user's file.
@@ -3547,7 +4124,7 @@ int main()
                 answer["filename"] = filename;
                 answer["history_saved"] = saved;
 
-                if (!saved)
+                if (!saved && !g_statelessMode)
                 {
                     answer["history_warning"] = historyError;
                 }
@@ -3596,12 +4173,12 @@ int main()
     { return new httplib::ThreadPool(64); };
 
     const auto socket =
-        server.bind_to_port("127.0.0.1", currentPort);
+        server.bind_to_port(g_bindHost.c_str(), currentPort);
 
     if (socket < 1)
     {
         std::cerr
-            << "\nERROR: Cannot bind to port " << currentPort << "!\n"
+            << "\nERROR: Cannot bind to " << g_bindHost << ":" << currentPort << "!\n"
             << "Possible reasons:\n"
             << "1. Port " << currentPort << " is already being used.\n"
             << "2. Firewall is blocking the application.\n"
@@ -3612,14 +4189,39 @@ int main()
         return 1;
     }
 
+    std::signal(SIGTERM, handleShutdownSignal);
+    std::signal(SIGINT, handleShutdownSignal);
+
+    std::atomic<bool> stopWatcher{false};
+    std::thread shutdownWatcher([&server, &stopWatcher]() {
+        while (!stopWatcher.load())
+        {
+            if (g_shutdownRequested)
+            {
+                std::cout << "\nShutdown signal received; stopping server gracefully..." << std::endl;
+                server.stop();
+                break;
+            }
+            std::this_thread::sleep_for(std::chrono::milliseconds(50));
+        }
+    });
+
     std::cout
-        << "\nServer successfully bound to port " << currentPort << ".\n"
-        << "Open: http://127.0.0.1:" << currentPort << "\n"
+        << "\nServer successfully bound to " << g_bindHost << ":" << currentPort
+        << " (stateless=" << (g_statelessMode ? "true" : "false")
+        << ", trust_proxy=" << (g_trustProxy ? "true" : "false")
+        << ", max_upload=" << formatMaxFileSizeMb() << ").\n"
+        << "Open: http://" << (g_bindHost == "0.0.0.0" ? "127.0.0.1" : g_bindHost) << ":" << currentPort << "\n"
         << "Keep this terminal open.\n"
         << "Press Ctrl+C to stop the server.\n"
         << std::endl;
 
     server.listen_after_bind();
+    stopWatcher.store(true);
+    if (shutdownWatcher.joinable())
+    {
+        shutdownWatcher.join();
+    }
 
     curl_global_cleanup();
     return 0;

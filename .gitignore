@@ -9,5 +9,6 @@ Source/.env.*
 *_old.exe
 *.exe
 build/
+.vercel/
 Docs/
 Notice/

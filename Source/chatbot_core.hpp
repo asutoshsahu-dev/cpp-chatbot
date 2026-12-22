@@ -152,7 +152,15 @@ inline std::string canonicalToken(const std::string &token)
         {"admissions", "admission"}, {"admission", "admission"},
         {"contacts", "contact"}, {"contact", "contact"},
         {"address", "address"}, {"where", "location"}, {"located", "location"}, {"location", "location"},
-        {"phone", "contact"}, {"email", "contact"}, {"scholarships", "scholarship"}};
+        {"phone", "contact"}, {"email", "contact"}, {"scholarships", "scholarship"},
+        {"helpline", "contact"}, {"call", "contact"},
+        {"faculty", "faculty"}, {"faculties", "faculty"}, {"teacher", "faculty"}, {"teachers", "faculty"}, {"professor", "faculty"}, {"professors", "faculty"},
+        {"salary", "package"}, {"lpa", "package"}, {"ctcpackage", "package"},
+        {"timings", "timing"}, {"timing", "timing"}, {"hours", "timing"},
+        {"seats", "seat"}, {"seat", "seat"}, {"intake", "seat"},
+        {"notices", "notice"}, {"notice", "notice"},
+        {"documents", "document"}, {"document", "document"},
+        {"clubs", "club"}, {"club", "club"}, {"events", "event"}, {"event", "event"}};
     const auto &it = synonyms.find(token);
     return it == synonyms.end() ? token : it->second;
 }
@@ -198,7 +206,26 @@ inline std::string inferKnowledgeCategory(const std::string &question)
         q.find("sports") != std::string::npos || q.find("gym") != std::string::npos ||
         q.find("recruiter") != std::string::npos || q.find("company") != std::string::npos ||
         q.find("eligibility") != std::string::npos || q.find("chairman") != std::string::npos ||
-        q.find("principal") != std::string::npos || q.find("dean") != std::string::npos)
+        q.find("principal") != std::string::npos || q.find("dean") != std::string::npos ||
+        q.find("aicte") != std::string::npos || q.find("eoa") != std::string::npos ||
+        q.find("bput") != std::string::npos || q.find("ojee") != std::string::npos ||
+        q.find("mission 40") != std::string::npos || q.find("job a thon") != std::string::npos ||
+        q.find("iqac") != std::string::npos || q.find("eqfc") != std::string::npos ||
+        q.find("icc") != std::string::npos || q.find("grc") != std::string::npos ||
+        q.find("sc st") != std::string::npos || q.find("viksit") != std::string::npos ||
+        q.find("vikshit") != std::string::npos || q.find("ckf") != std::string::npos ||
+        q.find("faculty") != std::string::npos || q.find("warden") != std::string::npos ||
+        q.find("disha") != std::string::npos || q.find("csr") != std::string::npos ||
+        q.find("package") != std::string::npos || q.find("whatsapp") != std::string::npos ||
+        q.find("notice") != std::string::npos || q.find("gymkhana") != std::string::npos ||
+        q.find("value added") != std::string::npos || q.find("enhancement") != std::string::npos ||
+        q.find("cultural") != std::string::npos || q.find("award") != std::string::npos ||
+        q.find("brochure") != std::string::npos || q.find("mahima") != std::string::npos ||
+        q.find("krushnasish") != std::string::npos || q.find("bhabani") != std::string::npos ||
+        q.find("manoj") != std::string::npos || q.find("monika") != std::string::npos ||
+        q.find("subhrajyoti") != std::string::npos || q.find("sarat") != std::string::npos ||
+        q.find("abhishek") != std::string::npos || q.find("satya") != std::string::npos ||
+        q.find("timing") != std::string::npos || q.find("document") != std::string::npos)
         return "Creative Techno College";
     if (q.find("cpp") != std::string::npos || q.find("cplusplus") != std::string::npos || q.find("html") != std::string::npos || q.find("css") != std::string::npos || q.find("javascript") != std::string::npos)
         return "Technology";

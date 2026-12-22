@@ -1,0 +1,43 @@
+# Multi-stage Linux build for deploying the C++17 Chatbot Assistant on Vercel Container Runtime
+
+FROM debian:bookworm-slim AS builder
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    g++ \
+    libcurl4-openssl-dev \
+    libzip-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /build
+COPY Source/chatbot.cpp Source/chatbot_core.hpp Source/httplib.h Source/json.hpp ./
+COPY tests/test_chatbot.cpp ./tests/
+
+# Verify core C++ unit tests pass with strict warnings-as-errors (matches CI)
+RUN g++ -std=c++17 -O2 -Wall -Wextra -Werror -I. tests/test_chatbot.cpp -o chatbot_tests && ./chatbot_tests
+
+# Compile the production server with strict warnings-as-errors and Linux libzip DOCX support
+RUN g++ -std=c++17 -O2 -Wall -Wextra -Werror -D_FORTIFY_SOURCE=2 -fstack-protector-strong \
+    -DENABLE_LIBZIP -I. chatbot.cpp -o chatbot_server \
+    -lcurl -lzip -lpthread
+
+FROM debian:bookworm-slim AS runtime
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libcurl4 \
+    libzip4 \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY --from=builder /build/chatbot_server ./chatbot_server
+COPY Source/index.html Source/style.css Source/script.js Source/knowledge.json ./
+COPY Source/vendor ./vendor
+
+ENV PORT=80
+ENV BIND_HOST=0.0.0.0
+ENV TRUST_PROXY=1
+ENV STATELESS_MODE=1
+ENV MAX_UPLOAD_BYTES=3145728
+
+EXPOSE 80
+CMD ["./chatbot_server"]
