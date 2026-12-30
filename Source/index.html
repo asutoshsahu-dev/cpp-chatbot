@@ -14,7 +14,7 @@
 
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230071E3' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 8V4H8'/%3E%3Crect width='16' height='12' x='4' y='8' rx='2.5'/%3E%3Cpath d='M2 14h2'/%3E%3Cpath d='M20 14h2'/%3E%3Cpath d='M15 13v2'/%3E%3Cpath d='M9 13v2'/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="vendor/github-dark.min.css" />
-    <link rel="stylesheet" href="style.css?v=200" />
+    <link rel="stylesheet" href="style.css?v=218" />
   </head>
 
   <body>
@@ -29,24 +29,25 @@
         <h1 id="welcomeTitle">Creative Techno College</h1>
 
         <p class="welcome-copy">
-          AI Campus Guide &amp; Student Assistant powered by a native C++17 engine and Groq AI.
+          Your AI assistant for campus info, study help, and the web.
         </p>
 
         <button id="enterChatbotButton" class="welcome-enter" type="button">
-          <span>Enter Campus Assistant</span>
+          <span>Open Assistant</span>
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 12h14" />
             <path d="m12 5 7 7-7 7" />
           </svg>
         </button>
 
-        <ul class="welcome-meta" aria-label="System capabilities">
-          <li><span class="meta-dot" aria-hidden="true"></span>College RAG Active</li>
-          <li>Groq AI Enabled</li>
-          <li>297 Verified FAQs</li>
-          <li>Offline Ready</li>
-        </ul>
+        <p class="welcome-meta" aria-label="System highlights">
+          <span class="meta-dot" aria-hidden="true"></span><span>297 verified FAQs &nbsp;&middot;&nbsp; Live web search &nbsp;&middot;&nbsp; Works offline</span>
+        </p>
       </section>
+
+      <p class="welcome-footer">
+        Built with C++17 &amp; Groq AI &middot; Confirm official notices with the college office.
+      </p>
     </div>
 
     <!-- ======================================================
@@ -60,9 +61,7 @@
         <!-- BRAND -->
         <div class="brand-section">
           <div class="brand-avatar" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
-              <path d="M12 2 C12.4 7.8 16.2 11.6 22 12 C16.2 12.4 12.4 16.2 12 22 C11.6 16.2 7.8 12.4 2 12 C7.8 11.6 11.6 7.8 12 2 Z" />
-            </svg>
+            <span class="ctc-monogram">CTC</span>
           </div>
           <div class="brand-text">
             <div class="brand-mark">CTC Assistant</div>
@@ -103,7 +102,7 @@
           </button>
           <button class="nav-item" id="globalThemeToggleBtn" type="button" aria-label="Switch to Dark Mode" aria-pressed="false">
             <svg class="nav-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+              <path d="M21 12a9 9 0 1 1-9-9 9 9 0 0 0 9 9z" />
             </svg>
             <span>Dark Mode</span>
           </button>
@@ -118,7 +117,7 @@
 
         <!-- SIDEBAR RECENTS -->
         <div class="sidebar-recents-section">
-          <div class="sidebar-recents-header">Recent Threads</div>
+          <div class="sidebar-recents-header">Recent Chats</div>
           <div id="sidebarRecentsList" class="sidebar-recents-list"></div>
         </div>
 
@@ -145,28 +144,71 @@
         <section class="content-section active-section" id="chat-section" aria-label="Chat">
           <header class="topbar">
             <div class="topbar-left">
-              <div class="topbar-engine-wrap">
-                <span id="engineStatusPill" class="engine-status-pill auto" title="Hybrid Active">
-                  <span class="status-indicator-dot" aria-hidden="true"></span>
-                  <span id="engineStatusText" class="visually-hidden">Hybrid Active</span>
-                </span>
-                <select id="engineModeSelect" name="engine_mode" class="engine-mode-select" aria-label="Execution runtime mode">
-                  <option value="auto">Hybrid Engine</option>
-                  <option value="offline">Offline Core</option>
-                  <option value="web">Web Search AI</option>
+              <div class="engine-dropdown" id="engineDropdown">
+                <select id="engineModeSelect" name="engine_mode" class="visually-hidden" tabindex="-1" aria-hidden="true">
+                  <option value="auto" selected>Smart Mode</option>
+                  <option value="offline">Offline Mode</option>
+                  <option value="web">Web Search</option>
                 </select>
+                <button
+                  type="button"
+                  id="engineModeButton"
+                  class="topbar-engine-wrap"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  aria-controls="engineModeMenu"
+                  aria-label="Assistant mode: Smart Mode"
+                >
+                  <span id="engineStatusPill" class="engine-status-pill auto" title="Smart Mode">
+                    <span class="status-indicator-dot" aria-hidden="true"></span>
+                    <span id="engineStatusText" class="visually-hidden">Smart Mode</span>
+                  </span>
+                  <span id="engineModeLabel" class="engine-mode-label">Smart Mode</span>
+                  <svg class="engine-mode-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+                <div id="engineModeMenu" class="engine-mode-menu" role="listbox" aria-label="Assistant mode" hidden>
+                  <button type="button" class="engine-mode-option" role="option" data-mode="auto" aria-selected="true">
+                    <span class="engine-mode-option-copy">
+                      <span class="engine-mode-option-title">Smart Mode</span>
+                      <span class="engine-mode-option-desc">College FAQs + AI together (Recommended)</span>
+                    </span>
+                    <svg class="engine-mode-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                  </button>
+                  <button type="button" class="engine-mode-option" role="option" data-mode="offline" aria-selected="false">
+                    <span class="engine-mode-option-copy">
+                      <span class="engine-mode-option-title">Offline Mode</span>
+                      <span class="engine-mode-option-desc">Fast answers from saved college FAQs only</span>
+                    </span>
+                    <svg class="engine-mode-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                  </button>
+                  <button type="button" class="engine-mode-option" role="option" data-mode="web" aria-selected="false">
+                    <span class="engine-mode-option-copy">
+                      <span class="engine-mode-option-title">Web Search</span>
+                      <span class="engine-mode-option-desc">Searches the web for latest information</span>
+                    </span>
+                    <svg class="engine-mode-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                  </button>
+                </div>
               </div>
-              <span id="apiConnectionBadge" class="api-connection-badge checking" aria-live="polite">Ready</span>
+              <span id="apiConnectionBadge" class="api-connection-badge" aria-live="polite" hidden></span>
             </div>
 
             <div class="topbar-actions">
-              <span class="topbar-brand-badge">Creative Techno College</span>
-              <button class="topbar-btn danger" id="exitBtn" type="button" title="Exit Chatbot" aria-label="Exit Chatbot">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <button class="topbar-btn danger" id="exitBtn" type="button" title="Exit Campus Assistant" aria-label="Exit Campus Assistant">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
                   <polyline points="16 17 21 12 16 7" />
                   <line x1="21" x2="9" y1="12" y2="12" />
                 </svg>
+                <span>Exit</span>
               </button>
             </div>
           </header>
@@ -175,19 +217,47 @@
           <div class="chat" id="chat" aria-live="polite">
             <div class="welcome-state chat-welcome-hero">
               <span class="welcome-hero-badge" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 2 C12.4 7.8 16.2 11.6 22 12 C16.2 12.4 12.4 16.2 12 22 C11.6 16.2 7.8 12.4 2 12 C7.8 11.6 11.6 7.8 12 2 Z" />
-                </svg>
+                <span class="ctc-monogram ctc-monogram-lg">CTC</span>
               </span>
               <h2>What can I help with?</h2>
-              <p>Ask about Creative Techno College, coding, or attach a document or image.</p>
+              <p>Ask about campus info, study help, or anything on the web.</p>
+              <div class="starter-prompts-grid" aria-label="Starter questions">
+                <button type="button" class="starter-prompt-card" data-prompt="What are the courses and fee structure in Creative Techno College?">
+                  <span>Courses &amp; fee structure</span>
+                  <svg class="starter-prompt-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </button>
+                <button type="button" class="starter-prompt-card" data-prompt="What is the admission process and important dates for Creative Techno College?">
+                  <span>Admission process &amp; dates</span>
+                  <svg class="starter-prompt-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </button>
+                <button type="button" class="starter-prompt-card" data-prompt="What are the college timings and contact details?">
+                  <span>Campus timings &amp; contacts</span>
+                  <svg class="starter-prompt-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </button>
+                <button type="button" class="starter-prompt-card" data-prompt="Explain recursion with an example">
+                  <span>Explain recursion with an example</span>
+                  <svg class="starter-prompt-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </button>
+              </div>
             </div>
           </div>
 
           <!-- COMPOSER -->
           <section class="composer" aria-label="Message composer">
             <form class="input-bar" id="promptForm">
-              <button type="button" class="chatbot-attach-btn" id="hardcodedAttachBtn" title="Attach TXT, DOCX, or image file" aria-label="Attach a file">
+              <button type="button" class="chatbot-attach-btn" id="hardcodedAttachBtn" title="Attach TXT, DOCX, or image" aria-label="Attach TXT, DOCX, or image">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14" />
                   <path d="M12 5v14" />
@@ -209,13 +279,16 @@
                 aria-label="Message prompt input"
               />
 
-              <button type="submit" class="tool-btn" aria-label="Send message">
+              <button type="submit" class="tool-btn" aria-label="Send message" title="Send message" disabled>
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="m5 12 7-7 7 7" />
                   <path d="M12 19V5" />
                 </svg>
               </button>
             </form>
+            <p class="composer-helper">
+              Use + to attach a TXT, DOCX, or image &middot; Confirm official dates and fees with the college office.
+            </p>
           </section>
         </section>
 
@@ -234,7 +307,7 @@
                 </div>
                 <div>
                   <h2 class="history-title-heading">Conversation History</h2>
-                  <p class="history-title-desc">Inspect, reload, and manage recorded conversation sessions.</p>
+                  <p class="history-title-desc">Search, review, or reopen your past chats.</p>
                 </div>
               </div>
               <div class="history-actions-bar">
@@ -252,12 +325,23 @@
                     <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
                     <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
                   </svg>
-                  <span>Clear All History</span>
+                  <span>Clear history</span>
                 </button>
               </div>
             </div>
 
-            <div class="history-layout-grid">
+            <div id="historyEmptyState" class="history-zero-state" hidden>
+              <div class="empty-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+              </div>
+              <h3>No saved chats yet</h3>
+              <p>Start a conversation and it will appear here.</p>
+              <button id="historyStartNewChatBtn" class="btn-primary history-empty-cta" type="button">+ Start a new chat</button>
+            </div>
+
+            <div id="historyLayoutGrid" class="history-layout-grid">
               <!-- Left Column: Search & List -->
               <div class="history-sidebar-column">
                 <div class="history-search-container">
@@ -279,8 +363,8 @@
                       <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                     </svg>
                   </div>
-                  <h3>No Conversation Selected</h3>
-                  <p>Select a conversation from the left to inspect its full transcript.</p>
+                  <h3>Select a chat</h3>
+                  <p>Select a chat from the left to view it.</p>
                 </div>
 
                 <div id="historyPreviewContent" class="history-preview-content">
@@ -301,7 +385,7 @@
                         <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
                         <path d="M3 3v5h5" />
                       </svg>
-                      <span>Load in Active Chat</span>
+                      <span>Continue chat</span>
                     </button>
                   </div>
 
@@ -326,8 +410,8 @@
                   </svg>
                 </div>
                 <div>
-                  <h2>Campus Directory &amp; Verified FAQs</h2>
-                  <p>Official Creative Techno College academic guides, fees, syllabus, and contact records stored in local C++ memory.</p>
+                  <h2>Campus FAQs &amp; Study Guide</h2>
+                  <p>Browse college info, admissions, fees, and quick coding answers.</p>
                 </div>
               </div>
               <div id="adminActionControls" class="admin-only-controls" hidden>
@@ -343,14 +427,14 @@
                     <path d="M5 12h14" />
                     <path d="M12 5v14" />
                   </svg>
-                  <span>Add New Q&amp;A</span>
+                  <span>Add FAQ</span>
                 </button>
                 <button id="adminLogoutButton" type="button" class="btn-danger-outline">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
                     <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                   </svg>
-                  <span>Lock Admin</span>
+                  <span>Lock Portal</span>
                 </button>
               </div>
             </div>
@@ -360,17 +444,25 @@
                 <circle cx="11" cy="11" r="8" />
                 <path d="m21 21-4.3-4.3" />
               </svg>
-              <input type="search" id="knowledgeSearch" placeholder="Search verified college FAQs, courses, syllabus..." class="kb-search-input" aria-label="Search knowledge base" />
+              <input type="search" id="knowledgeSearch" placeholder="Search college info, courses, fees, or coding topics..." class="kb-search-input" aria-label="Search Campus FAQs" />
+            </div>
+
+            <div id="kbCategoryPills" class="kb-filter-pills" role="tablist" aria-label="Filter FAQs by category">
+              <button type="button" class="kb-filter-pill active" role="tab" aria-selected="true" data-kb-category="all">All</button>
+              <button type="button" class="kb-filter-pill" role="tab" aria-selected="false" data-kb-category="college">College &amp; Admissions</button>
+              <button type="button" class="kb-filter-pill" role="tab" aria-selected="false" data-kb-category="courses">Courses &amp; Fees</button>
+              <button type="button" class="kb-filter-pill" role="tab" aria-selected="false" data-kb-category="coding">Coding &amp; Study</button>
+              <button type="button" class="kb-filter-pill" role="tab" aria-selected="false" data-kb-category="about">About Assistant</button>
             </div>
 
             <div class="kb-table-container">
               <table class="kb-table">
-                <caption class="visually-hidden">Creative Techno College Knowledge Base Questions and Answers</caption>
+                <caption class="visually-hidden">Creative Techno College FAQs and Study Guide</caption>
                 <thead>
                   <tr>
                     <th scope="col" class="kb-col-num">#</th>
-                    <th scope="col" class="kb-col-question">Topic / Question</th>
-                    <th scope="col" class="kb-col-answer">Official Answer / Information</th>
+                    <th scope="col" class="kb-col-question">Question</th>
+                    <th scope="col" class="kb-col-answer">Answer</th>
                     <th scope="col" id="thActions" class="kb-col-actions" hidden>Actions</th>
                   </tr>
                 </thead>
@@ -379,23 +471,21 @@
             </div>
 
             <div class="kb-pagination-container">
-              <div class="kb-status-summary" id="knowledgeStatusMessage" aria-live="polite"></div>
+              <div class="kb-status-summary" id="knowledgeStatusMessage" aria-live="polite">Showing 0 of 0</div>
               <div class="kb-page-controls">
                 <button id="kbPagePrev" class="kb-page-btn" type="button" aria-label="Previous Page">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="m15 18-6-6 6-6" />
                   </svg>
                 </button>
-                <span id="kbPageCurr" class="kb-page-current" aria-current="page">1</span>
+                <div id="kbPageNumbers" class="kb-page-numbers" aria-label="Page numbers"></div>
                 <button id="kbPageNext" class="kb-page-btn" type="button" aria-label="Next Page">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="m9 18 6-6-6-6" />
                   </svg>
                 </button>
               </div>
-              <div class="kb-total-count">
-                Total: <span id="knowledgeTotalCount">0</span> entries
-              </div>
+              <div class="kb-total-count" id="kbPageSummary">Page 1 of 1</div>
             </div>
           </div>
         </section>
@@ -409,13 +499,14 @@
               <div class="about-header-main">
                 <div class="about-header-icon" aria-hidden="true">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-                    <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 16v-4" />
+                    <path d="M12 8h.01" />
                   </svg>
                 </div>
                 <div>
-                  <h2>Project Overview &amp; Architecture</h2>
-                  <p>Bachelor of Computer Applications (BCA) Semester 2 Academic Software &middot; Utkal University</p>
+                  <h2>About CTC Assistant</h2>
+                  <p>BCA 2nd Semester Project &middot; Utkal University</p>
                 </div>
               </div>
               <a href="https://creativecollege.in" target="_blank" rel="noopener noreferrer" class="about-header-badge">
@@ -429,11 +520,11 @@
             </div>
 
             <div class="about-overview-card">
-              <h3>About This Project</h3>
-              <p>Chatbot Assistant is an academic software project created by Asutosh Sahu, a BCA 2nd Semester student at <strong>Creative Techno College (CTC), Angul</strong> (affiliated with Utkal University). Built as an intelligent campus companion, it pairs a native C++17 server with cloud AI from the Groq API. With an integrated <strong>Retrieval-Augmented Generation (RAG)</strong> knowledge base compiled for the college (<a href="https://creativecollege.in" target="_blank" rel="noopener noreferrer">creativecollege.in</a>), it answers student inquiries about admissions, courses, fees, syllabus, and hostel life instantly—online or offline.</p>
+              <h3>About</h3>
+              <p>A campus and study assistant built for Creative Techno College. It answers saved college FAQs offline and handles study help, files, and web questions online.</p>
             </div>
 
-            <!-- Architectural Breakdown (3 Pillars) -->
+            <!-- 3 Compact Feature Cards -->
             <div class="about-architecture-grid">
               <div class="about-arch-card">
                 <div class="about-arch-header">
@@ -443,9 +534,9 @@
                     <line x1="6" x2="6.01" y1="6" y2="6" />
                     <line x1="6" x2="6.01" y1="18" y2="18" />
                   </svg>
-                  <span>Native C++17 Engine</span>
+                  <span>Fast Local Engine</span>
                 </div>
-                <p class="about-arch-desc">Custom C++17 server (<code>chatbot_updated.exe</code>) utilizing <code>cpp-httplib</code> with a 64-worker thread pool. Persists chat history atomically, extracts text from Word (.docx) and text files, and serves responses from RAM.</p>
+                <p class="about-arch-desc">Built in C++17 to search FAQs, save chats, and read files quickly.</p>
               </div>
 
               <div class="about-arch-card">
@@ -455,9 +546,9 @@
                     <path d="M3 5V19A9 3 0 0 0 21 19V5" />
                     <path d="M3 12A9 3 0 0 0 21 12" />
                   </svg>
-                  <span>College Knowledge Engine</span>
+                  <span>College &amp; Study Guide</span>
                 </div>
-                <p class="about-arch-desc">Grounds the AI with verified institutional data (BCA, BBA, B.Sc, MCA, MBA courses, admissions, fees, hostels, and campus placements). Seamlessly falls back to local matching when offline.</p>
+                <p class="about-arch-desc">297 entries covering CTC courses, admissions, fees, and coding topics.</p>
               </div>
 
               <div class="about-arch-card">
@@ -465,16 +556,46 @@
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
                   </svg>
-                  <span>Cloud Generative AI</span>
+                  <span>AI &amp; Web Search</span>
                 </div>
-                <p class="about-arch-desc">Connects to Groq cloud models via <code>libcurl</code> with TLS verification for open-ended reasoning, live web search grounding, and multimodal image inspection.</p>
+                <p class="about-arch-desc">Uses Groq AI for general questions, live web search, and image reading.</p>
               </div>
             </div>
 
-            <!-- Technical Specifications -->
-            <div class="about-spec-grid">
-              <div class="about-spec-card">
-                <h3>Technology Stack</h3>
+            <!-- Compact Summary Card -->
+            <div class="about-spec-card about-summary-card">
+              <h3>At a glance</h3>
+              <table class="about-spec-table">
+                <tbody>
+                  <tr>
+                    <th scope="row" class="about-spec-label">Built with</th>
+                    <td class="about-spec-value">C++17, Groq AI, HTML/CSS/JS</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="about-spec-label">Knowledge base</th>
+                    <td class="about-spec-value">297 entries (college info &amp; study topics)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="about-spec-label">Files supported</th>
+                    <td class="about-spec-value">.docx, .txt, and images</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="about-spec-label">Offline mode</th>
+                    <td class="about-spec-value">Saved FAQs work without internet</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Collapsible Technical Details (Faculty / Viva Demos) -->
+            <details class="about-tech-details">
+              <summary class="about-tech-summary">
+                <span>View technical details</span>
+                <svg class="about-tech-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </summary>
+              <div class="about-tech-body">
                 <table class="about-spec-table">
                   <tbody>
                     <tr>
@@ -491,35 +612,23 @@
                     </tr>
                     <tr>
                       <th scope="row" class="about-spec-label">Network Client</th>
-                      <td class="about-spec-value">libcurl (TLS &amp; SSL Verified)</td>
+                      <td class="about-spec-value">libcurl (TLS Verified)</td>
                     </tr>
                     <tr>
                       <th scope="row" class="about-spec-label">Frontend Stack</th>
-                      <td class="about-spec-value">HTML5, Apple Design CSS3, ES6 JS</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <div class="about-spec-card">
-                <h3>Capabilities &amp; Formats</h3>
-                <table class="about-spec-table">
-                  <tbody>
-                    <tr>
-                      <th scope="row" class="about-spec-label">Knowledge Source</th>
-                      <td class="about-spec-value">creativecollege.in (297 Verified FAQs)</td>
+                      <td class="about-spec-value">HTML5, CSS3, ES6 JavaScript</td>
                     </tr>
                     <tr>
                       <th scope="row" class="about-spec-label">Document Formats</th>
-                      <td class="about-spec-value">.txt, .docx (Word &amp; plain text)</td>
+                      <td class="about-spec-value">.docx (Word), .txt (plain text)</td>
                     </tr>
                     <tr>
                       <th scope="row" class="about-spec-label">Image Formats</th>
                       <td class="about-spec-value">.png, .jpg, .jpeg, .webp, .gif, .bmp</td>
                     </tr>
                     <tr>
-                      <th scope="row" class="about-spec-label">Desktop Runtime</th>
-                      <td class="about-spec-value">Local HTTP Server (127.0.0.1:8080)</td>
+                      <th scope="row" class="about-spec-label">Local Server</th>
+                      <td class="about-spec-value">127.0.0.1:8080</td>
                     </tr>
                     <tr>
                       <th scope="row" class="about-spec-label">Admin Security</th>
@@ -528,33 +637,34 @@
                   </tbody>
                 </table>
               </div>
-            </div>
+            </details>
 
-            <!-- Project Guide Card -->
-            <div class="about-guide-card">
-              <div class="about-guide-info">
-                <div class="about-guide-text">
-                  <strong>Project Guide: Mr. Swastik Ranjan Sahoo</strong>
-                  <span>Faculty, Department of Computer Applications &middot; Creative Techno College</span>
+            <!-- Credits -->
+            <div class="about-credits-grid">
+              <div class="about-guide-card">
+                <div class="about-guide-info">
+                  <div class="about-guide-text">
+                    <strong>Mr. Swastik Ranjan Sahoo</strong>
+                    <span>Faculty, Dept. of Computer Applications</span>
+                  </div>
                 </div>
+                <span class="about-role-badge">Project Guide</span>
               </div>
-              <span class="about-header-badge">Academic Mentor</span>
-            </div>
 
-            <!-- Developer -->
-            <div class="about-guide-card">
-              <div class="about-guide-info">
-                <div class="about-guide-text">
-                  <strong>Developer: Asutosh Sahu</strong>
-                  <span>Full-Stack Development &middot; C++17 Backend, Groq AI Integration &amp; Web UI &middot; BCA Semester 2</span>
+              <div class="about-guide-card">
+                <div class="about-guide-info">
+                  <div class="about-guide-text">
+                    <strong>Asutosh Sahu</strong>
+                    <span>BCA 2nd Semester</span>
+                  </div>
                 </div>
+                <span class="about-role-badge">Developer</span>
               </div>
-              <span class="about-header-badge">Creator &amp; Developer</span>
             </div>
 
             <footer class="about-footer-bar">
               <div class="about-footer-title">Creative Techno College &middot; Utkal University</div>
-              <div>Baluakata, Po - Saradhapur, Angul, Odisha &ndash; 759132 | Approved by AICTE, New Delhi</div>
+              <div>Baluakata, PO &ndash; Saradhapur, Angul, Odisha &ndash; 759132 | Approved by AICTE, New Delhi</div>
               <div class="about-footer-links">
                 <a href="https://creativecollege.in" target="_blank" rel="noopener noreferrer" class="about-footer-link">Official Portal: creativecollege.in</a>
                 <a href="tel:+919778427170" class="about-footer-link">Admission Helpline: +91 9778427170</a>
@@ -577,22 +687,22 @@
             <path d="m6 6 12 12" />
           </svg>
         </button>
-        <h1 id="knowledgeFormTitle" class="dialog-title">Add New Q&amp;A</h1>
-        <div id="knowledgeMessage" class="knowledge-message" aria-live="polite"></div>
+        <h1 id="knowledgeFormTitle" class="dialog-title">Add FAQ</h1>
+        <div id="knowledgeMessage" class="knowledge-message" aria-live="polite" hidden></div>
 
         <div class="kb-form-field">
-          <label for="knowledgeQuestion">Question / Keyword Trigger</label>
-          <input type="text" id="knowledgeQuestion" placeholder="e.g., what is virtual function" />
+          <label for="knowledgeQuestion">Question</label>
+          <input type="text" id="knowledgeQuestion" placeholder="e.g., What are the hostel fees?" />
         </div>
 
         <div class="kb-form-field">
-          <label for="knowledgeAnswer">Response Content</label>
-          <textarea id="knowledgeAnswer" placeholder="Enter the exact answer text to return..." rows="4"></textarea>
+          <label for="knowledgeAnswer">Answer</label>
+          <textarea id="knowledgeAnswer" placeholder="Write the answer students should see..." rows="5"></textarea>
         </div>
 
         <div class="kb-actions-group">
           <button id="knowledgeCancelButton" class="btn-secondary" type="button">Cancel</button>
-          <button id="knowledgeSaveButton" class="btn-primary" type="button">Save Entry</button>
+          <button id="knowledgeSaveButton" class="btn-primary" type="button">Add FAQ</button>
         </div>
       </div>
     </dialog>
@@ -612,15 +722,15 @@
               <path d="m9 12 2 2 4-4" />
             </svg>
           </div>
-          <h1 id="adminAuthTitle" class="dialog-title">Faculty &amp; Staff Administration</h1>
-          <p>Restricted access for college faculty to update syllabus, FAQs, and institutional records.</p>
+          <h1 id="adminAuthTitle" class="dialog-title">Faculty &amp; Staff Login</h1>
+          <p>Sign in to add, edit, or delete campus FAQs.</p>
         </div>
         <div id="adminAuthMessage" class="knowledge-message" aria-live="polite" hidden></div>
         <div class="admin-auth-form">
-          <label for="adminPassword" class="visually-hidden">Administrative Password</label>
+          <label for="adminPassword" class="visually-hidden">Staff passcode</label>
           <div class="kb-password-box">
-            <input type="password" id="adminPassword" placeholder="Enter Administrative Password" class="kb-admin-password-input" autocomplete="current-password" autofocus />
-            <button id="toggleAdminPassword" class="kb-password-toggle" type="button" aria-label="Show password">
+            <input type="password" id="adminPassword" placeholder="Enter staff passcode" class="kb-admin-password-input" autocomplete="current-password" autofocus />
+            <button id="toggleAdminPassword" class="kb-password-toggle" type="button" aria-label="Show passcode">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
                 <circle cx="12" cy="12" r="3" />
@@ -628,7 +738,7 @@
             </button>
           </div>
           <button id="adminLoginButton" class="btn-primary admin-submit-btn" type="button">
-            <span>Authenticate &amp; Access Controls</span>
+            <span>Unlock Portal</span>
           </button>
         </div>
       </div>
@@ -643,6 +753,6 @@
     <script src="vendor/highlight.min.js"></script>
 
     <!-- MAIN JAVASCRIPT -->
-    <script src="script.js?v=200"></script>
+    <script src="script.js?v=212"></script>
   </body>
 </html>
