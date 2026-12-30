@@ -160,6 +160,14 @@ extern bool g_statelessMode;
 // In-memory cache for Knowledge Base
 static std::vector<KnowledgeItem> g_cachedKnowledge;
 static bool g_knowledgeCacheValid = false;
+static HybridRagIndex g_hybridRagIndex;
+static bool g_hybridRagIndexValid = false;
+
+static void rebuildHybridIndexUnlocked()
+{
+    g_hybridRagIndex.build(g_cachedKnowledge);
+    g_hybridRagIndexValid = true;
+}
 
 void ensureKnowledgeFile()
 {
@@ -178,6 +186,7 @@ void ensureKnowledgeFile()
         {
             g_cachedKnowledge = defaultKnowledgeItems();
             g_knowledgeCacheValid = true;
+            rebuildHybridIndexUnlocked();
         }
         return;
     }
@@ -231,6 +240,7 @@ std::vector<KnowledgeItem> readKnowledgeItemsUnlocked()
         }
         g_cachedKnowledge = items;
         g_knowledgeCacheValid = true;
+        rebuildHybridIndexUnlocked();
     }
     catch (...)
     {
@@ -252,9 +262,10 @@ bool writeKnowledgeItemsUnlocked(const std::vector<KnowledgeItem> &items, std::s
         return false;
     }
 
-    // Update in-memory cache on successful disk write
+    // Update in-memory cache and hybrid RAG index on successful disk write
     g_cachedKnowledge = items;
     g_knowledgeCacheValid = true;
+    rebuildHybridIndexUnlocked();
 
     return true;
 }
@@ -270,7 +281,12 @@ std::vector<RetrievedChunk> retrieveRelevantKnowledge(
 {
     std::lock_guard<std::mutex> lock(knowledgeMutex);
     const std::vector<KnowledgeItem> items = readKnowledgeItemsUnlocked();
-    return retrieveRelevantKnowledgeItems(items, message, topK, minScore);
+    if (!g_hybridRagIndexValid || g_hybridRagIndex.size() != items.size())
+    {
+        g_hybridRagIndex.build(items);
+        g_hybridRagIndexValid = true;
+    }
+    return g_hybridRagIndex.searchHybrid(message, topK, minScore);
 }
 
 json knowledgeMatch(const std::string &message)
@@ -286,7 +302,11 @@ json knowledgeMatch(const std::string &message)
         {"question", chunks[0].question},
         {"answer", chunks[0].answer},
         {"category", chunks[0].category},
-        {"match_score", chunks[0].score}};
+        {"match_score", chunks[0].score},
+        {"bm25_score", chunks[0].bm25Score},
+        {"vector_score", chunks[0].vectorScore},
+        {"rrf_score", chunks[0].rrfScore},
+        {"retrieval_method", chunks[0].retrievalMethod}};
 }
 
 json listKnowledge()
@@ -3398,10 +3418,27 @@ int main()
             const httplib::Request &,
             httplib::Response &res)
         {
+            std::size_t indexedDocs = 0;
+            double indexBuildMs = 0.0;
+            {
+                std::lock_guard<std::mutex> lock(knowledgeMutex);
+                const std::vector<KnowledgeItem> items = readKnowledgeItemsUnlocked();
+                if (!g_hybridRagIndexValid || g_hybridRagIndex.size() != items.size())
+                {
+                    g_hybridRagIndex.build(items);
+                    g_hybridRagIndexValid = true;
+                }
+                indexedDocs = g_hybridRagIndex.size();
+                indexBuildMs = g_hybridRagIndex.buildTimeMs();
+            }
             sendJson(res, 200, {
                 {"ok", true},
-                {"architecture", "Hybrid Dual-Engine: C++17 Core + Web-Grounded AI"},
-                {"retriever", "Local Knowledge Matcher (C++17 In-Memory Engine)"},
+                {"architecture", "Hybrid Dual-Engine: C++17 BM25 + Vector RAG + Web-Grounded AI"},
+                {"retriever", "Hybrid RAG (Okapi BM25 + 1024-dim Pre-Hash TF-IDF Vector + RRF)"},
+                {"fusion", "Reciprocal Rank Fusion (k=60)"},
+                {"vector_dim", HybridRagIndex::kVectorDim},
+                {"indexed_docs", indexedDocs},
+                {"index_build_ms", indexBuildMs},
                 {"generator", "Groq AI Cloud LLM (" + GROQ_MODEL + ")"},
                 {"web_grounding", "Active (Live DuckDuckGo + Wikipedia Real-Time Search)"},
                 {"knowledge_file", KNOWLEDGE_FILE},
@@ -3533,7 +3570,7 @@ int main()
                     {
                         answer = {
                             {"ok", true},
-                            {"answer", "Campus Offline Core Active (100% C++ Local Runtime)\n\nThe requested query was not found in the local campus database. The offline engine provides instant answers for **Creative Techno College** courses, BCA syllabus, fee structures, faculty, and hostel facilities without an internet connection.\n\n*Switch to **Hybrid Engine** or **Web Search AI** in the topbar to query general internet topics.*"},
+                            {"answer", "Campus Offline Core Active (100% C++ Local Runtime)\n\nThe requested query was not found in the local campus database. The offline engine provides instant answers for **Creative Techno College** courses, BCA syllabus, fee structures, faculty, and hostel facilities without an internet connection.\n\n*Switch to **Smart Mode** or **Web Search** in the topbar to query general internet topics.*"},
                             {"source", "offline_core"},
                             {"offline", true}};
                         answered = true;
@@ -3567,7 +3604,11 @@ int main()
                                 srcArr.push_back({
                                     {"question", chunk.question},
                                     {"category", chunk.category},
-                                    {"score", chunk.score}
+                                    {"score", chunk.score},
+                                    {"bm25_score", chunk.bm25Score},
+                                    {"vector_score", chunk.vectorScore},
+                                    {"rrf_score", chunk.rrfScore},
+                                    {"retrieval_method", chunk.retrievalMethod}
                                 });
                             }
                             answer["retrieved_knowledge"] = srcArr;

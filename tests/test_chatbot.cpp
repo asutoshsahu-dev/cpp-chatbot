@@ -144,6 +144,57 @@ static void testAtomicWriteFile()
     fs::remove_all(tempDir, ec);
 }
 
+static void testHybridRagIndex()
+{
+    std::vector<KnowledgeItem> items = {
+        {"What is BCA?", "Bachelor of Computer Application (BCA) is a 4-year undergraduate degree."},
+        {"What is the BCA fee structure?", "Annual tuition fee is Rs. 60,000 per year."},
+        {"What is BCA eligibility?", "10+2 pass from a recognized board."},
+        {"What is C++?", "C++ is a general-purpose programming language."},
+        {"Where is the college address?", "Creative Techno College is located in Baluakata, Angul, Odisha."},
+        {"What is the scholarship coordinator?", "Mr. Subhrajyoti Behera coordinates scholarships."}};
+
+    HybridRagIndex index;
+    index.build(items);
+    CHECK_TRUE(index.size() == items.size());
+    CHECK_TRUE(index.vectorDim() == 1024);
+
+    // Exact & broad query ranks overview above fee/eligibility sub-topics
+    const auto bca = index.searchHybrid("what is bca", 3, 0.28);
+    CHECK_TRUE(!bca.empty());
+    CHECK_TRUE(bca[0].question == "What is BCA?");
+    CHECK_TRUE(bca[0].score >= 0.99);
+
+    // BM25 handles synonym "cpp" -> "cplusplus"
+    const auto bm25Cpp = index.searchBM25("explain cpp", 2, 0.25);
+    CHECK_TRUE(!bm25Cpp.empty());
+    CHECK_TRUE(bm25Cpp[0].question == "What is C++?");
+
+    // Vector char n-grams recover severe typos missed by exact token BM25
+    const auto vecTypo = index.searchVector("eligibilty bca", 3, 0.22);
+    CHECK_TRUE(!vecTypo.empty());
+    CHECK_TRUE(vecTypo[0].question == "What is BCA eligibility?");
+
+    // Hybrid RRF fuses BM25 + vector and keeps location-only guard active
+    const auto hybridTypo = index.searchHybrid("scholrship coordinatr", 3, 0.28);
+    CHECK_TRUE(!hybridTypo.empty());
+    CHECK_TRUE(hybridTypo[0].question == "What is the scholarship coordinator?");
+
+    const auto locOnly = index.searchHybrid("where is python", 3, 0.30);
+    CHECK_TRUE(locOnly.empty());
+
+    // Out-of-scope query must not cross offline answer threshold
+    const auto oos = index.searchHybrid("who won the fifa world cup 2022", 3, 0.35);
+    CHECK_TRUE(oos.empty());
+
+    // Rebuilding after adding an FAQ indexes it immediately
+    items.push_back({"What is hostel timing?", "Hostel gate closes at 8:00 PM."});
+    index.build(items);
+    CHECK_TRUE(index.size() == items.size());
+    const auto hostel = index.searchHybrid("hostel timing", 1, 0.30);
+    CHECK_TRUE(!hostel.empty() && hostel[0].question == "What is hostel timing?");
+}
+
 int main()
 {
     testStringAndConfigHelpers();
@@ -152,6 +203,7 @@ int main()
     testKnowledgeRetrievalRanking();
     testBase64AndFilenameSanitization();
     testAtomicWriteFile();
-    std::cout << "All 6 cpp-chatbot core C++ test suites passed!" << std::endl;
+    testHybridRagIndex();
+    std::cout << "All 7 cpp-chatbot core C++ test suites passed!" << std::endl;
     return 0;
 }

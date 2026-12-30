@@ -16,8 +16,8 @@
 ## At a Glance
 
 - **What it is:** A full-stack web chatbot built with a **native C++17 server** and a **zero-framework HTML/CSS/JavaScript UI** — no Python or Node.js runtime needed.
-- **Why it stands out:** Combines **instant local answers** (297 verified college & CS FAQs) with **Groq Cloud AI**, **live web search**, and **safe offline fallback** so it never crashes during outages.
-- **Key numbers:** `13,319` core source lines (`C++17`, `HTML`, `CSS`, `JS`) · `297` FAQs · `92` synonym mappings · `19` API routes · `6` automated C++17 unit test suites · `0` external JS CDNs.
+- **Why it stands out:** Combines **Hybrid RAG (Okapi BM25 + `1024`-dim TF-IDF vector search + Reciprocal Rank Fusion)** over `297` verified college & CS FAQs with **Groq Cloud AI**, **live web search**, and **safe offline fallback** so it never crashes during outages.
+- **Key numbers:** `14,088` core source lines (`C++17`, `HTML`, `CSS`, `JS`) · `297` FAQs · `83.3%` Hit@1 / `90.5%` Recall@4 / `85.7%` fact grounding / `100%` OOS abstention (`473 µs` p50) · `19` API routes · `7` unit test suites · `0` external JS CDNs.
 - **Cloud & CI:** Automated Ubuntu **CMake + CTest** CI (`-Wall -Wextra -Werror`) and multi-stage **Docker** deployment on **Vercel Container Runtime**.
 - **Security:** Defense-in-depth headers (CSP, CSRF, Host guard), constant-time admin auth, rate limiting, `gsk_` key redaction, safe `.docx` extraction, and local **DOMPurify** XSS filtering.
 - **Ownership:** Independently designed, built, tested, secured, and deployed by **Asutosh Sahu** (BCA 2nd Semester project at Creative Techno College, Angul).
@@ -53,7 +53,7 @@ flowchart LR
     UI["Web UI (HTML, CSS, Vanilla JS + Local Vendor Libs)"]
     Guard["Security Filter (Host, Origin/CSRF, CSP, TRACE Block)"]
     Rate["Rate Limiter (60 req/min, 5-fail/15m) & Admin Auth"]
-    Core["chatbot_core.hpp (Normalize, Synonyms, Score, Base64, Sanitize, Atomic I/O)"]
+    Core["chatbot_core.hpp (BM25 + 1024d Vector + RRF, Base64, Sanitize, Atomic I/O)"]
     KB[("knowledge.json (297 FAQs + RAM Cache)")]
     Hist[("chat_history.json (Local) / Browser Storage (Cloud)")]
     Ext["libcurl HTTPS (Groq LLM/Vision + DuckDuckGo/Wikipedia)"]
@@ -110,7 +110,7 @@ sequenceDiagram
 | Area | Feature | Status | Plain-English Summary |
 | :--- | :--- | :--- | :--- |
 | **Chat & AI** | Greetings, Thanks & Goodbyes | Implemented | Replies immediately to common words (`hi`, `bye`, `thanks`) with zero API call. |
-| **Chat & AI** | Local FAQ & Synonym Search | Implemented | Matches `297` verified FAQs using `92` synonyms, stop-word cleanup, and overlap scoring. |
+| **Chat & AI** | Hybrid RAG (BM25 + Vector + RRF) | Implemented | Fuses field-weighted **Okapi BM25** + **`1024`-dim pre-hash TF-IDF char n-gram/token vectors** via **RRF (`k=60`)** over `297` FAQs (`92` synonyms, fuzzy qualifier guard). |
 | **Chat & AI** | 3 Selectable Modes | Implemented | **Smart Mode**, **Offline Mode**, and **Web Search** right in the header dropdown. |
 | **Chat & AI** | Cloud AI + Live Web Grounding | Implemented | Groq `openai/gpt-oss-120b` with up to `10` turns of memory and DuckDuckGo/Wikipedia search. |
 | **Chat & AI** | Safe Offline Fallback | Implemented | Keeps working with saved FAQs even with no API key or internet connection. |
@@ -132,8 +132,8 @@ sequenceDiagram
 Decisions I can walk through in detail during an SDE interview:
 
 1. **Bounded Thread Pool (`httplib::ThreadPool(64)`):** Outbound `libcurl` calls to Groq can wait up to `60s`. A dedicated 64-worker pool keeps slow AI requests from blocking fast local UI and FAQ reads.
-2. **Qualifier-Token Penalty (`0.65×`) Over a Heavy Vector DB:** Penalizing extra unmatched qualifier tokens stops narrow FAQs (like `"bca fee"`) from outranking broad questions (like `"what is bca"`) — delivering accurate ranking in pure C++17 with zero database overhead.
-3. **Pure Testable Core (`Source/chatbot_core.hpp`):** Keeping normalization, synonym mapping, scoring, Base64 decoding, filename safety, timing-safe compare, and atomic writes in a header-only pure module lets `tests/test_chatbot.cpp` verify production logic under `-Wall -Wextra -Werror` without spinning up an HTTP server.
+2. **Pure C++17 Hybrid RAG (`BM25 + 1024d Vector + RRF`) Over a Heavy Vector DB:** Combines exact field-weighted Okapi BM25 (`k1=1.2, b=0.75`) with Weinberger signed feature-hashed TF-IDF vectors (canonical tokens + boundary-padded char `3–5` n-grams, **exact pre-hash IDF** to avoid collision bias) fused by Reciprocal Rank Fusion (`k=60`), plus a bigram-Dice fuzzy qualifier guard (`0.65×`). Runs completely offline in **`0.47 ms` p50** with zero Python/vector-DB overhead.
+3. **Pure Testable Core (`Source/chatbot_core.hpp`):** Keeping `HybridRagIndex`, normalization, synonym mapping, Base64 decoding, filename safety, timing-safe compare, and atomic writes in a header-only pure module lets `tests/test_chatbot.cpp` (`7` suites) and `tests/eval_rag.cpp` (`48` real queries) run under `-Wall -Wextra -Werror` without spinning up an HTTP server.
 4. **Crash-Safe File Persistence (`atomicWriteFile`):** All JSON updates write to a `.tmp` file, flush, close, and swap atomically (`MoveFileExA` on Windows, `std::rename` on Linux/macOS) so sudden crashes cannot corrupt saved FAQs or chat logs.
 5. **Stateful Desktop vs. Stateless Cloud Mode:** Desktop runs persist chats to `chat_history.json` and allow staff FAQ edits; cloud demo mode (`VERCEL=1` / `STATELESS_MODE=1`) keeps chats browser-local and FAQs read-only to prevent cross-visitor data leakage.
 
@@ -152,8 +152,44 @@ Decisions I can walk through in detail during an SDE interview:
 | **Web Search** | DuckDuckGo HTML + Wikipedia API | Live HTTPS | Real-time snippet fallback (up to `4` results, `6s` timeout) |
 | **Frontend** | HTML5, CSS3, Vanilla JS | ES6+ (`"use strict"`) | Zero-framework SPA, native `<dialog>`, Light/Dark UI |
 | **UI Libraries** | Marked, Highlight.js, DOMPurify | `v18.1.3`, `v11.12.0`, `v3.4.17` | Locally vendored in `Source/vendor/` (no external JS CDNs) |
-| **Build, Test & CI** | CMake, CTest, MSYS2 UCRT64, GCC, GitHub Actions | CMake `>= 3.16` | Cross-platform builds and `6` strict unit test suites |
+| **Build, Test & CI** | CMake, CTest, MSYS2 UCRT64, GCC, GitHub Actions | CMake `>= 3.16` | Cross-platform builds, `7` strict unit test suites, and `rag_eval` benchmark |
 | **Hosting** | Docker + Vercel Container Runtime | `debian:bookworm-slim` | Multi-stage image ([Dockerfile.vercel](Dockerfile.vercel)) |
+
+---
+
+## Hybrid RAG Eval Scorecard
+
+Reproducible offline benchmark (`tests/eval_rag.cpp`) run on the real **`Source/knowledge.json` (`297` docs)** using **`tests/eval_dataset.json` (`48` queries: `42` answerable + `6` out-of-scope)**, compiled with GCC 16.2.0 (`-std=c++17 -O2 -Wall -Wextra -Werror`).
+
+- **One-time index build:** `28.87 ms` (`1024`-dim L2-normalized float vectors, `20` warm latency passes per method, abstention threshold `0.35`).
+
+| Method | Hit@1 | Hit@4 (Recall@4) | MRR | Fact Grounding | OOS Abstention | Latency p50 | Latency p95 | Latency mean |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Legacy Overlap** *(old baseline)* | `69.0%` (`29/42`) | `76.2%` (`32/42`) | `0.726` | `69.0%` (`29/42`) | `100.0%` (`6/6`) | `1,842 µs` | `2,126 µs` | `1,388 µs` |
+| **BM25 Only** *(Okapi BM25F)* | `69.0%` (`29/42`) | `71.4%` (`30/42`) | `0.702` | `64.3%` (`27/42`) | `100.0%` (`6/6`) | `115 µs` | `175 µs` | `101 µs` |
+| **Vector Only** *(`1024`-dim TF-IDF)* | `78.6%` (`33/42`) | `88.1%` (`37/42`) | `0.823` | `73.8%` (`31/42`) | `100.0%` (`6/6`) | `382 µs` | `457 µs` | `375 µs` |
+| **Hybrid RRF** *(production)* | **`83.3%` (`35/42`)** | **`90.5%` (`38/42`)** | **`0.863`** | **`85.7%` (`36/42`)** | **`100.0%` (`6/6`)** | **`473 µs`** | **`558 µs`** | **`492 µs`** |
+
+### Hit@1 by Query Type
+
+| Category | Legacy Overlap | BM25 Only | Vector (`1024`-dim) | Hybrid RRF |
+| :--- | :---: | :---: | :---: | :---: |
+| Exact campus facts | `12/12` | `12/12` | `12/12` | **`12/12`** |
+| Synonyms / paraphrases | `6/10` | `6/10` | `4/10` | `5/10` |
+| **Typos / misspellings** | `1/10` | `2/10` | `7/10` | **`8/10`** |
+| Broad vs. sub-topic qualifiers | `6/6` | `6/6` | `6/6` | **`6/6`** |
+| Technical / CS study | `4/4` | `3/4` | `4/4` | **`4/4`** |
+
+### Key Takeaways & Honest Measurement Notes
+- **+14.3 pts Hit@1 & Recall@4, +16.7 pts fact grounding, 3.9× faster p50 latency** vs. the legacy token-overlap engine — and **8× better typo recovery** (`8/10` vs. `1/10`) with **zero false-positive FAQ hits** on out-of-scope queries (`6/6` abstained).
+- **What the vector index is (and is not):** It is a deterministic **`1024`-dim signed TF-IDF vector index** (canonical word tokens + character `3–5` n-grams, exact pre-hash IDF, cosine similarity) — **not** neural embeddings. That is why typos jump from `1/10` to `8/10`, while unseen semantic synonyms (`"cost"` vs. `"fee"`, `"residence room"` vs. `"hostel"`, `"food"` vs. `"canteen"`) still miss and remain the top motivation for adding neural embeddings next.
+- **What "Fact Grounding" measures:** Extractive faithfulness — whether the top-1 retrieved answer contains all required ground-truth facts/entities (e.g., `518`, `1-44253288213`, `95%`, `Utkal`) — plus `OOS Abstention` for unanswerable queries. It is **not** an LLM-as-a-judge prose faithfulness score.
+
+### Reproduce the Benchmark
+```bash
+g++ -std=c++17 -O2 -Wall -Wextra -Werror -ISource tests/eval_rag.cpp -o build/rag_eval
+./build/rag_eval Source/knowledge.json tests/eval_dataset.json
+```
 
 ---
 
@@ -260,7 +296,7 @@ Offline FAQ mode works with **no `.env` file at all**. To enable Groq AI or set 
 | `POST` | `/api/history/clear` | `X-Admin-Token` | Clears server chat history safely |
 | `POST` | `/api/history/delete` | `X-Admin-Token` | Deletes one `conversation_id` safely |
 | `GET` | `/api/knowledge` | Public | Returns all `297` FAQs with computed category |
-| `GET` | `/api/knowledge/match?q=...` | Public | Direct FAQ lookup (`minScore = 0.52`, *API-only; no UI caller*) |
+| `GET` | `/api/knowledge/match?q=...` | Public | Direct Hybrid RAG lookup (`minScore = 0.52`, includes `bm25_score`, `vector_score`, `rrf_score`, `retrieval_method`) |
 | `POST` | `/api/knowledge/add` | `X-Admin-Token` | Adds an FAQ atomically (`403` in stateless mode) |
 | `POST` | `/api/knowledge/update` | `X-Admin-Token` | Updates an FAQ atomically (`403` in stateless mode) |
 | `POST` | `/api/knowledge/delete` | `X-Admin-Token` | Deletes an FAQ atomically (`403` in stateless mode) |
@@ -280,15 +316,18 @@ cpp-chatbot/
 ├── Source/                            # <-- REQUIRED runtime working directory
 │   ├── .env.example                   # Template for GROQ_API_KEY, ADMIN_PASSWORD, PORT
 │   ├── .gitignore                     # Ignores chat_history.json, .env*, *.exe, *.dll, *.tmp, *.bak
-│   ├── chatbot_core.hpp               # Pure C++17 RAG, base64, sanitize & atomic I/O (645 lines)
-│   ├── chatbot.cpp                    # Multithreaded HTTP server, 19 routes & Groq client (4,228 lines)
+│   ├── chatbot_core.hpp               # Pure C++17 Hybrid RAG (BM25 + 1024d Vector + RRF), security & I/O (1,373 lines)
+│   ├── chatbot.cpp                    # Multithreaded HTTP server, 19 routes & Groq client (4,269 lines)
 │   ├── httplib.h / json.hpp           # Vendored cpp-httplib v0.69.0 & nlohmann/json v3.12.0
 │   ├── index.html / style.css / script.js
 │   ├── vendor/                        # Locally bundled Marked, Highlight.js & DOMPurify
 │   ├── knowledge.json                 # 297 verified college & CS FAQs (1,190 lines)
 │   ├── build_updated.bat / run_updated.bat
 │   └── README.md
-├── tests/test_chatbot.cpp             # 6 standalone C++17 unit test suites (157 lines)
+├── tests/
+│   ├── test_chatbot.cpp               # 7 standalone C++17 unit test suites (209 lines)
+│   ├── eval_rag.cpp                   # Reproducible Hybrid RAG benchmark harness (294 lines)
+│   └── eval_dataset.json              # 48 grounded eval queries across 6 categories (392 lines)
 ├── SECURITY.md                        # Plain-English security posture & known gaps
 ├── LICENSE                            # MIT License (Copyright 2026 Asutosh Sahu)
 └── README.md                          # This file
@@ -342,7 +381,7 @@ Being transparent about what is still rough — and what comes next:
 
 ### Planned Improvements
 - Move from flat JSON files to **SQLite** (local) or **PostgreSQL / Redis + Blob storage** (cloud).
-- Add **word-by-word (SSE) streaming**, **PDF / `.xlsx` parsing**, **voice mode (STT/TTS)**, **Odia & Hindi support**, **per-user accounts**, and optional **`llama.cpp` / vector search**.
+- Add **neural semantic embeddings** (to catch pure synonyms like `"cost"`/`"fee"` beyond TF-IDF char n-grams), **LLM-as-a-judge prose faithfulness evals**, **word-by-word (SSE) streaming**, **PDF / `.xlsx` parsing**, **voice mode (STT/TTS)**, **Odia & Hindi support**, **per-user accounts**, and optional **`llama.cpp`**.
 - Add `libzip` detection to `CMakeLists.txt`, proper `502`/`503` upstream error codes, stateless `/api/refresh` history forwarding, and a UI trigger for JSON history export.
 - Complete the security hardening items listed in [SECURITY.md](SECURITY.md) (auth-gated local `/api/history`, hashed admin password, LRU rate-limit eviction, magic-byte image checks, XML delimiter escaping).
 - Split `Source/chatbot.cpp` and `Source/script.js` into smaller modules and add Playwright E2E tests.

@@ -1,0 +1,392 @@
+[
+  {
+    "id": "E01",
+    "category": "exact",
+    "query": "what is the total seat intake of creative techno college",
+    "expected_questions": ["what is the total seat intake of creative techno college"],
+    "required_facts": ["518", "120", "128", "60"]
+  },
+  {
+    "id": "E02",
+    "category": "exact",
+    "query": "is creative techno college aicte approved",
+    "expected_questions": [
+      "is creative techno college aicte approved",
+      "what is the aicte permanent id and eoa 2026 27 details of creative techno college"
+    ],
+    "required_facts": ["1-44253288213", "aicte"]
+  },
+  {
+    "id": "E03",
+    "category": "exact",
+    "query": "what is the admission process for creative techno college",
+    "expected_questions": ["what is the admission process for creative techno college"],
+    "required_facts": ["45%", "eligibility"]
+  },
+  {
+    "id": "E04",
+    "category": "exact",
+    "query": "what is the fee structure for bca in creative techno college",
+    "expected_questions": [
+      "what is the fee structure for bca in creative techno college",
+      "what is the fee structure in creative techno college",
+      "what is the fee structure of creative techno college"
+    ],
+    "required_facts": ["60,000"]
+  },
+  {
+    "id": "E05",
+    "category": "exact",
+    "query": "who is the principal of creative techno college",
+    "expected_questions": ["who is the principal of creative techno college"],
+    "required_facts": ["mahima"]
+  },
+  {
+    "id": "E06",
+    "category": "exact",
+    "query": "who is the vice principal of creative techno college",
+    "expected_questions": [
+      "who is the vice principal of creative techno college",
+      "who is the vice principal and dean of creative techno college"
+    ],
+    "required_facts": ["bhabani"]
+  },
+  {
+    "id": "E07",
+    "category": "exact",
+    "query": "who is the scholarship coordinator at creative techno college",
+    "expected_questions": ["who is the scholarship coordinator at creative techno college"],
+    "required_facts": ["subhrajyoti"]
+  },
+  {
+    "id": "E08",
+    "category": "exact",
+    "query": "what are the college timings and working days",
+    "expected_questions": ["what are the college timings and working days"],
+    "required_facts": ["9:00", "5:00"]
+  },
+  {
+    "id": "E09",
+    "category": "exact",
+    "query": "where is creative techno college located",
+    "expected_questions": ["where is creative techno college located"],
+    "required_facts": ["baluakata", "angul"]
+  },
+  {
+    "id": "E10",
+    "category": "exact",
+    "query": "what is the placement record of creative techno college",
+    "expected_questions": [
+      "what is the placement record of creative techno college",
+      "how are placements at creative techno college",
+      "is creative techno college good for placements"
+    ],
+    "required_facts": ["95%", "1,500+"]
+  },
+  {
+    "id": "E11",
+    "category": "exact",
+    "query": "which companies visit creative techno college for campus placements",
+    "expected_questions": ["which companies visit creative techno college for campus placements"],
+    "required_facts": ["tcs", "wipro"]
+  },
+  {
+    "id": "E12",
+    "category": "exact",
+    "query": "does creative techno college offer data science",
+    "expected_questions": ["does creative techno college offer data science"],
+    "required_facts": ["30", "utkal"]
+  },
+
+  {
+    "id": "S01",
+    "category": "synonym",
+    "query": "how much does bca cost at ctc",
+    "expected_questions": [
+      "what is the fee structure for bca in creative techno college",
+      "what is the fee structure in creative techno college",
+      "what is the fee structure of creative techno college"
+    ],
+    "required_facts": ["60,000"]
+  },
+  {
+    "id": "S02",
+    "category": "synonym",
+    "query": "where is ctc campus",
+    "expected_questions": ["where is creative techno college located"],
+    "required_facts": ["angul"]
+  },
+  {
+    "id": "S03",
+    "category": "synonym",
+    "query": "highest salary package at ctc",
+    "expected_questions": [
+      "what is the highest package offered at creative techno college",
+      "what is the placement record of creative techno college",
+      "how are placements at creative techno college",
+      "is creative techno college good for placements"
+    ],
+    "required_facts": ["4.5", "lpa"]
+  },
+  {
+    "id": "S04",
+    "category": "synonym",
+    "query": "opening hours of creative college",
+    "expected_questions": ["what are the college timings and working days"],
+    "required_facts": ["9:00", "5:00"]
+  },
+  {
+    "id": "S05",
+    "category": "synonym",
+    "query": "girls residence room at ctc",
+    "expected_questions": [
+      "is there a separate hostel for girls at creative techno college",
+      "tell me about the hostel facility at creative techno college",
+      "is hostel facility available at creative techno college"
+    ],
+    "required_facts": ["girls", "hostel"]
+  },
+  {
+    "id": "S06",
+    "category": "synonym",
+    "query": "total seats intake in ctc",
+    "expected_questions": ["what is the total seat intake of creative techno college"],
+    "required_facts": ["518"]
+  },
+  {
+    "id": "S07",
+    "category": "synonym",
+    "query": "explain cpp language",
+    "expected_questions": ["what is c++"],
+    "required_facts": ["programming language"]
+  },
+  {
+    "id": "S08",
+    "category": "synonym",
+    "query": "whatsapp number for ctc admissions",
+    "expected_questions": [
+      "what is the whatsapp number for creative techno college admissions",
+      "how to contact creative techno college on whatsapp"
+    ],
+    "required_facts": ["9668844571"]
+  },
+  {
+    "id": "S09",
+    "category": "synonym",
+    "query": "bus service for creative college",
+    "expected_questions": [
+      "is transport or bus facility available at creative techno college",
+      "is college bus transport facility available at creative techno college"
+    ],
+    "required_facts": ["bus", "angul"]
+  },
+  {
+    "id": "S10",
+    "category": "synonym",
+    "query": "food cafeteria in ctc",
+    "expected_questions": ["is canteen facility available at creative techno college"],
+    "required_facts": ["canteen"]
+  },
+
+  {
+    "id": "T01",
+    "category": "typo",
+    "query": "admisn proces creative techno college",
+    "expected_questions": ["what is the admission process for creative techno college"],
+    "required_facts": ["45%"]
+  },
+  {
+    "id": "T02",
+    "category": "typo",
+    "query": "scholrship coordinatr creative college",
+    "expected_questions": [
+      "who is the scholarship coordinator at creative techno college",
+      "are scholarships available at creative techno college"
+    ],
+    "required_facts": ["scholarship"]
+  },
+  {
+    "id": "T03",
+    "category": "typo",
+    "query": "placemnt recrd creative techno college",
+    "expected_questions": [
+      "what is the placement record of creative techno college",
+      "how are placements at creative techno college",
+      "is creative techno college good for placements"
+    ],
+    "required_facts": ["95%"]
+  },
+  {
+    "id": "T04",
+    "category": "typo",
+    "query": "seperate hostl girls creative college",
+    "expected_questions": [
+      "is there a separate hostel for girls at creative techno college",
+      "is hostel facility available at creative techno college"
+    ],
+    "required_facts": ["hostel"]
+  },
+  {
+    "id": "T05",
+    "category": "typo",
+    "query": "eligibilty criterias mca creative college",
+    "expected_questions": ["what is the eligibility for mca at creative techno college"],
+    "required_facts": ["ojee", "60"]
+  },
+  {
+    "id": "T06",
+    "category": "typo",
+    "query": "libray incharge creative college",
+    "expected_questions": [
+      "who is the library incharge at creative techno college",
+      "tell me about the library at creative techno college"
+    ],
+    "required_facts": ["monika"]
+  },
+  {
+    "id": "T07",
+    "category": "typo",
+    "query": "college timngs workng days",
+    "expected_questions": ["what are the college timings and working days"],
+    "required_facts": ["9:00"]
+  },
+  {
+    "id": "T08",
+    "category": "typo",
+    "query": "technocrat clb creative college",
+    "expected_questions": [
+      "what is technocrat club in creative techno college",
+      "what are the student clubs and activities at creative techno college"
+    ],
+    "required_facts": ["technocrat"]
+  },
+  {
+    "id": "T09",
+    "category": "typo",
+    "query": "what is recursn",
+    "expected_questions": ["what is recursion"],
+    "required_facts": ["calls itself"]
+  },
+  {
+    "id": "T10",
+    "category": "typo",
+    "query": "what is a varible",
+    "expected_questions": ["what is a variable"],
+    "required_facts": ["memory location"]
+  },
+
+  {
+    "id": "Q01",
+    "category": "qualifier",
+    "query": "what is c++",
+    "expected_questions": ["what is c++"],
+    "required_facts": ["general-purpose"]
+  },
+  {
+    "id": "Q02",
+    "category": "qualifier",
+    "query": "what is html",
+    "expected_questions": ["what is html"],
+    "required_facts": ["markup language"]
+  },
+  {
+    "id": "Q03",
+    "category": "qualifier",
+    "query": "what is css",
+    "expected_questions": ["what is css"],
+    "required_facts": ["style"]
+  },
+  {
+    "id": "Q04",
+    "category": "qualifier",
+    "query": "what is an api",
+    "expected_questions": ["what is an api"],
+    "required_facts": ["communicate"]
+  },
+  {
+    "id": "Q05",
+    "category": "qualifier",
+    "query": "what is a chatbot",
+    "expected_questions": ["what is a chatbot"],
+    "required_facts": ["text-based conversation"]
+  },
+  {
+    "id": "Q06",
+    "category": "qualifier",
+    "query": "tell me about bca course in creative techno college",
+    "expected_questions": ["tell me about bca course in creative techno college"],
+    "required_facts": ["bca", "120"]
+  },
+
+  {
+    "id": "W01",
+    "category": "study",
+    "query": "css box model padding border margin",
+    "expected_questions": ["what is css box model"],
+    "required_facts": ["content", "padding", "border", "margin"]
+  },
+  {
+    "id": "W02",
+    "category": "study",
+    "query": "javascript fetch api http request",
+    "expected_questions": ["what is fetch api"],
+    "required_facts": ["http requests", "asynchronously"]
+  },
+  {
+    "id": "W03",
+    "category": "study",
+    "query": "semantic html header nav main footer",
+    "expected_questions": ["what is semantic html"],
+    "required_facts": ["header", "footer"]
+  },
+  {
+    "id": "W04",
+    "category": "study",
+    "query": "how does groq api work",
+    "expected_questions": ["what is groq api"],
+    "required_facts": ["ai models"]
+  },
+
+  {
+    "id": "O01",
+    "category": "out_of_scope",
+    "query": "who won the fifa world cup 2022",
+    "expected_questions": [],
+    "required_facts": []
+  },
+  {
+    "id": "O02",
+    "category": "out_of_scope",
+    "query": "weather forecast in london tomorrow",
+    "expected_questions": [],
+    "required_facts": []
+  },
+  {
+    "id": "O03",
+    "category": "out_of_scope",
+    "query": "best homemade pizza dough recipe",
+    "expected_questions": [],
+    "required_facts": []
+  },
+  {
+    "id": "O04",
+    "category": "out_of_scope",
+    "query": "where is python installed on ubuntu",
+    "expected_questions": [],
+    "required_facts": []
+  },
+  {
+    "id": "O05",
+    "category": "out_of_scope",
+    "query": "apple stock price nasdaq today",
+    "expected_questions": [],
+    "required_facts": []
+  },
+  {
+    "id": "O06",
+    "category": "out_of_scope",
+    "query": "flights from delhi to singapore tonight",
+    "expected_questions": [],
+    "required_facts": []
+  }
+]
