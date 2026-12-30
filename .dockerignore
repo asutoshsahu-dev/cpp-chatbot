@@ -2,8 +2,7 @@
 Source/.git
 .vercel
 .vscode
-Docs
-Notice
+Sample File & Report
 **/.env
 **/.env.*
 **/*.exe

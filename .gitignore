@@ -3,6 +3,7 @@ Source/.env.*
 Source/chat_history.json
 .env
 .env.*
+!Source/.env.example
 .vscode/
 *.o
 *.obj
@@ -14,12 +15,9 @@ Source/chat_history.json
 Thumbs.db
 *.tmp
 *.bak
-*.old.exe
-*_old.exe
 *.exe
 build/
 CMakeFiles/
 CMakeCache.txt
 .vercel/
-Docs/
-Notice/
+Sample File & Report/

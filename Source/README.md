@@ -14,7 +14,7 @@ This directory contains the C++17 HTTP backend, pure retrieval/security core hea
 - **`index.html`, `style.css`, `script.js` & `vendor/`**: Vanilla JS + CSS SPA with offline-bundled Marked (`v18.1.3`), Highlight.js (`v11.12.0`), and DOMPurify (`v3.4.17`) XSS sanitization.
 - **`knowledge.json`**: Deterministic local FAQ knowledge base (297 verified entries synced with `creativecollege.in` and AICTE EoA 2026–27).
 - **`.env.example`**: Template for local `.env` (`GROQ_API_KEY`, `ADMIN_PASSWORD`; you may also add `PORT=8080`). Copy to `.env` before enabling cloud AI.
-- **`.gitignore`**: Keeps runtime-generated `chat_history.json`, `.env`, `*.dll`, `*.bak`, and `*.tmp` out of Git.
+- **`.gitignore`**: Keeps runtime-generated `chat_history.json`, `.env*` (except `.env.example`), `*.exe`, `*.dll`, `*.bak`, and `*.tmp` out of Git.
 - **`build_updated.bat` & `run_updated.bat`**: Windows MSYS2 UCRT64 compilation & launcher scripts (expects MSYS2 at `C:\msys64\ucrt64\bin` and launches `http://127.0.0.1:8080`).
 
 ## Build, Run & Redeploy
